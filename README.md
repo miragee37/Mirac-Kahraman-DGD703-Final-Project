@@ -31,7 +31,7 @@ Structure: Assets/
   
   Scenes in Build order: MainMenu = 0 Lobby = 1 Game = 2
   
-  Screen List:
+  Screen List: Planned.
   
-  Juice List
+  Juice List:: Planned.
   
