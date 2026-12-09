@@ -4,7 +4,7 @@
 
 Name: Miraç Kahraman · Student No: 240404049 · GitHub: [miragee37]  
 Unity version: 6000.3.12f1  
-Figma board: []  
+Figma board: [https://www.figma.com/design/guRyFOCGyR5gi3mvwv52MH/DGD703-final?node-id=14-31&t=a8gBkQMaFkQqokzi-1]  
 
 ## 1. Concept
 An obstacle course game where the player advances by jumping across dinner plates. Across various levels, the player heads toward a different main food item in each stage while collecting gold coins along the way. Stars are earned based on the amount of gold collected.
