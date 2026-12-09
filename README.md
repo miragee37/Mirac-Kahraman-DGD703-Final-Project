@@ -2,9 +2,9 @@
 
 > A parkour game set on dinner plates where the player collects coins and jumps toward the main food.
 
-Name: Miraç Kahraman · Student No: 240404049 · GitHub: [GitHub Username]  
+Name: Miraç Kahraman · Student No: 240404049 · GitHub: [miragee37]  
 Unity version: 6000.3.12f1  
-Figma board: [Figma Board Link]  
+Figma board: []  
 
 ## 1. Concept
 An obstacle course game where the player advances by jumping across dinner plates. Across various levels, the player heads toward a different main food item in each stage while collecting gold coins along the way. Stars are earned based on the amount of gold collected.
@@ -33,10 +33,36 @@ An obstacle course game where the player advances by jumping across dinner plate
 - Reference resolution: 1920 × 1080, Match 0.5
 
 ## 6. Project Structure
-```text
+text
 Assets/
-  Scenes/     MainMenu, Lobby, Game
-  Scripts/    MainMenuController.cs, SettingsController.cs
+  Scenes/     SplashScreen,MainMenu, Lobby, Game (scenes in build order.)
+  Scripts/    GearButtonJuice.cs, MainMenuController.cs, MainMenuEntrance.cs, PlayButtonAction.cs, PlayButtonHoverFade.cs, RectangleFillBar.cs, SettingsController.cs, SplashLoader.cs, StayInflatedOnHover.cs, TitleBreathing.cs
   Art/UI/     BackgroundPhoto, ExitPhoto, SettingsPhoto, GameNamePhoto, SettingsNamePhoto, PlayPhoto.
   Fonts/      None
   Prefabs/    None
+  
+##7. Screen List
+1-SplashLogo / title, loading progress bar, percentageMain Menu (auto)In Unity
+2-Main MenuGame title, Play, Settings, QuitGame, Settings In Unity
+3-SettingsVolume slider, music toggle, quality dropdown, BackMain Menu / Pause Planned
+4-Game HUDScore, time, lives, Pause buttonPause, Game Over / Win Planned
+5-PauseResume, Settings, Main MenuGame, Settings, Main MenuPlanned
+6-Game Over / WinResult (Win/Lose), score, Restart, Main MenuGame, Main Menu Planned
+
+##8. Juice List
+1-Main Menu buttonsPunch scaleClickDOPunchScalen In Unity
+2-TitleBreathingAlways (loop)DOScale + SetLoops(-1, LoopType.Yoyo) In Unity
+3-Splash barProgress fill / width animationScene startSplashController / RectangleFillBar In Unity
+4-Score textPopScore changesDOPunchScalePlanned
+5-Game Over / Win panelScale in + fadeGame endsDOScale, DOFade Planned
+
+##9. Playtest
+
+##10. AI Use
+I used Gemini for generate images for the game, asked questions "how can i do this" and scripts.
+#11. Credits & Licences
+DOTween: Demigiant (Unity Asset Store / package — keep in its own plugin folder)
+
+Fonts / UI sprites / audio: Unity original
+
+
