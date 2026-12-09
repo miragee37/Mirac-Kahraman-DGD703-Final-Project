@@ -1,37 +1,42 @@
-# Mirac-Kahraman-DGD703-Final-Project
+# Candy Parkour
 
- Candy Parkour
-A game which is parkour game on the dinner plates. Player tries to pick some coins on the map.
+> A parkour game set on dinner plates where the player collects coins and jumps toward the main food.
 
-Miraç Kahraman 240404049
+Name: Miraç Kahraman · Student No: 240404049 · GitHub: [GitHub Username]  
+Unity version: 6000.3.12f1  
+Figma board: [Figma Board Link]  
 
-Unity Version: 6000.3.12f1
+## 1. Concept
+An obstacle course game where the player advances by jumping across dinner plates. Across various levels, the player heads toward a different main food item in each stage while collecting gold coins along the way. Stars are earned based on the amount of gold collected.
 
-Concept: An obstacle course game where we advance by jumping over plates. In this game, which consists of various levels, we head toward a different food item in each stage while also trying to collect gold coins; we earn stars based on the amount of gold we gather.
+## 2. Core Mechanic
+- The player: Moves around, jumps over plates, and collects gold coins placed on plates while heading toward the main food.
+- Win when: The player reaches the finish / main food.
+- Lose when: The player dies 3 times.
 
-Core Mechanic: The player jumps over plates and tries to reach main food. Takes golds which are on some plates.  Win is when player reaches finish, lose is when the player dies 3 times.
+## 3. Controls
+| Key / Input | Action |
+|-------------|--------|
+| W / A / S / D | Move |
+| Mouse | Look around |
+| Space | Jump |
 
-Controls: Mouse for looking around, W,A,S,D for move.
+## 4. UI Vision
+- What should the UI feel like? Playful, sweet, and rosy with bouncy candy-inspired feedback.
+- Which games inspired your UI and what did you take from each? Inspired by Candy Crush's colorful candy aesthetic and visual appeal, adapted into a parkour game experience.
+- How does your UI help the player? What can they understand at a glance? Clear, high-contrast buttons and visual cues help the player immediately recognize actions like Play, Settings, and Exit, as well as transition cleanly between screens.
 
-UI Vision: Actually  the game should be seen like rosy. I inspired from  Candy Crush and i wanted to turn into parkour game.
+## 5. Style Guide
+- Font(s): LiberationSans
+- Colours: #CE306A (Play button and game title accent), alongside rosy/pastel candy UI tones
+- Button style: Rounded, juicy interactive UI buttons with hover scale and click feedback
+- Reference resolution: 1920 × 1080, Match 0.5
 
-Style Guide: Font(s) LiberationSans Color(s) #CE306A for play button and game title.
-
-Structure: Assets/
-
-  Scenes/    Main Menu Lobby Game.
-  
-  Scripts/ MainMenuController.cs SettingsController.cs
-  
+## 6. Project Structure
+```text
+Assets/
+  Scenes/     MainMenu, Lobby, Game
+  Scripts/    MainMenuController.cs, SettingsController.cs
   Art/UI/
-  
   Fonts/
-  
   Prefabs/
-  
-  Scenes in Build order: MainMenu = 0 Lobby = 1 Game = 2
-  
-  Screen List: Planned.
-  
-  Juice List:: Planned.
-  
