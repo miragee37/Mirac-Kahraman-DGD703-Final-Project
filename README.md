@@ -37,6 +37,6 @@ An obstacle course game where the player advances by jumping across dinner plate
 Assets/
   Scenes/     MainMenu, Lobby, Game
   Scripts/    MainMenuController.cs, SettingsController.cs
-  Art/UI/
-  Fonts/
-  Prefabs/
+  Art/UI/     BackgroundPhoto, ExitPhoto, SettingsPhoto, GameNamePhoto, SettingsNamePhoto, PlayPhoto.
+  Fonts/      None
+  Prefabs/    None
