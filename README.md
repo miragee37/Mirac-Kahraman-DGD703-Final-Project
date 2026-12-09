@@ -41,7 +41,7 @@ Assets/
   Fonts/      None
   Prefabs/    None
   
-##7. Screen List
+## 7. Screen List
 1-SplashLogo / title, loading progress bar, percentageMain Menu (auto)In Unity
 2-Main MenuGame title, Play, Settings, QuitGame, Settings In Unity
 3-SettingsVolume slider, music toggle, quality dropdown, BackMain Menu / Pause Planned
@@ -49,18 +49,18 @@ Assets/
 5-PauseResume, Settings, Main MenuGame, Settings, Main MenuPlanned
 6-Game Over / WinResult (Win/Lose), score, Restart, Main MenuGame, Main Menu Planned
 
-##8. Juice List
+## 8. Juice List
 1-Main Menu buttonsPunch scaleClickDOPunchScalen In Unity
 2-TitleBreathingAlways (loop)DOScale + SetLoops(-1, LoopType.Yoyo) In Unity
 3-Splash barProgress fill / width animationScene startSplashController / RectangleFillBar In Unity
 4-Score textPopScore changesDOPunchScalePlanned
 5-Game Over / Win panelScale in + fadeGame endsDOScale, DOFade Planned
 
-##9. Playtest
+## 9. Playtest
 
-##10. AI Use
+## 10. AI Use
 I used Gemini for generate images for the game, asked questions "how can i do this" and scripts.
-#11. Credits & Licences
+# 11. Credits & Licences
 DOTween: Demigiant (Unity Asset Store / package — keep in its own plugin folder)
 
 Fonts / UI sprites / audio: Unity original
