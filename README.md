@@ -4,7 +4,7 @@
 
 Name: Miraç Kahraman · Student No: 240404049 · GitHub: [miragee37](https://github.com/miragee37)  
 Unity version: 6000.3.12f1  
-Figma board: [link — TBA](https://www.figma.com/design/guRyFOCGyR5gi3mvwv52MH/DGD703-final?node-id=14-31&t=a8gBkQMaFkQqokzi-1)  
+Figma board: [DGD703-final on Figma](https://www.figma.com/design/guRyFOCGyR5gi3mvwv52MH/DGD703-final?node-id=14-31&t=a8gBkQMaFkQqokzi-1)  
 
 ---
 
