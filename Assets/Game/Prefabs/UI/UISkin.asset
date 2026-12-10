@@ -1,0 +1,82 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3dc5c21ca791abf43ae5afcf75f145e3, type: 3}
+  m_Name: UISkin
+  m_EditorClassIdentifier: Assembly-CSharp::Fener.UI.UISkin
+  lantern: {fileID: 21300000, guid: bb074d360d10b834f8cdaad636ada9e8, type: 3}
+  flare: {fileID: 21300000, guid: 5b2963f755408f24687613165e97b1dd, type: 3}
+  wrench: {fileID: 21300000, guid: bb014883c1ffc0a409f2c5d9dba4cf7f, type: 3}
+  pickaxe: {fileID: 21300000, guid: cc3a95b80aa3ff94baa19bbf525e4b2c, type: 3}
+  axe: {fileID: 21300000, guid: d86a9ef97ef007d4cac5789c9735e179, type: 3}
+  skewerFish:
+  - {fileID: 21300000, guid: 2da38f7a03d1b4041a21e2c779eb23e2, type: 3}
+  - {fileID: 21300000, guid: d0562c17acd471e47b5cf8a176d6600a, type: 3}
+  - {fileID: 21300000, guid: 9659805b0b60fff41ac54349ff824b7f, type: 3}
+  skewerSucuk:
+  - {fileID: 21300000, guid: 2f884d3dbfd0a22419ef33c15a619db0, type: 3}
+  - {fileID: 21300000, guid: 20ce20589b9240e47a8dba6ea0c01555, type: 3}
+  - {fileID: 21300000, guid: d29f418bdd2ac3b4fac131c14a772a19, type: 3}
+  canister: {fileID: 21300000, guid: c2ca4b43f530dbd4dbc82a03db3ec5d5, type: 3}
+  branch: {fileID: 21300000, guid: 776afb9d652779a439b039e8e371a18f, type: 3}
+  log: {fileID: 21300000, guid: 902029c1c47772442966cf61634f632f, type: 3}
+  chestKey: {fileID: 21300000, guid: 15c0ae367ebc93648bbfa9f6f67906ae, type: 3}
+  itemIcons:
+  - {fileID: 21300000, guid: e73e65742333a3149be36b1ba352b9e9, type: 3}
+  - {fileID: 21300000, guid: 73b2d5e030eab984f80e7bb1527af451, type: 3}
+  - {fileID: 21300000, guid: b8df95e8b0ffc4e4bbfc27951952289b, type: 3}
+  - {fileID: 21300000, guid: 5f12a627163a5244bbae50ad5d9f6be3, type: 3}
+  - {fileID: 21300000, guid: cd0c29df860c68341b7e830a8d58af2e, type: 3}
+  - {fileID: 21300000, guid: 239c977d7f7aebb42ad009e5e74055e0, type: 3}
+  - {fileID: 21300000, guid: 45c2ec3263e722a47bece5a626a03008, type: 3}
+  - {fileID: 21300000, guid: f53d4b795e14b00449c5cdc1772d5d3e, type: 3}
+  - {fileID: 21300000, guid: 00f2eea3d5cb22a4aaa6cbd4da72001e, type: 3}
+  itemIconKeys:
+  - "\u015Ei\u015Fede Mektup"
+  - Porselen Vazo
+  - "Pirin\xE7 Pusula"
+  - Eski Saat
+  - "Kristal K\xFCre"
+  - "Alt\u0131n \xC7an"
+  - "Gemi \xC7an\u0131"
+  - "G\xFCm\xFC\u015F Pusula"
+  - "Pirin\xE7 D\xFCrb\xFCn"
+  hats:
+  - {fileID: 21300000, guid: 22deca44e2875f146b0939ce9942f212, type: 3}
+  - {fileID: 21300000, guid: a729f3d42d917b944b8d1a01087d304c, type: 3}
+  - {fileID: 21300000, guid: 59e88c218bf750d48922c81df2bcf428, type: 3}
+  - {fileID: 21300000, guid: 4a151b7f3b9b3c34ea7a1df5f764b30c, type: 3}
+  - {fileID: 21300000, guid: 8cc82e866f9d7c4468b1153faa9bd023, type: 3}
+  - {fileID: 21300000, guid: ffa066c7e7bd4124a9b2ca74522d9181, type: 3}
+  - {fileID: 21300000, guid: a7e710db178a72b42a4630ed20236c65, type: 3}
+  - {fileID: 21300000, guid: a9ee1d045a1eec949a6ba637ea4e8ba5, type: 3}
+  keeper: {fileID: 21300000, guid: 6981e4c7d6744c5418c1ae851fd61787, type: 3}
+  upgrades:
+  - {fileID: 21300000, guid: 323ac1131bfc0314f8ae74cd9821e668, type: 3}
+  - {fileID: 21300000, guid: bb074d360d10b834f8cdaad636ada9e8, type: 3}
+  - {fileID: 21300000, guid: 5b2963f755408f24687613165e97b1dd, type: 3}
+  - {fileID: 21300000, guid: 9741d1864bdaade45b89f2b929460011, type: 3}
+  - {fileID: 21300000, guid: 3c2b1a698ee917c4eabbb40ebe352f66, type: 3}
+  - {fileID: 21300000, guid: 89db1d56d20399445aaaea9abf302cd5, type: 3}
+  kitPipeline: {fileID: 21300000, guid: 003392cccdcf11044a87b3b23fee47dc, type: 3}
+  kitCatapult: {fileID: 21300000, guid: 63442274f91a5074b91c7703cbb21ca0, type: 3}
+  kitCrane: {fileID: 21300000, guid: 0c4dff42c7f0fb54abfe6e9ca49fa4fe, type: 3}
+  kitZipline: {fileID: 21300000, guid: 75812b192f236ac4e869a9bb4e2d8239, type: 3}
+  kitOiler: {fileID: 21300000, guid: a620ae912ed6fd841b4f63e0124c1960, type: 3}
+  kitAutoHorn: {fileID: 21300000, guid: 2d33de10dbc989b4e89a927075c6d9f7, type: 3}
+  kitGullHorn: {fileID: 21300000, guid: 6dd5f3bf523b41a4d9d6fe262bde195b, type: 3}
+  kitGenerator: {fileID: 21300000, guid: 773cb132b4d83944ea1f6810302df9f7, type: 3}
+  kitFlareRamp: {fileID: 21300000, guid: 06559dbada1568646a74b5a668b51ea8, type: 3}
+  kitRail: {fileID: 21300000, guid: faf10367aad075f4086ca0a5e3053f7d, type: 3}
+  kitSled: {fileID: 21300000, guid: eea75d9580c9c434fa31019877ac0a21, type: 3}
+  keycap: {fileID: 21300000, guid: 5c58cd8089b253d40ba09247c6f714ad, type: 3}
+  mouseLeft: {fileID: 21300000, guid: c472d68f49d468f41af5e65042300e72, type: 3}
+  mouseRight: {fileID: 21300000, guid: 84da8032a4d59ce4187f090e4188cd9c, type: 3}

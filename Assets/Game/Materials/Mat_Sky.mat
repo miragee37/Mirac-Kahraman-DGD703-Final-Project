@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Mat_Sky
+  m_Shader: {fileID: 4800000, guid: 6797e14cee76ab04f968c1b529c9ab23, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs: []
+    m_Ints: []
+    m_Floats:
+    - _CloudCover: 0.45
+    - _CloudSpeed: 0.004
+    - _Eclipse: 0
+    - _Exposure: 1
+    - _HorizonHaze: 0.85
+    - _MoonSize: 0.035
+    - _NightBlend: 0
+    - _StarBrightness: 2.2
+    - _StarDensity: 0.6
+    - _SunSize: 0.045
+    m_Colors:
+    - _DuskCloudColor: {r: 0.54999995, g: 0.31999996, b: 0.37999994, a: 1}
+    - _DuskGlow: {r: 1, g: 0.62, b: 0.29999998, a: 1}
+    - _DuskHorizon: {r: 0.97999996, g: 0.52, b: 0.33999997, a: 1}
+    - _DuskZenith: {r: 0.15999997, g: 0.19999996, b: 0.41999996, a: 1}
+    - _EclipseColor: {r: 0.62, g: 0.13, b: 0.06, a: 1}
+    - _MoonColor: {r: 2.2, g: 2.3, b: 2.6, a: 1}
+    - _MoonDir: {r: 0.35963607, g: 0.6427876, b: 0.676377, a: 0}
+    - _NightCloudColor: {r: 0.035, g: 0.044999972, b: 0.079999976, a: 1}
+    - _NightGlow: {r: 0.15999997, g: 0.13999996, b: 0.25999996, a: 1}
+    - _NightHorizon: {r: 0.03, g: 0.04, b: 0.085, a: 1}
+    - _NightZenith: {r: 0.006, g: 0.01, b: 0.034, a: 1}
+    - _SunColor: {r: 6, g: 3.2, b: 1.4, a: 1}
+    - _SunDir: {r: -0.13745971, g: 0.15643448, b: 0.9780763, a: 0}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

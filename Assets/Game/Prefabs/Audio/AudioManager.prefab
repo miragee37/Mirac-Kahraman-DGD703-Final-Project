@@ -1,0 +1,164 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &1960534806404941989
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 9154802479450212221}
+  - component: {fileID: 7113770337323550716}
+  - component: {fileID: 7877652498871254221}
+  m_Layer: 0
+  m_Name: Ambience
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &9154802479450212221
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1960534806404941989}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7705399004947974757}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7113770337323550716
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1960534806404941989}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d2a2fa59b6a985a40a12bd70e5e84a65, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Fener.Audio.MusicController
+  defaultFade: 2.5
+--- !u!114 &7877652498871254221
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1960534806404941989}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0e98a0c7ecb274047a365bde00768722, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Fener.Audio.AmbienceController
+  presets:
+  - mood: 0
+    music: music_menu
+    musicVolume: 0.85
+    layers:
+    - id: amb_ocean
+      volume: 0.45
+    - id: amb_wind
+      volume: 0.25
+  - mood: 1
+    music: music_hub
+    musicVolume: 0.6
+    layers:
+    - id: amb_ocean
+      volume: 0.5
+    - id: amb_wind
+      volume: 0.25
+  - mood: 2
+    music: music_night
+    musicVolume: 0.7
+    layers:
+    - id: amb_ocean
+      volume: 0.55
+    - id: amb_wind
+      volume: 0.45
+    - id: amb_crickets
+      volume: 0.35
+  - mood: 3
+    music: music_night
+    musicVolume: 1
+    layers:
+    - id: amb_ocean
+      volume: 0.6
+    - id: amb_wind
+      volume: 0.75
+  - mood: 4
+    music: music_results
+    musicVolume: 0.75
+    layers:
+    - id: amb_ocean
+      volume: 0.3
+    - id: amb_wind
+      volume: 0.15
+  - mood: 5
+    music: 
+    musicVolume: 0
+    layers:
+    - id: amb_ocean
+      volume: 0.35
+    - id: amb_wind
+      volume: 0.5
+  fadeSeconds: 3
+  musicFadeSeconds: 2.5
+  rainId: amb_rain
+  rainVolume: 0.6
+  startMood: 0
+--- !u!1 &9006702023554869450
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7705399004947974757}
+  - component: {fileID: 7187644269129416996}
+  m_Layer: 0
+  m_Name: AudioManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7705399004947974757
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9006702023554869450}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 9154802479450212221}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7187644269129416996
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9006702023554869450}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 71d2d278719842549984399d2747b630, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Fener.Audio.AudioManager
+  library: {fileID: 11400000, guid: 7af76191d91992e40825595ba4593f49, type: 2}
+  poolSize: 32
+  logUnknownIds: 1

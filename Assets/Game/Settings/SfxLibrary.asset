@@ -1,0 +1,1720 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 377c18d79299c5c45961c5a4cba79837, type: 3}
+  m_Name: SfxLibrary
+  m_EditorClassIdentifier: Assembly-CSharp::Fener.Audio.SfxLibrary
+  entries:
+  - id: footstep_sand
+    variations:
+    - {fileID: 8300000, guid: f3032e19e38b5634486f130c476349d0, type: 3}
+    - {fileID: 8300000, guid: dc4285463c9428d47874aff6f37c2bd4, type: 3}
+    - {fileID: 8300000, guid: 42ecfd2b57f8a614f8fa7871e6df1c4b, type: 3}
+    - {fileID: 8300000, guid: bf69eadfeb98eac478b310832e226e18, type: 3}
+    volume: 0.5
+    pitchRandom: 0.08
+    spatialBlend: 1
+    minDistance: 1
+    maxDistance: 18
+    category: 0
+    loop: 0
+    maxInstances: 8
+  - id: footstep_wood
+    variations:
+    - {fileID: 8300000, guid: 82c3eb44883006141a3a2a8e4b6b7d1d, type: 3}
+    - {fileID: 8300000, guid: 77f0887c93054dc4ea67e13ea635a9c2, type: 3}
+    - {fileID: 8300000, guid: c529dd2ecdde3aa4ba48027b0476645d, type: 3}
+    - {fileID: 8300000, guid: e138d98625f6df1428b4c8fa29a999dd, type: 3}
+    volume: 0.55
+    pitchRandom: 0.08
+    spatialBlend: 1
+    minDistance: 1
+    maxDistance: 18
+    category: 0
+    loop: 0
+    maxInstances: 8
+  - id: footstep_stone
+    variations:
+    - {fileID: 8300000, guid: 0cbf43950ae5f1c43aaeaf63f3b3950b, type: 3}
+    - {fileID: 8300000, guid: 61c7ba6ca2728d94bb271f2e7fd8f219, type: 3}
+    - {fileID: 8300000, guid: 29290949a6da9af409f5070f4b8a2275, type: 3}
+    - {fileID: 8300000, guid: 7fe707bfec9b2b94f874fe95262faa00, type: 3}
+    volume: 0.5
+    pitchRandom: 0.08
+    spatialBlend: 1
+    minDistance: 1
+    maxDistance: 18
+    category: 0
+    loop: 0
+    maxInstances: 8
+  - id: jump
+    variations:
+    - {fileID: 8300000, guid: ed4862344da829e4b88b809db344394e, type: 3}
+    volume: 0.5
+    pitchRandom: 0.06
+    spatialBlend: 1
+    minDistance: 1.5
+    maxDistance: 20
+    category: 0
+    loop: 0
+    maxInstances: 6
+  - id: land
+    variations:
+    - {fileID: 8300000, guid: 79474724b4e2f8f44a2f4e973d8a9b46, type: 3}
+    volume: 0.7
+    pitchRandom: 0.08
+    spatialBlend: 1
+    minDistance: 1.5
+    maxDistance: 22
+    category: 0
+    loop: 0
+    maxInstances: 6
+  - id: ragdoll
+    variations:
+    - {fileID: 8300000, guid: c629f1ebd39b6ad4b92b8884f502bc7b, type: 3}
+    volume: 0.85
+    pitchRandom: 0.1
+    spatialBlend: 1
+    minDistance: 2
+    maxDistance: 30
+    category: 0
+    loop: 0
+    maxInstances: 6
+  - id: grab
+    variations:
+    - {fileID: 8300000, guid: 89e20732aae4cf14da41fc7b643744db, type: 3}
+    volume: 0.5
+    pitchRandom: 0.08
+    spatialBlend: 1
+    minDistance: 1
+    maxDistance: 15
+    category: 0
+    loop: 0
+    maxInstances: 6
+  - id: throw
+    variations:
+    - {fileID: 8300000, guid: ff6c5c68ebaa38b4f8aaaeeba1b49ed4, type: 3}
+    volume: 0.6
+    pitchRandom: 0.08
+    spatialBlend: 1
+    minDistance: 1.5
+    maxDistance: 20
+    category: 0
+    loop: 0
+    maxInstances: 6
+  - id: bush_rustle
+    variations:
+    - {fileID: 8300000, guid: 1fd559a99f5e9304a91d5fd63b5447ec, type: 3}
+    volume: 0.45
+    pitchRandom: 0.12
+    spatialBlend: 1
+    minDistance: 1
+    maxDistance: 14
+    category: 0
+    loop: 0
+    maxInstances: 6
+  - id: drop
+    variations:
+    - {fileID: 8300000, guid: 5e70cb58865a65d4897ccd529622c244, type: 3}
+    volume: 0.65
+    pitchRandom: 0.08
+    spatialBlend: 1
+    minDistance: 1.5
+    maxDistance: 20
+    category: 0
+    loop: 0
+    maxInstances: 6
+  - id: impact_wood
+    variations:
+    - {fileID: 8300000, guid: cf9f737b2e3bcd94b85ff280609a0d0a, type: 3}
+    volume: 0.8
+    pitchRandom: 0.1
+    spatialBlend: 1
+    minDistance: 2
+    maxDistance: 30
+    category: 0
+    loop: 0
+    maxInstances: 8
+  - id: impact_metal
+    variations:
+    - {fileID: 8300000, guid: 76b8eabbc68c55649a6cfa6268862181, type: 3}
+    volume: 0.75
+    pitchRandom: 0.08
+    spatialBlend: 1
+    minDistance: 2
+    maxDistance: 35
+    category: 0
+    loop: 0
+    maxInstances: 8
+  - id: impact_glass
+    variations:
+    - {fileID: 8300000, guid: c11cbcb562cbbfa45989e149191ae661, type: 3}
+    volume: 0.7
+    pitchRandom: 0.08
+    spatialBlend: 1
+    minDistance: 2
+    maxDistance: 30
+    category: 0
+    loop: 0
+    maxInstances: 8
+  - id: break_glass
+    variations:
+    - {fileID: 8300000, guid: ae4ac53287a118944a72507c8e387bc2, type: 3}
+    volume: 0.85
+    pitchRandom: 0.06
+    spatialBlend: 1
+    minDistance: 3
+    maxDistance: 35
+    category: 0
+    loop: 0
+    maxInstances: 6
+  - id: lantern_click
+    variations:
+    - {fileID: 8300000, guid: 1c83852b9faa4bd478863ca634dfd41b, type: 3}
+    volume: 0.55
+    pitchRandom: 0.05
+    spatialBlend: 1
+    minDistance: 1
+    maxDistance: 12
+    category: 0
+    loop: 0
+    maxInstances: 6
+  - id: flare_ignite
+    variations:
+    - {fileID: 8300000, guid: 263e86da1b9e81c47a716d7226b08308, type: 3}
+    volume: 0.85
+    pitchRandom: 0.05
+    spatialBlend: 1
+    minDistance: 2
+    maxDistance: 35
+    category: 0
+    loop: 0
+    maxInstances: 6
+  - id: flare_loop
+    variations:
+    - {fileID: 8300000, guid: 4572a021d2b9ad44f946445b013e714d, type: 3}
+    volume: 0.55
+    pitchRandom: 0.02
+    spatialBlend: 1
+    minDistance: 2
+    maxDistance: 30
+    category: 0
+    loop: 1
+    maxInstances: 8
+  - id: wrench_hit
+    variations:
+    - {fileID: 8300000, guid: ce638309bd57ace47b523f6e362f20d0, type: 3}
+    volume: 0.8
+    pitchRandom: 0.08
+    spatialBlend: 1
+    minDistance: 2
+    maxDistance: 30
+    category: 0
+    loop: 0
+    maxInstances: 6
+  - id: slap
+    variations:
+    - {fileID: 8300000, guid: 639866796cf8cc144970c7bcef4a8c1c, type: 3}
+    volume: 0.8
+    pitchRandom: 0.1
+    spatialBlend: 1
+    minDistance: 2
+    maxDistance: 25
+    category: 0
+    loop: 0
+    maxInstances: 6
+  - id: oof
+    variations:
+    - {fileID: 8300000, guid: daeca5d68f77472428a9501d89db236d, type: 3}
+    volume: 0.85
+    pitchRandom: 0.1
+    spatialBlend: 1
+    minDistance: 2
+    maxDistance: 28
+    category: 0
+    loop: 0
+    maxInstances: 6
+  - id: telegraph
+    variations:
+    - {fileID: 8300000, guid: 235b6efe921eac84da852d390175885f, type: 3}
+    volume: 0.6
+    pitchRandom: 0.02
+    spatialBlend: 0
+    minDistance: 2
+    maxDistance: 40
+    category: 1
+    loop: 0
+    maxInstances: 4
+  - id: ghost_whoosh
+    variations:
+    - {fileID: 8300000, guid: 202f14ea7e2ebde488e156c9b7516e41, type: 3}
+    volume: 0.6
+    pitchRandom: 0.1
+    spatialBlend: 1
+    minDistance: 2
+    maxDistance: 25
+    category: 0
+    loop: 0
+    maxInstances: 6
+  - id: ghost_boo
+    variations:
+    - {fileID: 8300000, guid: 25a692e0d03cf4f44828fe9cbdd8c8ec, type: 3}
+    volume: 0.9
+    pitchRandom: 0.08
+    spatialBlend: 1
+    minDistance: 3
+    maxDistance: 35
+    category: 0
+    loop: 0
+    maxInstances: 6
+  - id: ghost_push
+    variations:
+    - {fileID: 8300000, guid: 6775e2e46b89a5c47a5b0e13526fe0da, type: 3}
+    volume: 0.7
+    pitchRandom: 0.08
+    spatialBlend: 1
+    minDistance: 2
+    maxDistance: 25
+    category: 0
+    loop: 0
+    maxInstances: 6
+  - id: ping
+    variations:
+    - {fileID: 8300000, guid: 30c33622357777244b2de34edfcab44d, type: 3}
+    volume: 0.75
+    pitchRandom: 0.01
+    spatialBlend: 0.7
+    minDistance: 6
+    maxDistance: 150
+    category: 0
+    loop: 0
+    maxInstances: 4
+  - id: revive
+    variations:
+    - {fileID: 8300000, guid: e319d5c4ce17ade4393198b279708eb3, type: 3}
+    volume: 0.9
+    pitchRandom: 0.02
+    spatialBlend: 1
+    minDistance: 4
+    maxDistance: 60
+    category: 0
+    loop: 0
+    maxInstances: 6
+  - id: emote_wave
+    variations:
+    - {fileID: 8300000, guid: 8524be9155848db4189444e4a6df273a, type: 3}
+    volume: 0.65
+    pitchRandom: 0.06
+    spatialBlend: 1
+    minDistance: 2
+    maxDistance: 25
+    category: 0
+    loop: 0
+    maxInstances: 6
+  - id: ui_click
+    variations:
+    - {fileID: 8300000, guid: 7bf8a0718afcab145a61b81f3b2dd295, type: 3}
+    volume: 0.55
+    pitchRandom: 0.04
+    spatialBlend: 0
+    minDistance: 2
+    maxDistance: 40
+    category: 1
+    loop: 0
+    maxInstances: 4
+  - id: ui_hover
+    variations:
+    - {fileID: 8300000, guid: e3842c4345bb7784ab640fb46788e4a3, type: 3}
+    volume: 0.3
+    pitchRandom: 0.04
+    spatialBlend: 0
+    minDistance: 2
+    maxDistance: 40
+    category: 1
+    loop: 0
+    maxInstances: 4
+  - id: ui_type
+    variations:
+    - {fileID: 8300000, guid: d310e0695a3e9ca46ad8e49559f06fae, type: 3}
+    volume: 0.5
+    pitchRandom: 0.08
+    spatialBlend: 0
+    minDistance: 2
+    maxDistance: 40
+    category: 1
+    loop: 0
+    maxInstances: 4
+  - id: ui_stamp
+    variations:
+    - {fileID: 8300000, guid: 784f52b011497534dbef425346ef4391, type: 3}
+    volume: 0.75
+    pitchRandom: 0.04
+    spatialBlend: 0
+    minDistance: 2
+    maxDistance: 40
+    category: 1
+    loop: 0
+    maxInstances: 4
+  - id: ui_paper
+    variations:
+    - {fileID: 8300000, guid: 936a1b151a7a7d14793e371b845fe52a, type: 3}
+    volume: 0.5
+    pitchRandom: 0.08
+    spatialBlend: 0
+    minDistance: 2
+    maxDistance: 40
+    category: 1
+    loop: 0
+    maxInstances: 4
+  - id: photo_shutter
+    variations:
+    - {fileID: 8300000, guid: 98e86f66d9616694ab18f7545a83536e, type: 3}
+    volume: 0.7
+    pitchRandom: 0.02
+    spatialBlend: 0
+    minDistance: 2
+    maxDistance: 40
+    category: 1
+    loop: 0
+    maxInstances: 4
+  - id: player_join
+    variations:
+    - {fileID: 8300000, guid: ec965bea59b279f41929eda73a234dcb, type: 3}
+    volume: 0.65
+    pitchRandom: 0.02
+    spatialBlend: 0
+    minDistance: 2
+    maxDistance: 40
+    category: 1
+    loop: 0
+    maxInstances: 4
+  - id: player_leave
+    variations:
+    - {fileID: 8300000, guid: b8a0f1297ee872740b5292373f92abf2, type: 3}
+    volume: 0.55
+    pitchRandom: 0.02
+    spatialBlend: 0
+    minDistance: 2
+    maxDistance: 40
+    category: 1
+    loop: 0
+    maxInstances: 4
+  - id: coin
+    variations:
+    - {fileID: 8300000, guid: 96d949091aa39bd41be0cbc75f6ff4c6, type: 3}
+    volume: 0.75
+    pitchRandom: 0.03
+    spatialBlend: 1
+    minDistance: 2
+    maxDistance: 30
+    category: 0
+    loop: 0
+    maxInstances: 6
+  - id: deposit
+    variations:
+    - {fileID: 8300000, guid: 10c825ad9d37c9c4bba01044380f118c, type: 3}
+    volume: 0.8
+    pitchRandom: 0.03
+    spatialBlend: 1
+    minDistance: 2
+    maxDistance: 30
+    category: 0
+    loop: 0
+    maxInstances: 6
+  - id: fuel_pour
+    variations:
+    - {fileID: 8300000, guid: 6d182a5ec4a6db94e8f76d651608c869, type: 3}
+    volume: 0.65
+    pitchRandom: 0.05
+    spatialBlend: 1
+    minDistance: 2
+    maxDistance: 20
+    category: 0
+    loop: 0
+    maxInstances: 6
+  - id: fire_feed
+    variations:
+    - {fileID: 8300000, guid: 0279a1d72f8a6334f8960a816e4514f4, type: 3}
+    volume: 0.8
+    pitchRandom: 0.08
+    spatialBlend: 1
+    minDistance: 2
+    maxDistance: 28
+    category: 0
+    loop: 0
+    maxInstances: 4
+  - id: skewer_sizzle
+    variations:
+    - {fileID: 8300000, guid: 7c316cb6131713b4c9235380a3f4749c, type: 3}
+    volume: 0.5
+    pitchRandom: 0.02
+    spatialBlend: 1
+    minDistance: 1.5
+    maxDistance: 14
+    category: 0
+    loop: 1
+    maxInstances: 8
+  - id: skewer_crunch
+    variations:
+    - {fileID: 8300000, guid: 4f5b09836093d914885c7fdb652e6409, type: 3}
+    volume: 0.75
+    pitchRandom: 0.08
+    spatialBlend: 1
+    minDistance: 1.5
+    maxDistance: 18
+    category: 0
+    loop: 0
+    maxInstances: 4
+  - id: skewer_yuck
+    variations:
+    - {fileID: 8300000, guid: 38fef30112989be4c8157e976a7403dd, type: 3}
+    volume: 0.75
+    pitchRandom: 0.1
+    spatialBlend: 1
+    minDistance: 1.5
+    maxDistance: 18
+    category: 0
+    loop: 0
+    maxInstances: 4
+  - id: skewer_cough
+    variations:
+    - {fileID: 8300000, guid: 7641daccc4378af408d61e41bbe960c7, type: 3}
+    volume: 0.8
+    pitchRandom: 0.08
+    spatialBlend: 1
+    minDistance: 1.5
+    maxDistance: 20
+    category: 0
+    loop: 0
+    maxInstances: 4
+  - id: catapult_creak
+    variations:
+    - {fileID: 8300000, guid: 7c5743ec22460fa45b05a9ea9fb5ea8c, type: 3}
+    volume: 0.7
+    pitchRandom: 0.08
+    spatialBlend: 1
+    minDistance: 2
+    maxDistance: 30
+    category: 0
+    loop: 0
+    maxInstances: 4
+  - id: catapult_whoosh
+    variations:
+    - {fileID: 8300000, guid: a62c803982b289d44ab0bf76057743e9, type: 3}
+    volume: 0.8
+    pitchRandom: 0.06
+    spatialBlend: 1
+    minDistance: 3
+    maxDistance: 45
+    category: 0
+    loop: 0
+    maxInstances: 3
+  - id: catapult_thunk
+    variations:
+    - {fileID: 8300000, guid: 22131966e1b581f4f8c830fba9ecb95d, type: 3}
+    volume: 0.9
+    pitchRandom: 0.05
+    spatialBlend: 1
+    minDistance: 4
+    maxDistance: 60
+    category: 0
+    loop: 0
+    maxInstances: 3
+  - id: catapult_net
+    variations:
+    - {fileID: 8300000, guid: 0a2059deeb158e04b8b4dfeb0a5bac30, type: 3}
+    volume: 0.85
+    pitchRandom: 0.08
+    spatialBlend: 1
+    minDistance: 3
+    maxDistance: 45
+    category: 0
+    loop: 0
+    maxInstances: 3
+  - id: catapult_wheee
+    variations:
+    - {fileID: 8300000, guid: e1efe90e10d2e964c9a9d3eae27b90bb, type: 3}
+    volume: 0.95
+    pitchRandom: 0.12
+    spatialBlend: 1
+    minDistance: 4
+    maxDistance: 70
+    category: 0
+    loop: 0
+    maxInstances: 4
+  - id: catapult_boing
+    variations:
+    - {fileID: 8300000, guid: 363855d9a67d03147bf8dd488d1b11c8, type: 3}
+    volume: 0.9
+    pitchRandom: 0.08
+    spatialBlend: 1
+    minDistance: 3
+    maxDistance: 50
+    category: 0
+    loop: 0
+    maxInstances: 3
+  - id: crank_ratchet
+    variations:
+    - {fileID: 8300000, guid: 0d2164f0be5983b438327b4b22f21e3b, type: 3}
+    - {fileID: 8300000, guid: 066f66950e331f84d9382162bac2a0b1, type: 3}
+    - {fileID: 8300000, guid: adc96dad33832e14ca9b74aa3c3b43e8, type: 3}
+    volume: 0.6
+    pitchRandom: 0.02
+    spatialBlend: 1
+    minDistance: 2
+    maxDistance: 25
+    category: 0
+    loop: 1
+    maxInstances: 8
+  - id: wipe
+    variations:
+    - {fileID: 8300000, guid: 1777c6e91a276cf4f9d4877591bb84fd, type: 3}
+    volume: 0.5
+    pitchRandom: 0.02
+    spatialBlend: 1
+    minDistance: 1.5
+    maxDistance: 18
+    category: 0
+    loop: 1
+    maxInstances: 8
+  - id: wrench_tighten
+    variations:
+    - {fileID: 8300000, guid: b6a2e8b0231e10544bf74cb3b343bb55, type: 3}
+    - {fileID: 8300000, guid: a778b051156ece647b17b5d69c0efcd2, type: 3}
+    - {fileID: 8300000, guid: 241765a811c04d043a1f1fcc8791c5b1, type: 3}
+    volume: 0.7
+    pitchRandom: 0.05
+    spatialBlend: 1
+    minDistance: 2
+    maxDistance: 25
+    category: 0
+    loop: 0
+    maxInstances: 8
+  - id: valve_squeak
+    variations:
+    - {fileID: 8300000, guid: 8ddaf8ea0c7552f4cb7f386e38bf3503, type: 3}
+    - {fileID: 8300000, guid: e05a0cf0c2b355440846f321077c00f5, type: 3}
+    - {fileID: 8300000, guid: f195595480ab7b04f82bcbc63a99e7fd, type: 3}
+    volume: 0.55
+    pitchRandom: 0.06
+    spatialBlend: 1
+    minDistance: 2
+    maxDistance: 25
+    category: 0
+    loop: 0
+    maxInstances: 8
+  - id: valve_turn
+    variations:
+    - {fileID: 8300000, guid: abfdbfeb983917e478de85f6c6eee13d, type: 3}
+    - {fileID: 8300000, guid: 15a7d3f5a070ed74f96c8e9b3b11f6ce, type: 3}
+    - {fileID: 8300000, guid: 88d55f03fd1f86044a00a3dd1017b473, type: 3}
+    - {fileID: 8300000, guid: b054ffbd5b32ced4f86cc5e1e51e1712, type: 3}
+    volume: 0.65
+    pitchRandom: 0.05
+    spatialBlend: 1
+    minDistance: 2
+    maxDistance: 22
+    category: 0
+    loop: 0
+    maxInstances: 8
+  - id: leak_fixed
+    variations:
+    - {fileID: 8300000, guid: ccfc21f9609cff7429ba79186b45a280, type: 3}
+    - {fileID: 8300000, guid: c9d025c8c8422284784af1547a425141, type: 3}
+    - {fileID: 8300000, guid: 76f0b0793462cce4aa86f5a28b958922, type: 3}
+    volume: 0.75
+    pitchRandom: 0.04
+    spatialBlend: 1
+    minDistance: 2
+    maxDistance: 28
+    category: 0
+    loop: 0
+    maxInstances: 8
+  - id: gear_unjam
+    variations:
+    - {fileID: 8300000, guid: 2f318e99128bd8b4088615f70fec20f5, type: 3}
+    - {fileID: 8300000, guid: d507e5bbed5ee40428a9e8db86d36fd9, type: 3}
+    - {fileID: 8300000, guid: 6b4102b6b491f1344b72f21168da4f5b, type: 3}
+    volume: 0.85
+    pitchRandom: 0.04
+    spatialBlend: 1
+    minDistance: 3
+    maxDistance: 35
+    category: 0
+    loop: 0
+    maxInstances: 8
+  - id: well_winch
+    variations:
+    - {fileID: 8300000, guid: 996a4af4651fc7c409eaed337c8833be, type: 3}
+    - {fileID: 8300000, guid: fe156e3cdb2e7d248b0d39ef687cf5a5, type: 3}
+    - {fileID: 8300000, guid: 1745bc288083ab641865b388e767832d, type: 3}
+    volume: 0.6
+    pitchRandom: 0.02
+    spatialBlend: 1
+    minDistance: 2
+    maxDistance: 22
+    category: 0
+    loop: 1
+    maxInstances: 8
+  - id: door_creak
+    variations:
+    - {fileID: 8300000, guid: c9a2c4280e5bb0a49bb47be144480c61, type: 3}
+    - {fileID: 8300000, guid: 2ea7769008621c747875a8111166c68e, type: 3}
+    - {fileID: 8300000, guid: d9a7c31067c547a4aa4c10bfc17192c9, type: 3}
+    volume: 0.55
+    pitchRandom: 0.06
+    spatialBlend: 1
+    minDistance: 2
+    maxDistance: 22
+    category: 0
+    loop: 0
+    maxInstances: 8
+  - id: door_thump
+    variations:
+    - {fileID: 8300000, guid: 179f4ae40c8ace9489b3ac6655c81640, type: 3}
+    - {fileID: 8300000, guid: 8a582cf9b4352614eb9e9df24407f5df, type: 3}
+    - {fileID: 8300000, guid: 3f015d1759828c141ba340a090895c74, type: 3}
+    volume: 0.7
+    pitchRandom: 0.06
+    spatialBlend: 1
+    minDistance: 2
+    maxDistance: 28
+    category: 0
+    loop: 0
+    maxInstances: 8
+  - id: pick_hit_rock
+    variations:
+    - {fileID: 8300000, guid: d648d8a8c08e2524485c8337f892183c, type: 3}
+    - {fileID: 8300000, guid: d48daba31016c3a4b882d4898ccb5688, type: 3}
+    - {fileID: 8300000, guid: 8d04770dfa7eb044596be32192879452, type: 3}
+    volume: 0.8
+    pitchRandom: 0.06
+    spatialBlend: 1
+    minDistance: 2
+    maxDistance: 30
+    category: 0
+    loop: 0
+    maxInstances: 8
+  - id: rock_break
+    variations:
+    - {fileID: 8300000, guid: 673b342ddf3e31948b86203cec9ce0ed, type: 3}
+    volume: 0.95
+    pitchRandom: 0.05
+    spatialBlend: 1
+    minDistance: 4
+    maxDistance: 60
+    category: 0
+    loop: 0
+    maxInstances: 3
+  - id: rock_rumble
+    variations:
+    - {fileID: 8300000, guid: c81302ac10ce4354bbec9bc15d08f144, type: 3}
+    volume: 1
+    pitchRandom: 0.03
+    spatialBlend: 1
+    minDistance: 10
+    maxDistance: 140
+    category: 0
+    loop: 0
+    maxInstances: 2
+  - id: axe_thunk
+    variations:
+    - {fileID: 8300000, guid: 7425a17fddec80740a669cc690738941, type: 3}
+    - {fileID: 8300000, guid: a0c657a1e77d782489f531463309cc68, type: 3}
+    - {fileID: 8300000, guid: 8403aa8aa46ecb547926050c66adfbc6, type: 3}
+    volume: 0.8
+    pitchRandom: 0.06
+    spatialBlend: 1
+    minDistance: 2
+    maxDistance: 30
+    category: 0
+    loop: 0
+    maxInstances: 8
+  - id: trapdoor_creak
+    variations:
+    - {fileID: 8300000, guid: ade7bab8b1334eb4f8e02eea5327745a, type: 3}
+    volume: 0.7
+    pitchRandom: 0.05
+    spatialBlend: 1
+    minDistance: 2
+    maxDistance: 24
+    category: 0
+    loop: 0
+    maxInstances: 3
+  - id: crane_winch
+    variations:
+    - {fileID: 8300000, guid: 19c08ad4960bbde489b6b6ade7a41bbe, type: 3}
+    - {fileID: 8300000, guid: 6dd02324c529b4a4ca49177cfa202a37, type: 3}
+    volume: 0.6
+    pitchRandom: 0.02
+    spatialBlend: 1
+    minDistance: 2
+    maxDistance: 26
+    category: 0
+    loop: 1
+    maxInstances: 8
+  - id: crane_bell
+    variations:
+    - {fileID: 8300000, guid: 58038c0bf87c8d0409f012667d7d9d91, type: 3}
+    volume: 0.85
+    pitchRandom: 0.02
+    spatialBlend: 1
+    minDistance: 4
+    maxDistance: 70
+    category: 0
+    loop: 0
+    maxInstances: 3
+  - id: rope_snap
+    variations:
+    - {fileID: 8300000, guid: c0781508244dc24468628d572ea98e21, type: 3}
+    volume: 0.95
+    pitchRandom: 0.04
+    spatialBlend: 1
+    minDistance: 4
+    maxDistance: 60
+    category: 0
+    loop: 0
+    maxInstances: 2
+  - id: rope_creak
+    variations:
+    - {fileID: 8300000, guid: ba0ceb03ef65c8147a173b614a9d0240, type: 3}
+    - {fileID: 8300000, guid: 684a6541618e5ce409a5fd2ec206388d, type: 3}
+    - {fileID: 8300000, guid: db3a6d57bbecde64f927cdee79d42224, type: 3}
+    volume: 0.6
+    pitchRandom: 0.06
+    spatialBlend: 1
+    minDistance: 2
+    maxDistance: 26
+    category: 0
+    loop: 0
+    maxInstances: 4
+  - id: zip_whirr
+    variations:
+    - {fileID: 8300000, guid: 6e2d26bdd05c0324aa81cf783af13040, type: 3}
+    volume: 0.6
+    pitchRandom: 0.02
+    spatialBlend: 1
+    minDistance: 2
+    maxDistance: 30
+    category: 0
+    loop: 1
+    maxInstances: 8
+  - id: zip_bump
+    variations:
+    - {fileID: 8300000, guid: 5753726dc0421df46bcf861441153c17, type: 3}
+    volume: 0.85
+    pitchRandom: 0.06
+    spatialBlend: 1
+    minDistance: 3
+    maxDistance: 40
+    category: 0
+    loop: 0
+    maxInstances: 3
+  - id: sling_stretch
+    variations:
+    - {fileID: 8300000, guid: fe8eec68f89fc3e4db2615a0e7b4c4ec, type: 3}
+    volume: 0.6
+    pitchRandom: 0.05
+    spatialBlend: 1
+    minDistance: 2
+    maxDistance: 24
+    category: 0
+    loop: 0
+    maxInstances: 3
+  - id: sling_twang
+    variations:
+    - {fileID: 8300000, guid: 7a997000d62b0904281be251e4faa637, type: 3}
+    volume: 0.9
+    pitchRandom: 0.06
+    spatialBlend: 1
+    minDistance: 3
+    maxDistance: 50
+    category: 0
+    loop: 0
+    maxInstances: 3
+  - id: hay_flump
+    variations:
+    - {fileID: 8300000, guid: 09d28d51b9df48f4ba647f564e72c237, type: 3}
+    volume: 0.8
+    pitchRandom: 0.08
+    spatialBlend: 1
+    minDistance: 2
+    maxDistance: 30
+    category: 0
+    loop: 0
+    maxInstances: 3
+  - id: oil_glug
+    variations:
+    - {fileID: 8300000, guid: de17a145177c2454fb647fbbbf69ba06, type: 3}
+    volume: 0.7
+    pitchRandom: 0.05
+    spatialBlend: 1
+    minDistance: 2
+    maxDistance: 20
+    category: 0
+    loop: 0
+    maxInstances: 3
+  - id: oil_drip
+    variations:
+    - {fileID: 8300000, guid: a1d1d0ee96408604fb5d12786c3aa3e2, type: 3}
+    - {fileID: 8300000, guid: a7c7cb2d9000a4b458831248db86707c, type: 3}
+    - {fileID: 8300000, guid: 02ccae417706adf44a09b5544c0a9a23, type: 3}
+    volume: 0.4
+    pitchRandom: 0.06
+    spatialBlend: 1
+    minDistance: 1
+    maxDistance: 8
+    category: 0
+    loop: 0
+    maxInstances: 4
+  - id: shift_bell
+    variations:
+    - {fileID: 8300000, guid: 16068cee5ba2ed242a0784c65a10f557, type: 3}
+    volume: 0.95
+    pitchRandom: 0.01
+    spatialBlend: 1
+    minDistance: 8
+    maxDistance: 160
+    category: 0
+    loop: 0
+    maxInstances: 2
+  - id: spirit_bell
+    variations:
+    - {fileID: 8300000, guid: ddd1578c20c094843bf5a108458e2750, type: 3}
+    volume: 0.9
+    pitchRandom: 0.01
+    spatialBlend: 1
+    minDistance: 5
+    maxDistance: 80
+    category: 0
+    loop: 0
+    maxInstances: 3
+  - id: ship_horn
+    variations:
+    - {fileID: 8300000, guid: 5e6f5b87965e86c4db646f58de521c3c, type: 3}
+    volume: 1
+    pitchRandom: 0.03
+    spatialBlend: 1
+    minDistance: 30
+    maxDistance: 450
+    category: 0
+    loop: 0
+    maxInstances: 3
+  - id: fog_horn
+    variations:
+    - {fileID: 8300000, guid: 21b7a915b1736a5479eb7d04ea225a18, type: 3}
+    volume: 1
+    pitchRandom: 0.01
+    spatialBlend: 1
+    minDistance: 35
+    maxDistance: 500
+    category: 0
+    loop: 0
+    maxInstances: 2
+  - id: fog_horn_hand
+    variations:
+    - {fileID: 8300000, guid: 9c5560e21cdef274c91459c91ab5dfa5, type: 3}
+    volume: 1
+    pitchRandom: 0.01
+    spatialBlend: 1
+    minDistance: 30
+    maxDistance: 600
+    category: 0
+    loop: 0
+    maxInstances: 3
+  - id: foghorn_crank
+    variations:
+    - {fileID: 8300000, guid: aacbf6653e040784f97758a933c9750a, type: 3}
+    volume: 0.6
+    pitchRandom: 0.02
+    spatialBlend: 1
+    minDistance: 2
+    maxDistance: 22
+    category: 0
+    loop: 1
+    maxInstances: 8
+  - id: autohorn_tick
+    variations:
+    - {fileID: 8300000, guid: e4662e366e77b7e4b83821e21db2758f, type: 3}
+    volume: 0.5
+    pitchRandom: 0.02
+    spatialBlend: 1
+    minDistance: 1.5
+    maxDistance: 14
+    category: 0
+    loop: 1
+    maxInstances: 8
+  - id: gull_honk
+    variations:
+    - {fileID: 8300000, guid: 040dce0958f083f4a80b7a008e91ed49, type: 3}
+    volume: 1
+    pitchRandom: 0.04
+    spatialBlend: 1
+    minDistance: 12
+    maxDistance: 320
+    category: 0
+    loop: 0
+    maxInstances: 3
+  - id: thunder
+    variations:
+    - {fileID: 8300000, guid: 54a6c174c8d57ba458d81b554e4fda58, type: 3}
+    - {fileID: 8300000, guid: 046d03bac8d9d0741ab8f06e05f4ff44, type: 3}
+    - {fileID: 8300000, guid: 85f294ab0b98f9c408d54627c564d269, type: 3}
+    volume: 1
+    pitchRandom: 0.06
+    spatialBlend: 0
+    minDistance: 2
+    maxDistance: 40
+    category: 0
+    loop: 0
+    maxInstances: 3
+  - id: lightning_crack
+    variations:
+    - {fileID: 8300000, guid: f253bef830f63f847a9c1bc45d24e2ff, type: 3}
+    volume: 1
+    pitchRandom: 0.05
+    spatialBlend: 1
+    minDistance: 15
+    maxDistance: 400
+    category: 0
+    loop: 0
+    maxInstances: 2
+  - id: lightning_charge
+    variations:
+    - {fileID: 8300000, guid: 7876a6e23ab1ffb40a8b4e04ddaa754c, type: 3}
+    volume: 0.85
+    pitchRandom: 0.04
+    spatialBlend: 1
+    minDistance: 3
+    maxDistance: 40
+    category: 0
+    loop: 0
+    maxInstances: 2
+  - id: gust_whoosh
+    variations:
+    - {fileID: 8300000, guid: 68045f71c83faae4ea77b10a42d62a13, type: 3}
+    volume: 0.7
+    pitchRandom: 0.1
+    spatialBlend: 0
+    minDistance: 2
+    maxDistance: 40
+    category: 0
+    loop: 0
+    maxInstances: 2
+  - id: teeth_chatter
+    variations:
+    - {fileID: 8300000, guid: 7f015ecf408e22a4fb65fa9b6e96bdef, type: 3}
+    volume: 0.6
+    pitchRandom: 0.1
+    spatialBlend: 1
+    minDistance: 1
+    maxDistance: 10
+    category: 0
+    loop: 0
+    maxInstances: 3
+  - id: storm_rain_heavy
+    variations:
+    - {fileID: 8300000, guid: a1b45f4f70d88c64cbb496c2ace099f3, type: 3}
+    volume: 0.8
+    pitchRandom: 0
+    spatialBlend: 0
+    minDistance: 2
+    maxDistance: 25
+    category: 2
+    loop: 1
+    maxInstances: 4
+  - id: storm_wind_howl
+    variations:
+    - {fileID: 8300000, guid: e6205175697efc04a864f35525c175d8, type: 3}
+    volume: 0.75
+    pitchRandom: 0
+    spatialBlend: 0
+    minDistance: 2
+    maxDistance: 25
+    category: 2
+    loop: 1
+    maxInstances: 4
+  - id: fog_rumble
+    variations:
+    - {fileID: 8300000, guid: 2b98e539668fb9e4385590e18e03c2ce, type: 3}
+    volume: 0.9
+    pitchRandom: 0
+    spatialBlend: 0
+    minDistance: 2
+    maxDistance: 40
+    category: 0
+    loop: 0
+    maxInstances: 1
+  - id: wave_warning
+    variations:
+    - {fileID: 8300000, guid: 6dd3c41e0440c364bbdd5c26bbed295f, type: 3}
+    volume: 0.95
+    pitchRandom: 0
+    spatialBlend: 0
+    minDistance: 2
+    maxDistance: 40
+    category: 0
+    loop: 0
+    maxInstances: 1
+  - id: wave_crash
+    variations:
+    - {fileID: 8300000, guid: 483f84b86354acb4a920b9d78562e204, type: 3}
+    volume: 0.95
+    pitchRandom: 0.05
+    spatialBlend: 0.75
+    minDistance: 20
+    maxDistance: 250
+    category: 0
+    loop: 0
+    maxInstances: 3
+  - id: ship_crash
+    variations:
+    - {fileID: 8300000, guid: 22e327585c9c1d144ae941ce3ea7b925, type: 3}
+    volume: 1
+    pitchRandom: 0.05
+    spatialBlend: 1
+    minDistance: 15
+    maxDistance: 250
+    category: 0
+    loop: 0
+    maxInstances: 3
+  - id: gen_engine
+    variations:
+    - {fileID: 8300000, guid: 5662772cd3f46a14f9f3f424893175d2, type: 3}
+    volume: 0.6
+    pitchRandom: 0.02
+    spatialBlend: 1
+    minDistance: 3
+    maxDistance: 35
+    category: 0
+    loop: 1
+    maxInstances: 8
+  - id: gen_pull
+    variations:
+    - {fileID: 8300000, guid: 586a4c4ede3b4d540905302fca834045, type: 3}
+    - {fileID: 8300000, guid: 5396170102f1e0744bd7e4793fc80ef8, type: 3}
+    - {fileID: 8300000, guid: af7aded1ab8d26e4c987408591852de9, type: 3}
+    volume: 0.8
+    pitchRandom: 0.05
+    spatialBlend: 1
+    minDistance: 2
+    maxDistance: 30
+    category: 0
+    loop: 0
+    maxInstances: 4
+  - id: gen_start
+    variations:
+    - {fileID: 8300000, guid: 400d5dd487db1e94fa575e4230bd1359, type: 3}
+    volume: 0.85
+    pitchRandom: 0.04
+    spatialBlend: 1
+    minDistance: 3
+    maxDistance: 35
+    category: 0
+    loop: 0
+    maxInstances: 3
+  - id: gen_sputter
+    variations:
+    - {fileID: 8300000, guid: 591296c61311e814885065ac9cc34779, type: 3}
+    - {fileID: 8300000, guid: 4a59c10d3652f984191b25cf46388336, type: 3}
+    - {fileID: 8300000, guid: 98c23fc0b34d8964facfd928c70a7370, type: 3}
+    volume: 0.75
+    pitchRandom: 0.06
+    spatialBlend: 1
+    minDistance: 3
+    maxDistance: 40
+    category: 0
+    loop: 0
+    maxInstances: 4
+  - id: gen_stop
+    variations:
+    - {fileID: 8300000, guid: a9f0b20dafdd4a74d8a825927dc65dc1, type: 3}
+    volume: 0.8
+    pitchRandom: 0.04
+    spatialBlend: 1
+    minDistance: 3
+    maxDistance: 35
+    category: 0
+    loop: 0
+    maxInstances: 3
+  - id: lamp_line_on
+    variations:
+    - {fileID: 8300000, guid: 2ac9cce054b67d647908f24ef8a94a9b, type: 3}
+    - {fileID: 8300000, guid: 4a543c07ac2b7f041a153a52d2debe1d, type: 3}
+    - {fileID: 8300000, guid: fa4b41edbbcac9e46a7865848d866605, type: 3}
+    volume: 0.6
+    pitchRandom: 0.04
+    spatialBlend: 1
+    minDistance: 2
+    maxDistance: 30
+    category: 0
+    loop: 0
+    maxInstances: 4
+  - id: flare_fuse
+    variations:
+    - {fileID: 8300000, guid: 5e95873d6fa5fed4c85a1ffe741a918f, type: 3}
+    volume: 0.75
+    pitchRandom: 0.04
+    spatialBlend: 1
+    minDistance: 2
+    maxDistance: 25
+    category: 0
+    loop: 0
+    maxInstances: 3
+  - id: flare_whistle
+    variations:
+    - {fileID: 8300000, guid: 55bb0687bf553c44f8d1e771c35a6aa0, type: 3}
+    - {fileID: 8300000, guid: 6f7f3a8f4394c114197422978cf22e72, type: 3}
+    - {fileID: 8300000, guid: d5dce2d30cdd71a45bc1575eafd8b6bd, type: 3}
+    volume: 0.7
+    pitchRandom: 0.04
+    spatialBlend: 1
+    minDistance: 4
+    maxDistance: 120
+    category: 0
+    loop: 0
+    maxInstances: 6
+  - id: flare_pop
+    variations:
+    - {fileID: 8300000, guid: 6ba340763e16bf8409977e59a02a43f0, type: 3}
+    - {fileID: 8300000, guid: da509dc132ab28e4e98c2fda4a8cb274, type: 3}
+    - {fileID: 8300000, guid: cfab161127a3ff840bf1723fb2ef13bb, type: 3}
+    volume: 0.95
+    pitchRandom: 0.06
+    spatialBlend: 1
+    minDistance: 10
+    maxDistance: 300
+    category: 0
+    loop: 0
+    maxInstances: 6
+  - id: flare_dud
+    variations:
+    - {fileID: 8300000, guid: e1a6e5df9c0c66140b5c0edf3e9d65f9, type: 3}
+    volume: 0.8
+    pitchRandom: 0.06
+    spatialBlend: 1
+    minDistance: 3
+    maxDistance: 50
+    category: 0
+    loop: 0
+    maxInstances: 4
+  - id: cart_roll
+    variations:
+    - {fileID: 8300000, guid: c345d2d3c43809c42b5ccb23df342f93, type: 3}
+    volume: 0.6
+    pitchRandom: 0.02
+    spatialBlend: 1
+    minDistance: 2
+    maxDistance: 30
+    category: 0
+    loop: 1
+    maxInstances: 8
+  - id: cart_bump
+    variations:
+    - {fileID: 8300000, guid: 5166b7a38ac0c8f4aac41c64834d3611, type: 3}
+    - {fileID: 8300000, guid: 03ffb646c37c1e34fa818c241d0dc079, type: 3}
+    volume: 0.85
+    pitchRandom: 0.06
+    spatialBlend: 1
+    minDistance: 3
+    maxDistance: 40
+    category: 0
+    loop: 0
+    maxInstances: 3
+  - id: sled_slide
+    variations:
+    - {fileID: 8300000, guid: 7620d846072591847b74da327d523daa, type: 3}
+    volume: 0.6
+    pitchRandom: 0.02
+    spatialBlend: 1
+    minDistance: 2
+    maxDistance: 30
+    category: 0
+    loop: 1
+    maxInstances: 8
+  - id: pipe_creak
+    variations:
+    - {fileID: 8300000, guid: ff34770f1d50f83469b3d8fe2c94d3fb, type: 3}
+    - {fileID: 8300000, guid: 01fa3fdbbbb9c474aa64637ca3dc1a26, type: 3}
+    - {fileID: 8300000, guid: 42102653c67970c41b8ae974ea32b0e4, type: 3}
+    volume: 0.6
+    pitchRandom: 0.05
+    spatialBlend: 1
+    minDistance: 2
+    maxDistance: 26
+    category: 0
+    loop: 0
+    maxInstances: 3
+  - id: pipe_burst
+    variations:
+    - {fileID: 8300000, guid: 509fd8f5ea99b1946b3988531d7343ef, type: 3}
+    volume: 0.9
+    pitchRandom: 0.04
+    spatialBlend: 1
+    minDistance: 3
+    maxDistance: 50
+    category: 0
+    loop: 0
+    maxInstances: 2
+  - id: pipe_spray
+    variations:
+    - {fileID: 8300000, guid: f1d78a61870df7b4e8c7a148de0e705b, type: 3}
+    volume: 0.5
+    pitchRandom: 0.02
+    spatialBlend: 1
+    minDistance: 2
+    maxDistance: 22
+    category: 0
+    loop: 1
+    maxInstances: 8
+  - id: tree_crack
+    variations:
+    - {fileID: 8300000, guid: 21985dc918b7c0346928ec85d9fa091a, type: 3}
+    volume: 0.9
+    pitchRandom: 0.05
+    spatialBlend: 1
+    minDistance: 4
+    maxDistance: 60
+    category: 0
+    loop: 0
+    maxInstances: 3
+  - id: tree_fall
+    variations:
+    - {fileID: 8300000, guid: 1195baf387fe753439921459f5d35e55, type: 3}
+    volume: 1
+    pitchRandom: 0.05
+    spatialBlend: 1
+    minDistance: 6
+    maxDistance: 90
+    category: 0
+    loop: 0
+    maxInstances: 3
+  - id: radio_static
+    variations:
+    - {fileID: 8300000, guid: e1c64bde38adb834397e263d586578e6, type: 3}
+    volume: 0.45
+    pitchRandom: 0.02
+    spatialBlend: 1
+    minDistance: 1.5
+    maxDistance: 16
+    category: 0
+    loop: 1
+    maxInstances: 8
+  - id: radio_sos
+    variations:
+    - {fileID: 8300000, guid: 4732a69f4a7aa174c867f9814d59fff5, type: 3}
+    volume: 0.6
+    pitchRandom: 0.01
+    spatialBlend: 1
+    minDistance: 2
+    maxDistance: 30
+    category: 0
+    loop: 0
+    maxInstances: 2
+  - id: radio_dial
+    variations:
+    - {fileID: 8300000, guid: fa57b7caf91612246b8f89584b203f8a, type: 3}
+    - {fileID: 8300000, guid: 1e472a9b1b0ccfa4abffb2712161cdf2, type: 3}
+    - {fileID: 8300000, guid: c7444ab000aabf24a9de44171514b6c3, type: 3}
+    volume: 0.55
+    pitchRandom: 0.04
+    spatialBlend: 1
+    minDistance: 1.5
+    maxDistance: 18
+    category: 0
+    loop: 0
+    maxInstances: 3
+  - id: amb_eclipse_drone
+    variations:
+    - {fileID: 8300000, guid: dc88a39b7b6b8cb48bcee489db1b5b4b, type: 3}
+    volume: 0.7
+    pitchRandom: 0
+    spatialBlend: 0
+    minDistance: 2
+    maxDistance: 25
+    category: 2
+    loop: 1
+    maxInstances: 4
+  - id: eclipse_surge
+    variations:
+    - {fileID: 8300000, guid: d9df35ca71bd9b84ba382aaec2e59583, type: 3}
+    volume: 0.7
+    pitchRandom: 0.02
+    spatialBlend: 0
+    minDistance: 2
+    maxDistance: 40
+    category: 0
+    loop: 0
+    maxInstances: 1
+  - id: flagship_horn
+    variations:
+    - {fileID: 8300000, guid: d90bbfcc49b401943892ff6eb3ef24d2, type: 3}
+    volume: 1
+    pitchRandom: 0.01
+    spatialBlend: 1
+    minDistance: 40
+    maxDistance: 650
+    category: 0
+    loop: 0
+    maxInstances: 2
+  - id: finale_act
+    variations:
+    - {fileID: 8300000, guid: ad28339100e061d4ebffafeeba8a17d6, type: 3}
+    volume: 0.75
+    pitchRandom: 0.02
+    spatialBlend: 0
+    minDistance: 2
+    maxDistance: 40
+    category: 0
+    loop: 0
+    maxInstances: 4
+  - id: breakdown_alarm
+    variations:
+    - {fileID: 8300000, guid: a3c6f99dfe7cd0d46858bf7f70349b93, type: 3}
+    volume: 0.75
+    pitchRandom: 0.01
+    spatialBlend: 1
+    minDistance: 5
+    maxDistance: 80
+    category: 0
+    loop: 0
+    maxInstances: 2
+  - id: lamp_on
+    variations:
+    - {fileID: 8300000, guid: 2741c04cc95f6af4ab590906dc3fe941, type: 3}
+    volume: 0.8
+    pitchRandom: 0.02
+    spatialBlend: 1
+    minDistance: 4
+    maxDistance: 60
+    category: 0
+    loop: 0
+    maxInstances: 6
+  - id: lamp_off
+    variations:
+    - {fileID: 8300000, guid: ba5f32165e65226439d7ed46035b73c2, type: 3}
+    volume: 0.8
+    pitchRandom: 0.02
+    spatialBlend: 1
+    minDistance: 4
+    maxDistance: 60
+    category: 0
+    loop: 0
+    maxInstances: 6
+  - id: fuel_low_warning
+    variations:
+    - {fileID: 8300000, guid: 2e85d6ecd7a61e84c9fddfc169370e50, type: 3}
+    volume: 0.6
+    pitchRandom: 0.02
+    spatialBlend: 0
+    minDistance: 2
+    maxDistance: 40
+    category: 0
+    loop: 0
+    maxInstances: 4
+  - id: purchase
+    variations:
+    - {fileID: 8300000, guid: b942e94ab34bc09428317175b52ee368, type: 3}
+    volume: 0.8
+    pitchRandom: 0.02
+    spatialBlend: 0
+    minDistance: 2
+    maxDistance: 40
+    category: 1
+    loop: 0
+    maxInstances: 4
+  - id: modifier_select
+    variations:
+    - {fileID: 8300000, guid: d5b1ee600bda2de4c970b3ac5bbdc04b, type: 3}
+    volume: 0.8
+    pitchRandom: 0.02
+    spatialBlend: 0
+    minDistance: 2
+    maxDistance: 40
+    category: 1
+    loop: 0
+    maxInstances: 4
+  - id: quota_reached
+    variations:
+    - {fileID: 8300000, guid: e4f8dec275de00944930afd3ce71cb37, type: 3}
+    volume: 0.85
+    pitchRandom: 0.02
+    spatialBlend: 0
+    minDistance: 2
+    maxDistance: 40
+    category: 1
+    loop: 0
+    maxInstances: 4
+  - id: night_start
+    variations:
+    - {fileID: 8300000, guid: e48eb4b6f77c96b4b95b65132a21d5ee, type: 3}
+    volume: 0.9
+    pitchRandom: 0
+    spatialBlend: 0
+    minDistance: 2
+    maxDistance: 40
+    category: 3
+    loop: 0
+    maxInstances: 4
+  - id: dawn
+    variations:
+    - {fileID: 8300000, guid: 1ad7e9c369a705a488238921eae62bc0, type: 3}
+    volume: 0.85
+    pitchRandom: 0
+    spatialBlend: 0
+    minDistance: 2
+    maxDistance: 40
+    category: 3
+    loop: 0
+    maxInstances: 4
+  - id: success_jingle
+    variations:
+    - {fileID: 8300000, guid: 5988e83bbb5a6074ab6e85da36517a03, type: 3}
+    volume: 0.8
+    pitchRandom: 0
+    spatialBlend: 0
+    minDistance: 2
+    maxDistance: 40
+    category: 3
+    loop: 0
+    maxInstances: 4
+  - id: fail_jingle
+    variations:
+    - {fileID: 8300000, guid: f73ce070572d8d04f8508303a7c182ca, type: 3}
+    volume: 0.8
+    pitchRandom: 0
+    spatialBlend: 0
+    minDistance: 2
+    maxDistance: 40
+    category: 3
+    loop: 0
+    maxInstances: 4
+  - id: fired
+    variations:
+    - {fileID: 8300000, guid: 8ffc104a66028d241b99f3a870fc6001, type: 3}
+    volume: 0.95
+    pitchRandom: 0
+    spatialBlend: 0
+    minDistance: 2
+    maxDistance: 40
+    category: 3
+    loop: 0
+    maxInstances: 4
+  - id: countdown_tick
+    variations:
+    - {fileID: 8300000, guid: a3e098f9901fc3644a2cbc7ec0e227de, type: 3}
+    volume: 0.7
+    pitchRandom: 0
+    spatialBlend: 0
+    minDistance: 2
+    maxDistance: 40
+    category: 1
+    loop: 0
+    maxInstances: 4
+  - id: wraith_whisper
+    variations:
+    - {fileID: 8300000, guid: 6c5ed6fe6b1751b438b695dd306708ec, type: 3}
+    volume: 0.75
+    pitchRandom: 0.02
+    spatialBlend: 1
+    minDistance: 2
+    maxDistance: 25
+    category: 0
+    loop: 1
+    maxInstances: 8
+  - id: wraith_freeze
+    variations:
+    - {fileID: 8300000, guid: 97f988f04cbfaa14ea6eb1b374aea267, type: 3}
+    volume: 0.8
+    pitchRandom: 0.06
+    spatialBlend: 1
+    minDistance: 2
+    maxDistance: 30
+    category: 0
+    loop: 0
+    maxInstances: 6
+  - id: wraith_scream
+    variations:
+    - {fileID: 8300000, guid: 95e420e43810c544182740976ca9865a, type: 3}
+    volume: 1
+    pitchRandom: 0.06
+    spatialBlend: 1
+    minDistance: 3
+    maxDistance: 50
+    category: 0
+    loop: 0
+    maxInstances: 3
+  - id: gull_caw
+    variations:
+    - {fileID: 8300000, guid: 14b928b1e2fff9a4aac464c2e2e96dda, type: 3}
+    - {fileID: 8300000, guid: 821a1db37a5c56f488fb12985c4c16d4, type: 3}
+    volume: 0.65
+    pitchRandom: 0.1
+    spatialBlend: 1
+    minDistance: 3
+    maxDistance: 60
+    category: 0
+    loop: 0
+    maxInstances: 4
+  - id: gull_flap
+    variations:
+    - {fileID: 8300000, guid: e724c3d55e684f24aa952702cfb94dbd, type: 3}
+    volume: 0.5
+    pitchRandom: 0.1
+    spatialBlend: 1
+    minDistance: 2
+    maxDistance: 30
+    category: 0
+    loop: 0
+    maxInstances: 6
+  - id: crab_click
+    variations:
+    - {fileID: 8300000, guid: 98ac7093171bd4c48a1c7e1af27df443, type: 3}
+    volume: 0.5
+    pitchRandom: 0.12
+    spatialBlend: 1
+    minDistance: 1
+    maxDistance: 12
+    category: 0
+    loop: 0
+    maxInstances: 6
+  - id: crab_pinch
+    variations:
+    - {fileID: 8300000, guid: 523db1f4b9e71274c939b892f7ad8d0b, type: 3}
+    volume: 0.7
+    pitchRandom: 0.08
+    spatialBlend: 1
+    minDistance: 1
+    maxDistance: 15
+    category: 0
+    loop: 0
+    maxInstances: 6
+  - id: bird_chirp
+    variations:
+    - {fileID: 8300000, guid: 6c2e6d9225d41a2439c36c0e542f3e93, type: 3}
+    volume: 0.55
+    pitchRandom: 0.08
+    spatialBlend: 1
+    minDistance: 2
+    maxDistance: 25
+    category: 0
+    loop: 0
+    maxInstances: 6
+  - id: amb_ocean
+    variations:
+    - {fileID: 8300000, guid: 650870f63911942468aa3793ccb56410, type: 3}
+    volume: 0.8
+    pitchRandom: 0
+    spatialBlend: 0
+    minDistance: 2
+    maxDistance: 25
+    category: 2
+    loop: 1
+    maxInstances: 4
+  - id: amb_wind
+    variations:
+    - {fileID: 8300000, guid: 4435005279aef634a84c2a3e2bd9b113, type: 3}
+    volume: 0.7
+    pitchRandom: 0
+    spatialBlend: 0
+    minDistance: 2
+    maxDistance: 25
+    category: 2
+    loop: 1
+    maxInstances: 4
+  - id: amb_crickets
+    variations:
+    - {fileID: 8300000, guid: 4018813492875b742b674e409fb6550a, type: 3}
+    volume: 0.55
+    pitchRandom: 0
+    spatialBlend: 0
+    minDistance: 2
+    maxDistance: 25
+    category: 2
+    loop: 1
+    maxInstances: 4
+  - id: amb_stove_crackle
+    variations:
+    - {fileID: 8300000, guid: af68482809fbaab4f93a988c330aaae7, type: 3}
+    volume: 0.8
+    pitchRandom: 0
+    spatialBlend: 1
+    minDistance: 1.5
+    maxDistance: 15
+    category: 2
+    loop: 1
+    maxInstances: 4
+  - id: amb_rain
+    variations:
+    - {fileID: 8300000, guid: 72503e32880659d4482d078feb6bb5eb, type: 3}
+    volume: 0.7
+    pitchRandom: 0
+    spatialBlend: 0
+    minDistance: 2
+    maxDistance: 25
+    category: 2
+    loop: 1
+    maxInstances: 4
+  - id: amb_lamp_hum
+    variations:
+    - {fileID: 8300000, guid: 7c1a2bac73970854dbd33dde3cb0b53a, type: 3}
+    volume: 0.55
+    pitchRandom: 0
+    spatialBlend: 1
+    minDistance: 2
+    maxDistance: 20
+    category: 2
+    loop: 1
+    maxInstances: 4
+  - id: music_hub
+    variations:
+    - {fileID: 8300000, guid: a7bc75e5ea6458c4bbbb587567e8ae2f, type: 3}
+    volume: 0.75
+    pitchRandom: 0
+    spatialBlend: 0
+    minDistance: 2
+    maxDistance: 40
+    category: 3
+    loop: 1
+    maxInstances: 2
+  - id: music_night
+    variations:
+    - {fileID: 8300000, guid: 2117c52a93e439c49baa05efbdb6223e, type: 3}
+    volume: 0.8
+    pitchRandom: 0
+    spatialBlend: 0
+    minDistance: 2
+    maxDistance: 40
+    category: 3
+    loop: 1
+    maxInstances: 2
+  - id: music_menu
+    variations:
+    - {fileID: 8300000, guid: 44609e1b10d78724aa0a4ae3d357ed88, type: 3}
+    volume: 0.75
+    pitchRandom: 0
+    spatialBlend: 0
+    minDistance: 2
+    maxDistance: 40
+    category: 3
+    loop: 1
+    maxInstances: 2
+  - id: music_results
+    variations:
+    - {fileID: 8300000, guid: 7252f8c0c08662c4a8fbd941676c6d1e, type: 3}
+    volume: 0.75
+    pitchRandom: 0
+    spatialBlend: 0
+    minDistance: 2
+    maxDistance: 40
+    category: 3
+    loop: 1
+    maxInstances: 2

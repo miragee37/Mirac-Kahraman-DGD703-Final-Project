@@ -1,0 +1,1270 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e994ea30b53c0246b1709bd99637a18, type: 3}
+  m_Name: ArtLibrary
+  m_EditorClassIdentifier: Assembly-CSharp::Fener.Visual.ArtLibrary
+  meshes:
+  - key: Terrain_Island
+    asset: {fileID: 4300000, guid: 31cdacd3212c8cd49b7efa0eed9748be, type: 2}
+  - key: Terrain_Island_Col
+    asset: {fileID: 4300000, guid: 7ee7c6ffc06aec5439ca918eb5539cca, type: 2}
+  - key: Water_Near
+    asset: {fileID: 4300000, guid: fe84156791d2fad4190e536e68ff0ed7, type: 2}
+  - key: Water_Far
+    asset: {fileID: 4300000, guid: 0994ed1d787536c44b854e16d6637898, type: 2}
+  - key: Lighthouse
+    asset: {fileID: 4300000, guid: 200e138c8bcbbbb4a90c4f8e325c41a7, type: 2}
+  - key: Lighthouse_Col
+    asset: {fileID: 4300000, guid: e4edbb5edfd6a3946ba97808d242f097, type: 2}
+  - key: Lighthouse_Lens
+    asset: {fileID: 4300000, guid: f0661b5e6824e1e4b9e830e2996c3841, type: 2}
+  - key: Cabin
+    asset: {fileID: 4300000, guid: 692f1b26bbd085c4a810ce76a4dbc35d, type: 2}
+  - key: Cabin_Col
+    asset: {fileID: 4300000, guid: 07c39856152a06345be3553e893985e7, type: 2}
+  - key: Barn
+    asset: {fileID: 4300000, guid: a4e828f29107afa44bac07025ad4768d, type: 2}
+  - key: Barn_Col
+    asset: {fileID: 4300000, guid: d883337892ab7f8408b81d37c747c3fa, type: 2}
+  - key: Dock
+    asset: {fileID: 4300000, guid: 6954665d47e6d28458ec1c78e5f1f5f3, type: 2}
+  - key: Dock_Col
+    asset: {fileID: 4300000, guid: 8ac56eafe1efd7245a834e5cc0efefbb, type: 2}
+  - key: Door_Cabin
+    asset: {fileID: 4300000, guid: b514f0989ef306e47995aaee174febd2, type: 2}
+  - key: Door_BarnL
+    asset: {fileID: 4300000, guid: f5906d0ea4068534db0e9cbf1f3571d2, type: 2}
+  - key: Door_BarnR
+    asset: {fileID: 4300000, guid: e405de4a041d785449d297330c2fd188, type: 2}
+  - key: Door_Lighthouse
+    asset: {fileID: 4300000, guid: 2922274c5ad54be45ba2834d12c11a32, type: 2}
+  - key: PineTree_A
+    asset: {fileID: 4300000, guid: df18581dc9b29334cb562979b7bf53a9, type: 2}
+  - key: PineTree_B
+    asset: {fileID: 4300000, guid: d31b93ee464c38345bf6fbec63106f46, type: 2}
+  - key: PineTree_C
+    asset: {fileID: 4300000, guid: 3f4b8074377a0f0468a9a20065d1b7ee, type: 2}
+  - key: PineTree_D
+    asset: {fileID: 4300000, guid: 1299590abe5c2c14288ab85cd6424d1e, type: 2}
+  - key: PineTree_E
+    asset: {fileID: 4300000, guid: 3bb1a965628495243a31e1632a84ac93, type: 2}
+  - key: DeadTree_A
+    asset: {fileID: 4300000, guid: 50a56ab0410c3f34aaca4eafd48a12fc, type: 2}
+  - key: DeadTree_B
+    asset: {fileID: 4300000, guid: b8cdb8d77a3cf734c8f3502a4ac53d33, type: 2}
+  - key: Rock_A
+    asset: {fileID: 4300000, guid: 517aa04dbce6562469116b8f99960e78, type: 2}
+  - key: Rock_B
+    asset: {fileID: 4300000, guid: 9dc847414e671d742bb88dcd7a0190c2, type: 2}
+  - key: Rock_C
+    asset: {fileID: 4300000, guid: a9e808cacd0fc8944adc40f8a02721d5, type: 2}
+  - key: Rock_D
+    asset: {fileID: 4300000, guid: e3c3b85a52aec3a41b9d59108e2cff45, type: 2}
+  - key: Rock_E
+    asset: {fileID: 4300000, guid: 2d43abcb3356eea4284d09cd2b1d6350, type: 2}
+  - key: Bush_A
+    asset: {fileID: 4300000, guid: e4518e3826581014e810aa5ae07bc9e9, type: 2}
+  - key: Bush_B
+    asset: {fileID: 4300000, guid: 39de06667b4827a40bb5b8e1310081b0, type: 2}
+  - key: Grass_A
+    asset: {fileID: 4300000, guid: afdf97709a49e8a4486728f5e60dd54c, type: 2}
+  - key: Grass_B
+    asset: {fileID: 4300000, guid: ee6d51c0cbea58e4a86fd0dc7b9462c8, type: 2}
+  - key: Grass_Beach
+    asset: {fileID: 4300000, guid: 907b92babc3ced246b2754a529ee0ac2, type: 2}
+  - key: Mushrooms
+    asset: {fileID: 4300000, guid: d4ab773ada70bf241a79d9664988fd37, type: 2}
+  - key: Stump
+    asset: {fileID: 4300000, guid: e5a6bef49fdfce342a314e94738248c8, type: 2}
+  - key: Log_Fallen
+    asset: {fileID: 4300000, guid: c4007f5fdf1118e448bcbb394c27456c, type: 2}
+  - key: Pebbles_A
+    asset: {fileID: 4300000, guid: 518df0bdbbd57bb4ab6778031030a301, type: 2}
+  - key: Pebbles_Beach
+    asset: {fileID: 4300000, guid: f3dc28f025d3a3245b670a11ca92348e, type: 2}
+  - key: Flowers_Patch
+    asset: {fileID: 4300000, guid: 7c45f7310ebacd644a81a7b7b898cb56, type: 2}
+  - key: Driftwood
+    asset: {fileID: 4300000, guid: 66ebf9a2aac351f44b239b28efcf238e, type: 2}
+  - key: Shells
+    asset: {fileID: 4300000, guid: 38a4388b8aeaa7a4481c8330f62cf118, type: 2}
+  - key: Fence_Segment
+    asset: {fileID: 4300000, guid: 70aef1bdba57b2845851a8ecdfed8ffc, type: 2}
+  - key: Fence_Broken
+    asset: {fileID: 4300000, guid: c95d231ecf70c664ca4c92205aa65e05, type: 2}
+  - key: Gravestone_A
+    asset: {fileID: 4300000, guid: b889c42571c420440a19dcab301b51d8, type: 2}
+  - key: Gravestone_B
+    asset: {fileID: 4300000, guid: 66dd65e4034dfb64c9276df102019ff7, type: 2}
+  - key: Gravestone_C
+    asset: {fileID: 4300000, guid: 0b9cd22741b9e0842ab3b4d0af4ee19c, type: 2}
+  - key: Well
+    asset: {fileID: 4300000, guid: 1f8ab879d727959488e71101b531e266, type: 2}
+  - key: LampPost
+    asset: {fileID: 4300000, guid: 68f5abee8bd6e244b8bf4049e23fc78a, type: 2}
+  - key: Crate
+    asset: {fileID: 4300000, guid: 075c1db23b884134cbdcb20c87f7cb15, type: 2}
+  - key: Crate_Small
+    asset: {fileID: 4300000, guid: 9be23ef3e391f894696c85c05c188328, type: 2}
+  - key: Barrel
+    asset: {fileID: 4300000, guid: 13f6e15fdd0532b4f80be7054ccdb5df, type: 2}
+  - key: Signpost
+    asset: {fileID: 4300000, guid: 914eb99d393ea884c98ebb87d916087f, type: 2}
+  - key: Table
+    asset: {fileID: 4300000, guid: d1d8b350aeded9b47b1bf6e33603b706, type: 2}
+  - key: Chair
+    asset: {fileID: 4300000, guid: 20e70eb5bd286944b93f6cff2fe8ebc6, type: 2}
+  - key: Shelf
+    asset: {fileID: 4300000, guid: 9a3c5fecb04f50e4e9040ff95ba11f0a, type: 2}
+  - key: Stove_FireGlow
+    asset: {fileID: 4300000, guid: 89b98c1edc78c554085967a6d0903999, type: 2}
+  - key: Stove
+    asset: {fileID: 4300000, guid: eac76f4f50ec61e44b3c4d210e777f3f, type: 2}
+  - key: Bed
+    asset: {fileID: 4300000, guid: 43c58fa55816ce640a465cdd9038bcbf, type: 2}
+  - key: ShopBoard
+    asset: {fileID: 4300000, guid: ae0b1755022cef042ab511123881af3f, type: 2}
+  - key: Wardrobe
+    asset: {fileID: 4300000, guid: e46ceb6f54f3c8a4b88d31eea8c199df, type: 2}
+  - key: Wheelbarrow
+    asset: {fileID: 4300000, guid: cf41c3a107b87714e8fcd764c1cf24dc, type: 2}
+  - key: HayBale
+    asset: {fileID: 4300000, guid: cbf52756538c04e4393fb02246300b72, type: 2}
+  - key: Bench
+    asset: {fileID: 4300000, guid: 9598b31a2c1471443a24cbce2a8ee5cc, type: 2}
+  - key: Logbook
+    asset: {fileID: 4300000, guid: 23d63a76e8f98ed4f86b054d42d63372, type: 2}
+  - key: Anchor
+    asset: {fileID: 4300000, guid: 178d3c1bc3276ee4e92b27bb5a50cdf3, type: 2}
+  - key: Buoy
+    asset: {fileID: 4300000, guid: ee6c5f326fd9ae540a9c0081aa38ff77, type: 2}
+  - key: RopeCoil
+    asset: {fileID: 4300000, guid: b0dee35ee6ce83a418834e4c9ea5b962, type: 2}
+  - key: Bucket
+    asset: {fileID: 4300000, guid: e5b4b36bf54516e4eb8aef86178a9953, type: 2}
+  - key: LobsterTrap
+    asset: {fileID: 4300000, guid: ccf2646bf4526aa43997ff1352f887c5, type: 2}
+  - key: Oars
+    asset: {fileID: 4300000, guid: 759062cc40d650243b0f0383981458dd, type: 2}
+  - key: FishingNet
+    asset: {fileID: 4300000, guid: e76a28651ed7a8645a0300da556f1a02, type: 2}
+  - key: ShiftBell_Frame
+    asset: {fileID: 4300000, guid: 6996505d7177d5040aeaf0277ed55d38, type: 2}
+  - key: ShiftBell_Bell
+    asset: {fileID: 4300000, guid: 6de7c39361c5d644eb361533d9c19d94, type: 2}
+  - key: SpiritBell_Frame
+    asset: {fileID: 4300000, guid: 4ea4ab648e06ba84f9b6ba9aa8ff15dd, type: 2}
+  - key: SpiritBell_Bell
+    asset: {fileID: 4300000, guid: 6eeee6f6c1b3fe64caef881c0e6e3832, type: 2}
+  - key: FogHorn
+    asset: {fileID: 4300000, guid: 6c5d4d986668b064c9339a39347e1843, type: 2}
+  - key: GearCrank
+    asset: {fileID: 4300000, guid: 4e2de475f7c825a4a98b6fc815326c17, type: 2}
+  - key: GearCrank_Handle
+    asset: {fileID: 4300000, guid: 652a91f48e4c24148b8737e13e8ab619, type: 2}
+  - key: PipeValve
+    asset: {fileID: 4300000, guid: d819ba9c632f3aa44be2c818614a5ac6, type: 2}
+  - key: PipeValve_Wheel
+    asset: {fileID: 4300000, guid: 045e9c658f18cae4f9d5da1da974908d, type: 2}
+  - key: FuelIntake
+    asset: {fileID: 4300000, guid: 7f25f299093150640ae5eb60a8453eb6, type: 2}
+  - key: FuelIntake_Lid
+    asset: {fileID: 4300000, guid: ab1a64ab94834b4458a4122dcbac3b11, type: 2}
+  - key: DeliveryChest
+    asset: {fileID: 4300000, guid: e846c9339d2be6649bf9bce70ab4d4ef, type: 2}
+  - key: DeliveryChest_Lid
+    asset: {fileID: 4300000, guid: 3296212b9769b8e4cad9ad056b8697cd, type: 2}
+  - key: Campfire_Base
+    asset: {fileID: 4300000, guid: 6265ce0f564ce9b44bed6d4c4e103a1b, type: 2}
+  - key: Campfire_Embers
+    asset: {fileID: 4300000, guid: e4b2257255a51f84390280b445867e7d, type: 2}
+  - key: Campfire_Flames
+    asset: {fileID: 4300000, guid: 4831bbd06c8cac647ab3552beab08969, type: 2}
+  - key: LogBench
+    asset: {fileID: 4300000, guid: ce1a948f1b30edc44a071b1d07eabbdc, type: 2}
+  - key: SitStump
+    asset: {fileID: 4300000, guid: 8112bf7b9bc916f4588d874e4e9d5269, type: 2}
+  - key: Item_Branch
+    asset: {fileID: 4300000, guid: 353a52a1e715538468a1df5bdc8cb2f5, type: 2}
+  - key: Item_Firewood
+    asset: {fileID: 4300000, guid: f7a67cded2bf9e24b88e669f8718ca9d, type: 2}
+  - key: Item_PipeShort
+    asset: {fileID: 4300000, guid: 1f5b64236720ead4a9b5dc2256806023, type: 2}
+  - key: Item_PipeLong
+    asset: {fileID: 4300000, guid: 9dff6178e8e52ae468dc13a4991088b5, type: 2}
+  - key: FuelDepot
+    asset: {fileID: 4300000, guid: 743fdb36195303a48b9bde6c9c65b178, type: 2}
+  - key: FuelDepot_LevelFill
+    asset: {fileID: 4300000, guid: 074921c8cfa326f49b4711d0917bd046, type: 2}
+  - key: FuelDepot_GaugeNeedle
+    asset: {fileID: 4300000, guid: c4439aa221cd8d647953c7e250c1b66e, type: 2}
+  - key: PipeSeg_1
+    asset: {fileID: 4300000, guid: eb95fd798b6b64049bf492d84bea7206, type: 2}
+  - key: PipeSeg_1_Col
+    asset: {fileID: 4300000, guid: 86411ab420b70ca47844261bc9c74ed7, type: 2}
+  - key: PipeSeg_1_Fuel
+    asset: {fileID: 4300000, guid: 2cd1d9c9f3f1b114f93d823c8c729489, type: 2}
+  - key: PipeSeg_2
+    asset: {fileID: 4300000, guid: 5d7abeeef6ed2f14ca3c5bc5079da15c, type: 2}
+  - key: PipeSeg_2_Col
+    asset: {fileID: 4300000, guid: 3dc0514ee9aa5004ba712712e3b8b7d5, type: 2}
+  - key: PipeSeg_2_Fuel
+    asset: {fileID: 4300000, guid: dd0c80e9f5ddc7545b5e8f9102454fd1, type: 2}
+  - key: PipeSeg_3
+    asset: {fileID: 4300000, guid: 63a84609dda56ad48951068acb9f8092, type: 2}
+  - key: PipeSeg_3_Col
+    asset: {fileID: 4300000, guid: 74741a8b7b7830d48a25508a1560a292, type: 2}
+  - key: PipeSeg_3_Fuel
+    asset: {fileID: 4300000, guid: 0c170091b2f0d09429a8c9b8d49ad4d1, type: 2}
+  - key: PipeSeg_4
+    asset: {fileID: 4300000, guid: 4e72c8ae6bb81394f9c69368cc4ec782, type: 2}
+  - key: PipeSeg_4_Col
+    asset: {fileID: 4300000, guid: c6f51519321c6f140a05e0a610d8c199, type: 2}
+  - key: PipeSeg_4_Fuel
+    asset: {fileID: 4300000, guid: a1d9733dde1dd874a90966cceece30bd, type: 2}
+  - key: PipeSeg_5
+    asset: {fileID: 4300000, guid: 09cfd98678442fd41aadb5f4e24a595d, type: 2}
+  - key: PipeSeg_5_Col
+    asset: {fileID: 4300000, guid: 6f973946604b32d47a90ff8a1cba0e87, type: 2}
+  - key: PipeSeg_5_Fuel
+    asset: {fileID: 4300000, guid: 895aa514fc96d0c499a1c69eb0dde476, type: 2}
+  - key: PipeMark_1
+    asset: {fileID: 4300000, guid: 16a0847b6b5817a42af398ffb16681ec, type: 2}
+  - key: PipeMark_2
+    asset: {fileID: 4300000, guid: b3ca7c80d13566043a3d394dc9cd8916, type: 2}
+  - key: PipeMark_3
+    asset: {fileID: 4300000, guid: 96503a332c8ae124f80509f2668557c5, type: 2}
+  - key: PipeMark_4
+    asset: {fileID: 4300000, guid: ee3db3ecb335cd24dbf657d270a289c1, type: 2}
+  - key: PipeMark_5
+    asset: {fileID: 4300000, guid: d15e52d75aaea4f4bbd105d901c2fdda, type: 2}
+  - key: KitCrate
+    asset: {fileID: 4300000, guid: f0451532e76c41a4a8ec81178bfd45e9, type: 2}
+  - key: KitCrate_Lid
+    asset: {fileID: 4300000, guid: f38b6bacbedb0584899d9a18a03f7286, type: 2}
+  - key: Catapult_Frame
+    asset: {fileID: 4300000, guid: 1dbd84578f044d1478eab7490c7e8aae, type: 2}
+  - key: Catapult_Arm
+    asset: {fileID: 4300000, guid: 78ebfd3baa2b542409130f2dab7e65ca, type: 2}
+  - key: Catapult_AimWheel
+    asset: {fileID: 4300000, guid: ebc108a9e90a8f14385c78bfca54d374, type: 2}
+  - key: CatchNet
+    asset: {fileID: 4300000, guid: ecd8af20ea1c0c14296565fd2d9c89e3, type: 2}
+  - key: CatchNet_Col
+    asset: {fileID: 4300000, guid: 94541612d7b9eaa439464c8cb11313a3, type: 2}
+  - key: CatapultMark
+    asset: {fileID: 4300000, guid: 65cdbb561daac514cac0b67916a166df, type: 2}
+  - key: NetMark
+    asset: {fileID: 4300000, guid: 51931ba32445fb84bbf8d65bb939c69f, type: 2}
+  - key: Item_CatapultFrame
+    asset: {fileID: 4300000, guid: 6ef0dd067c7ce94489328f24e4b29943, type: 2}
+  - key: Item_CatapultArm
+    asset: {fileID: 4300000, guid: d5aff38ec9a65694a8aa9c9924c76ff2, type: 2}
+  - key: Item_CatchNet
+    asset: {fileID: 4300000, guid: b3886c20e97a96a47a6db3e74e76446c, type: 2}
+  - key: Skewer_Stick
+    asset: {fileID: 4300000, guid: 1a0f3aa49c96aca4495711a4b209a1c0, type: 2}
+  - key: Skewer_Fish_Raw
+    asset: {fileID: 4300000, guid: 609b14e2872e631458e4541d0fa38f14, type: 2}
+  - key: Skewer_Sucuk_Raw
+    asset: {fileID: 4300000, guid: f58c8c1af5433e84391f1217ed0b1883, type: 2}
+  - key: Skewer_Fish_Cooked
+    asset: {fileID: 4300000, guid: 0ed6fba1f1b37e74e98f379aa0693979, type: 2}
+  - key: Skewer_Sucuk_Cooked
+    asset: {fileID: 4300000, guid: e8eb75dee240cb64cba358bc912225c3, type: 2}
+  - key: Skewer_Fish_Burnt
+    asset: {fileID: 4300000, guid: 4dcffaf642e0a2f4fb5938ca0cc766ed, type: 2}
+  - key: Skewer_Sucuk_Burnt
+    asset: {fileID: 4300000, guid: d0052031b58a52540afabd6fa9f889d3, type: 2}
+  - key: SkewerBasket
+    asset: {fileID: 4300000, guid: 18ac0d4a98441114997007144bcad726, type: 2}
+  - key: FogHornCrank_Body
+    asset: {fileID: 4300000, guid: 4c8b665d390479c4ea114aeca9221d78, type: 2}
+  - key: FogHornCrank_Bellows
+    asset: {fileID: 4300000, guid: a5209aa81d04f854e94bc8c6edb89256, type: 2}
+  - key: FogHornCrank_Crank
+    asset: {fileID: 4300000, guid: 8a0efae4750c576439c8d6fccf899191, type: 2}
+  - key: AutoHorn_Clockwork
+    asset: {fileID: 4300000, guid: 0c0ca6c658dcf524f9607f994dbb6e43, type: 2}
+  - key: AutoHorn_ClockHand
+    asset: {fileID: 4300000, guid: 5c41bd9c9ac728a4db10e02e49ce4024, type: 2}
+  - key: AutoHorn_ClockGear
+    asset: {fileID: 4300000, guid: 80443e532356c38469e4566f9a8ca1de, type: 2}
+  - key: AutoHorn_Bellows
+    asset: {fileID: 4300000, guid: 6422ece0adb1a6a4ba06e659f61581de, type: 2}
+  - key: AutoHornMark
+    asset: {fileID: 4300000, guid: 117bda80ba5143c4ca9cd0e604a3fae1, type: 2}
+  - key: GullHorn_Hut
+    asset: {fileID: 4300000, guid: fc288201288119c41925fd64486dd859, type: 2}
+  - key: GullHorn_Horn
+    asset: {fileID: 4300000, guid: 6daa5d2814ccbbf438bfd50e401788f3, type: 2}
+  - key: GullHorn_Bulb
+    asset: {fileID: 4300000, guid: 50ca76993240f7b4894febca85330749, type: 2}
+  - key: GullHornMark
+    asset: {fileID: 4300000, guid: 47810936f79a11d45879436d4a3de6b1, type: 2}
+  - key: Oiler_Tank
+    asset: {fileID: 4300000, guid: 9da7ed3f356f81844b41f2ad0979429e, type: 2}
+  - key: Oiler_Level
+    asset: {fileID: 4300000, guid: e1aaaeb7a198e0840a50c800e550cb81, type: 2}
+  - key: Oiler_Pipe
+    asset: {fileID: 4300000, guid: 32c33d221a25596449b5a705e0978ed7, type: 2}
+  - key: OilerMark
+    asset: {fileID: 4300000, guid: 9d5fc1470d6de4a46b274f9a1fae41dd, type: 2}
+  - key: Crane_Mast
+    asset: {fileID: 4300000, guid: 223ed5700cb9ea147bd736b3d354f4cc, type: 2}
+  - key: Crane_Boom
+    asset: {fileID: 4300000, guid: 84565add694e0164d84ed9819700d16c, type: 2}
+  - key: Crane_Pulley
+    asset: {fileID: 4300000, guid: 7fdc31bda78001546932d8db80091ae3, type: 2}
+  - key: Crane_Rope
+    asset: {fileID: 4300000, guid: 4254b1c89af8ad64e90012a605bb722c, type: 2}
+  - key: Crane_Hook
+    asset: {fileID: 4300000, guid: 29802fca052c427498865de151013a43, type: 2}
+  - key: Crane_Winch
+    asset: {fileID: 4300000, guid: b706a01b4cd11a64d92160a686e10ba4, type: 2}
+  - key: Crane_Bottom
+    asset: {fileID: 4300000, guid: 6e1523d4bddb2114cb17eb2a9452674f, type: 2}
+  - key: Crane_SlewWheel
+    asset: {fileID: 4300000, guid: cf251961df1a4fa4ca3c6b8cad8977d4, type: 2}
+  - key: Crane_LandDeck
+    asset: {fileID: 4300000, guid: 8c575b8e810bf6d4c96737af5edf391f, type: 2}
+  - key: CraneMark
+    asset: {fileID: 4300000, guid: 6e66573d7a17c7246a3ace08e8d760b4, type: 2}
+  - key: Zip_Top
+    asset: {fileID: 4300000, guid: 007216104bcef48448555419eb218f48, type: 2}
+  - key: Zip_Cable
+    asset: {fileID: 4300000, guid: 2e3c07f224c6f364da2c96eb0103e8da, type: 2}
+  - key: Zip_Bottom
+    asset: {fileID: 4300000, guid: 696160c5b4c70234b9ba888cb9351bae, type: 2}
+  - key: Zip_Trolley
+    asset: {fileID: 4300000, guid: 3c86fdf6d99adec4facb2a26cd0ecfc3, type: 2}
+  - key: Sling_Frame
+    asset: {fileID: 4300000, guid: b319ebf6f30b54d48bdb93be40a48e58, type: 2}
+  - key: Sling_Pouch
+    asset: {fileID: 4300000, guid: e5ad425152c40e1488eae35983062ab7, type: 2}
+  - key: Sling_Band
+    asset: {fileID: 4300000, guid: bfb7eb75ea836ec42829e948dbfb930a, type: 2}
+  - key: Zip_LandingHay
+    asset: {fileID: 4300000, guid: 4aac9c89720534b4c822185edb3b5a3b, type: 2}
+  - key: ZipMark
+    asset: {fileID: 4300000, guid: b44fd395e2782264d9af6af75bdf6714, type: 2}
+  - key: Cellar_Room
+    asset: {fileID: 4300000, guid: cdcd8491aae7fa8428828923feed69a4, type: 2}
+  - key: Cellar_Room_Col
+    asset: {fileID: 4300000, guid: f6b8126a31404044184b0f0f046d885c, type: 2}
+  - key: Cellar_Lid
+    asset: {fileID: 4300000, guid: c399f4b1117d44d449d0c8ac6612ce5e, type: 2}
+  - key: Cellar_Lamp
+    asset: {fileID: 4300000, guid: 1ed3b2d6de911314e879261e42d4d1d2, type: 2}
+  - key: Cellar_LampGlow
+    asset: {fileID: 4300000, guid: b631a167ac63a984fb295dd90f56d2c7, type: 2}
+  - key: Item_Pickaxe
+    asset: {fileID: 4300000, guid: 16c8e83f6bc62ac48a3817951ee437ef, type: 2}
+  - key: Item_Axe
+    asset: {fileID: 4300000, guid: 4dd89eeadfbe23a4e8632871c7fb1714, type: 2}
+  - key: Boulder_1
+    asset: {fileID: 4300000, guid: 15024f5068685da4f8079d7e3426bc99, type: 2}
+  - key: Boulder_Rubble_1
+    asset: {fileID: 4300000, guid: 7157e401558c55b47ad40b272d916c7b, type: 2}
+  - key: Boulder_2
+    asset: {fileID: 4300000, guid: 38f5bf1bff7a44a4c9f6a81d12f8d52e, type: 2}
+  - key: Boulder_Rubble_2
+    asset: {fileID: 4300000, guid: 505a63e5cd3744a41a74e982e22e3ff4, type: 2}
+  - key: Boulder_3
+    asset: {fileID: 4300000, guid: 632b15df54572f343828cd6b74c01b50, type: 2}
+  - key: Boulder_Rubble_3
+    asset: {fileID: 4300000, guid: 70872f624eb800e499ac766b80a909c8, type: 2}
+  - key: Boulder_Sparkle
+    asset: {fileID: 4300000, guid: 607b8dbb4d90c344f87f1d1f3d2fb047, type: 2}
+  - key: Item_HornClockwork
+    asset: {fileID: 4300000, guid: 34fd92c60d2a441489d2488de60e786c, type: 2}
+  - key: Item_HornBellows
+    asset: {fileID: 4300000, guid: af706d207d216154eab38dc0b3062599, type: 2}
+  - key: Item_GullHut
+    asset: {fileID: 4300000, guid: f8b804b59d5aa3641bb0cfe25c5cea1f, type: 2}
+  - key: Item_GullHorn
+    asset: {fileID: 4300000, guid: 744f4151f8b64a14e95ccbd9b4c14187, type: 2}
+  - key: Item_OilerTank
+    asset: {fileID: 4300000, guid: 2b186aeb25b1c494bbf098293a5cdbdc, type: 2}
+  - key: Item_OilerPipe
+    asset: {fileID: 4300000, guid: b9876272816f6764b8ed85453fe94d0c, type: 2}
+  - key: Item_CraneMast
+    asset: {fileID: 4300000, guid: b38057a414a8e0f4599164d3a0b03f7b, type: 2}
+  - key: Item_CraneBoom
+    asset: {fileID: 4300000, guid: 8e9ebd8a2b29dd640b7ef996053dc38b, type: 2}
+  - key: Item_CraneWinch
+    asset: {fileID: 4300000, guid: 80377878a1b28d74a88d9322044c51d0, type: 2}
+  - key: Item_ZipCable
+    asset: {fileID: 4300000, guid: 812a13452a9a1734f94b1b316e16a9dc, type: 2}
+  - key: Item_ZipPosts
+    asset: {fileID: 4300000, guid: e3fe9ff9b9bda184392117c4444e4982, type: 2}
+  - key: Item_SlingBand
+    asset: {fileID: 4300000, guid: eea03590bac812f4fab346b12e85132c, type: 2}
+  - key: Gen_Body
+    asset: {fileID: 4300000, guid: e93ad61a6329d8543ad02dec6fbf31a1, type: 2}
+  - key: Gen_Flywheel
+    asset: {fileID: 4300000, guid: 0cd1457ca31292d4d9793a34f3de72e4, type: 2}
+  - key: Gen_PullHandle
+    asset: {fileID: 4300000, guid: fdd0309291d6c7a469bdce28f4a6d3f4, type: 2}
+  - key: Gen_Cord
+    asset: {fileID: 4300000, guid: 37faf9ee6be40d74ca366cbaf1b92196, type: 2}
+  - key: Gen_StatusGlow
+    asset: {fileID: 4300000, guid: 2e161fcbb672d0742acac3d66e01f282, type: 2}
+  - key: Gen_FuelLevel
+    asset: {fileID: 4300000, guid: 3596d2cbb9427044ab490d2cae74085c, type: 2}
+  - key: Gen_Shelter
+    asset: {fileID: 4300000, guid: 12c9392d467b0ce4faaaaf6fdd43a2df, type: 2}
+  - key: GenMark
+    asset: {fileID: 4300000, guid: aab755cb0960c354ab99b6a371c4bfce, type: 2}
+  - key: LampHead
+    asset: {fileID: 4300000, guid: 4f0fbda462273b044bb698338de3922a, type: 2}
+  - key: LampHead_GlassOff
+    asset: {fileID: 4300000, guid: a9647072337b3a64cadb89bade126e8a, type: 2}
+  - key: LampHead_GlassOn
+    asset: {fileID: 4300000, guid: 59cbb27845584e6468ecd05b8dca8580, type: 2}
+  - key: LampPost_1
+    asset: {fileID: 4300000, guid: 0807fcbb35ec3b444953f5da1727a9c0, type: 2}
+  - key: LampPostMark_1
+    asset: {fileID: 4300000, guid: ea4837d0d84491c46be3387a0cf90800, type: 2}
+  - key: LampCable_1
+    asset: {fileID: 4300000, guid: 377c2fdf020bf614eaa05e13a30f8938, type: 2}
+  - key: LampPost_2
+    asset: {fileID: 4300000, guid: 0986ee250ad98f347887d8ca35ec572b, type: 2}
+  - key: LampPostMark_2
+    asset: {fileID: 4300000, guid: 26d375db25768c84491bb1009f9edcf0, type: 2}
+  - key: LampCable_2
+    asset: {fileID: 4300000, guid: ebb80e88dd02f784eb655fc319c0430b, type: 2}
+  - key: LampPost_3
+    asset: {fileID: 4300000, guid: 6ebf2f4c2f6fd674c88b461442209685, type: 2}
+  - key: LampPostMark_3
+    asset: {fileID: 4300000, guid: 2cf35ca1e1a5e8d4bbca2e116f17e799, type: 2}
+  - key: LampCable_3
+    asset: {fileID: 4300000, guid: 9a2e1921a2e68434d9134b12f3c9f067, type: 2}
+  - key: LampPost_4
+    asset: {fileID: 4300000, guid: 9e9aff8144f22bc4bab6a15b9cadb8b7, type: 2}
+  - key: LampPostMark_4
+    asset: {fileID: 4300000, guid: e44c5e7fad5fadf4c86e78c6f271c7ed, type: 2}
+  - key: LampCable_4
+    asset: {fileID: 4300000, guid: 2d22478c679dcbd49ae8ce7879febd17, type: 2}
+  - key: LampPost_5
+    asset: {fileID: 4300000, guid: 830af36fac7677d449f7861712ee6c78, type: 2}
+  - key: LampPostMark_5
+    asset: {fileID: 4300000, guid: 309785f422906b342be43dc1f935d2ff, type: 2}
+  - key: LampCable_5
+    asset: {fileID: 4300000, guid: ef8e510e793ca2c448b0754d3146fe2b, type: 2}
+  - key: LampPost_6
+    asset: {fileID: 4300000, guid: fce7e8f33b15d3f4a85c1e102058d236, type: 2}
+  - key: LampPostMark_6
+    asset: {fileID: 4300000, guid: 54a7c08c919a3784b8bcf2cfddff8a55, type: 2}
+  - key: LampCable_6
+    asset: {fileID: 4300000, guid: 5c7c0b7efe9ebb84a81167a77e242d00, type: 2}
+  - key: LampPost_7
+    asset: {fileID: 4300000, guid: 0d1011aee438fb44a8f84a29f6cb9696, type: 2}
+  - key: LampPostMark_7
+    asset: {fileID: 4300000, guid: 2f4ca7fc9d684dd4d827bd5435376219, type: 2}
+  - key: LampCable_7
+    asset: {fileID: 4300000, guid: 0042aa4a4bd8cc6478a0d33dba47f9e6, type: 2}
+  - key: LampPost_8
+    asset: {fileID: 4300000, guid: e67c2517d2b6af64ab9fccb7bf692873, type: 2}
+  - key: LampPostMark_8
+    asset: {fileID: 4300000, guid: 9a1028d9c3103ba4d80ab39dacb3d557, type: 2}
+  - key: LampCable_8
+    asset: {fileID: 4300000, guid: 3d77dd3c6f2c0ba41a2a7e79e96c4207, type: 2}
+  - key: LampPost_9
+    asset: {fileID: 4300000, guid: 395d56d68bd659a419bcbf68c656e9b0, type: 2}
+  - key: LampPostMark_9
+    asset: {fileID: 4300000, guid: 25bf8ed2030374c429833a551337b361, type: 2}
+  - key: LampCable_9
+    asset: {fileID: 4300000, guid: e7eeb185b21f486488883dd0f83a083f, type: 2}
+  - key: LampPost_10
+    asset: {fileID: 4300000, guid: a4eed188f1839004c99adc20d3d1c15f, type: 2}
+  - key: LampPostMark_10
+    asset: {fileID: 4300000, guid: 05700285c7c36a14f861e7f5c8f3c0fa, type: 2}
+  - key: LampCable_10
+    asset: {fileID: 4300000, guid: 30199946a6b0e1b479e0ef9820b81eb2, type: 2}
+  - key: LampPost_11
+    asset: {fileID: 4300000, guid: 24eda0b4437018d43ae39aa2c412e832, type: 2}
+  - key: LampPostMark_11
+    asset: {fileID: 4300000, guid: b7450d73a12ee7e41ba3a31a16460704, type: 2}
+  - key: LampCable_11
+    asset: {fileID: 4300000, guid: 8f5690197a563b64f9b6bb6e0ba167f1, type: 2}
+  - key: LampPost_12
+    asset: {fileID: 4300000, guid: 89d78cec8382f5d44a30ea3324751978, type: 2}
+  - key: LampPostMark_12
+    asset: {fileID: 4300000, guid: 052c631c4aa57ae43ac32bc185cbd782, type: 2}
+  - key: LampCable_12
+    asset: {fileID: 4300000, guid: 82346107baf9ee749adaf1ee6d67e498, type: 2}
+  - key: LampPost_13
+    asset: {fileID: 4300000, guid: bcf65eaa1e7963e449a43da434c1fa33, type: 2}
+  - key: LampPostMark_13
+    asset: {fileID: 4300000, guid: 7db1b03c752049b4b8e3e033f04719d8, type: 2}
+  - key: LampCable_13
+    asset: {fileID: 4300000, guid: 78e47bd6e85e94b42a51523f92f8fc77, type: 2}
+  - key: Flare_Rack
+    asset: {fileID: 4300000, guid: d6cf1ef1baf0ce140874f36428e7fc7a, type: 2}
+  - key: Flare_Tube
+    asset: {fileID: 4300000, guid: 33e1fcca9f6bee345aa3680c6ff151c9, type: 2}
+  - key: Flare_Plunger
+    asset: {fileID: 4300000, guid: 6a7df0551cb0be24ba6647b870936147, type: 2}
+  - key: Flare_Crate
+    asset: {fileID: 4300000, guid: 7a596aa9d5f838b4c8b45ce09e1245ac, type: 2}
+  - key: FlareShell
+    asset: {fileID: 4300000, guid: b6501e903cf066e4da8ad05fce90dead, type: 2}
+  - key: FlareMark
+    asset: {fileID: 4300000, guid: 90c43d73ba645a743acdac681e9af0ca, type: 2}
+  - key: RailSeg_1
+    asset: {fileID: 4300000, guid: af0a9dbe656dc4b4eb72d1597087ae75, type: 2}
+  - key: RailMark_1
+    asset: {fileID: 4300000, guid: 1b1fef2af7240684d82be16cc68a5f71, type: 2}
+  - key: RailSeg_2
+    asset: {fileID: 4300000, guid: 2f771041c8b90794e8b760626685c375, type: 2}
+  - key: RailMark_2
+    asset: {fileID: 4300000, guid: 4283dcb3b28f8cc41b2e9c8b62d6fe79, type: 2}
+  - key: RailSeg_3
+    asset: {fileID: 4300000, guid: 99a0251795fb9844c850f28e8a332adb, type: 2}
+  - key: RailMark_3
+    asset: {fileID: 4300000, guid: 82a59ea660680164aafff98dff60e260, type: 2}
+  - key: RailSeg_4
+    asset: {fileID: 4300000, guid: b15a4af87cb08554cbb98033bd6f10c6, type: 2}
+  - key: RailMark_4
+    asset: {fileID: 4300000, guid: 3baf76e1871cd1645bbec3176745ecbf, type: 2}
+  - key: RailSeg_5
+    asset: {fileID: 4300000, guid: 461cce82d63f4fa4cadd4a6c7ec6701b, type: 2}
+  - key: RailMark_5
+    asset: {fileID: 4300000, guid: 24d7a721fa5a87a4fa93728511886751, type: 2}
+  - key: Rail_Buffer
+    asset: {fileID: 4300000, guid: 1ae1a2754db00874eb480c78408c097f, type: 2}
+  - key: RailBufferMark
+    asset: {fileID: 4300000, guid: 58bbc014495802645bb262de97747c46, type: 2}
+  - key: Sled_Body
+    asset: {fileID: 4300000, guid: f85b2fdd5af8e3544a563d69100fa469, type: 2}
+  - key: Sled_Rack
+    asset: {fileID: 4300000, guid: e88c3f1becf56f848bc71adfd8433b2b, type: 2}
+  - key: Sled_Lever
+    asset: {fileID: 4300000, guid: 52758d5cd5c70e04495a4d9380ebaf32, type: 2}
+  - key: Slide_Grease
+    asset: {fileID: 4300000, guid: c6d7a27d9980f4d4f9428ce7a3cc40cb, type: 2}
+  - key: SledMark
+    asset: {fileID: 4300000, guid: 11fcc5c9db4b21340a548b0a7eadfc7a, type: 2}
+  - key: FellTree_Stump
+    asset: {fileID: 4300000, guid: 8d15362bb287c5a4f87c11619bba6a03, type: 2}
+  - key: FellTree_Trunk
+    asset: {fileID: 4300000, guid: 03e2cac2f17a06d479d541e8bf0b52da, type: 2}
+  - key: FellTree_Crown
+    asset: {fileID: 4300000, guid: effec98556748794c87218d429604a26, type: 2}
+  - key: FellTree_Notch
+    asset: {fileID: 4300000, guid: 041a3d65f133959419176c8f6d5be4f2, type: 2}
+  - key: FellTree_Log
+    asset: {fileID: 4300000, guid: 332690998f782674fbaab65864309c8b, type: 2}
+  - key: Hearth
+    asset: {fileID: 4300000, guid: ba15b888c6c0ffa488db070b9ae77629, type: 2}
+  - key: Item_Generator
+    asset: {fileID: 4300000, guid: 72086717e17543641acb4f3b981a1360, type: 2}
+  - key: Item_CableReel
+    asset: {fileID: 4300000, guid: 852d1fd5421be8f40ad40c3717be9fc5, type: 2}
+  - key: Item_LampHead
+    asset: {fileID: 4300000, guid: 7ed7c208150f5e34fb4afae11d87bd18, type: 2}
+  - key: Item_FlareRack
+    asset: {fileID: 4300000, guid: f60fc9970342f1748ba02ef140379d34, type: 2}
+  - key: Item_FlareTubes
+    asset: {fileID: 4300000, guid: 26ce66aed93a44349a288053a603592e, type: 2}
+  - key: Item_FlareCrate
+    asset: {fileID: 4300000, guid: c918cb01742f55648b07c4d8288847b1, type: 2}
+  - key: Item_RailSection
+    asset: {fileID: 4300000, guid: 9fadac7b233c8c449aee20fa11e82667, type: 2}
+  - key: Item_BufferStop
+    asset: {fileID: 4300000, guid: c248f46cac5158c47a5c186275e7683e, type: 2}
+  - key: Item_SledRunners
+    asset: {fileID: 4300000, guid: 3c08cddb930d81d49ba4ed6b8aac9974, type: 2}
+  - key: Item_GreaseBucket
+    asset: {fileID: 4300000, guid: 323a227aafe00004c942e605f684d679, type: 2}
+  - key: RadioHut
+    asset: {fileID: 4300000, guid: 0f62e5b838b66e04384e52f448deee30, type: 2}
+  - key: RadioSet
+    asset: {fileID: 4300000, guid: d0833dc1dbe5daf449c85c35945e5413, type: 2}
+  - key: RadioDial
+    asset: {fileID: 4300000, guid: 28ad5e1060ddd654cbc6fb5d91a5a8c5, type: 2}
+  - key: RadioDialGlow
+    asset: {fileID: 4300000, guid: 48577f4c1589b124d9af00fd39c3e336, type: 2}
+  - key: RadioMastGlow
+    asset: {fileID: 4300000, guid: 6bf2b2c491f6215448cbe04a78a70d96, type: 2}
+  - key: RadioHut_Trail
+    asset: {fileID: 4300000, guid: 3eb3c921926204d44a3852c25133960a, type: 2}
+  - key: WreckSite_0
+    asset: {fileID: 4300000, guid: 619e9916ef8f954418f60f1f9e59622c, type: 2}
+  - key: WreckSite_1
+    asset: {fileID: 4300000, guid: 828b9ac89389f1644b6196a456f24888, type: 2}
+  - key: WreckSite_2
+    asset: {fileID: 4300000, guid: 036c4786adaf2b14898932effcc54bea, type: 2}
+  - key: WreckSite_3
+    asset: {fileID: 4300000, guid: 7f16728a6b91b794a9a5329b1aeb929a, type: 2}
+  - key: Item_SilverCompass
+    asset: {fileID: 4300000, guid: dd4ef57ce6d5d7c49a2c856cb30bb8fe, type: 2}
+  - key: Item_ShipBell
+    asset: {fileID: 4300000, guid: 6dc74469f9ca2d748983e7a62b05a77e, type: 2}
+  - key: Item_SpyglassBrass
+    asset: {fileID: 4300000, guid: 449e0684b65381d4cbcd1595b9fb4066, type: 2}
+  - key: Item_GoldIngotCrate
+    asset: {fileID: 4300000, guid: 6d522418c7ac4804fa6f88efdc8b73dd, type: 2}
+  - key: Ship_Flagship
+    asset: {fileID: 4300000, guid: 59b3a61ac4e23954fa63d226efdc03da, type: 2}
+  - key: FinalDecor_Dock
+    asset: {fileID: 4300000, guid: 17c98a530670ae74c9bddc760e93a113, type: 2}
+  - key: FinalDecor_Lighthouse
+    asset: {fileID: 4300000, guid: c657e07744e77c94f8024f8fbca9f666, type: 2}
+  - key: Item_FuelCanister
+    asset: {fileID: 4300000, guid: 7e144051720a6854ab9c2a50958af960, type: 2}
+  - key: Item_FuelBarrel
+    asset: {fileID: 4300000, guid: 426b57ebcf023a746b09c0f0dabdeb29, type: 2}
+  - key: Item_Lantern
+    asset: {fileID: 4300000, guid: 71a51f4e684e6014f9a3fdeb5ca42969, type: 2}
+  - key: Item_Flare
+    asset: {fileID: 4300000, guid: 498d47944c2b6dc46b7da3890aeedf9b, type: 2}
+  - key: Item_Flare_Glow
+    asset: {fileID: 4300000, guid: baff1788627537c4f9ef80bc52f6e8e1, type: 2}
+  - key: Item_Wrench
+    asset: {fileID: 4300000, guid: 1d78eb892dbced043b9aa56ec3f98d38, type: 2}
+  - key: Item_MessageBottle
+    asset: {fileID: 4300000, guid: de4776e8c35f3fc4cbbb082ce1effd93, type: 2}
+  - key: Item_Vase
+    asset: {fileID: 4300000, guid: 487a58459c5c804459cba150ea4c67ad, type: 2}
+  - key: Item_Compass
+    asset: {fileID: 4300000, guid: 84432885d0c83b8488da14ba3e2c6dd2, type: 2}
+  - key: Item_TreasureChest
+    asset: {fileID: 4300000, guid: 4c121a90e4ea2f04e90cbee15ae5fcc7, type: 2}
+  - key: Item_CrystalBall
+    asset: {fileID: 4300000, guid: 2f342bafcc97ba94780d8887a6417275, type: 2}
+  - key: Item_OldClock
+    asset: {fileID: 4300000, guid: 7b945c867e0eadd46b4ee1f52fa5c26a, type: 2}
+  - key: Item_RumKeg
+    asset: {fileID: 4300000, guid: 72ff4dc0b2c477446a15b8b6e7e64cb7, type: 2}
+  - key: Item_GoldenBell
+    asset: {fileID: 4300000, guid: 81f9ff56cd8522d448d08a110b38e2d2, type: 2}
+  - key: Item_ChestKey
+    asset: {fileID: 4300000, guid: a6b4b4b86441d6246932fed07ccf47c8, type: 2}
+  - key: Item_HandCart
+    asset: {fileID: 4300000, guid: 90c23522716f2924793a66246822d831, type: 2}
+  - key: Player_Body
+    asset: {fileID: 4300000, guid: 12b2937a66ab4b3478b9405f7ece1e26, type: 2}
+  - key: Player_Head
+    asset: {fileID: 4300000, guid: 078fa0b987127ab4a81eda3b0d0e7648, type: 2}
+  - key: Player_Mouth
+    asset: {fileID: 4300000, guid: d42cb7d7983b4cb41bd15e8dec3d066d, type: 2}
+  - key: Player_HandL
+    asset: {fileID: 4300000, guid: 54d61b659ea4ad748ade1241f5f43641, type: 2}
+  - key: Player_HandR
+    asset: {fileID: 4300000, guid: e972bfa7c29416e4c9f579e7dcedbf52, type: 2}
+  - key: Player_FootL
+    asset: {fileID: 4300000, guid: 94adbef05712a5646813376031b9b8df, type: 2}
+  - key: Player_FootR
+    asset: {fileID: 4300000, guid: c2b4a47e4d5969d46882766ff5632f91, type: 2}
+  - key: Hat_Cap
+    asset: {fileID: 4300000, guid: f993a771e6871794b97e05d2b6ae14a8, type: 2}
+  - key: Hat_Beanie
+    asset: {fileID: 4300000, guid: 37be8f9d23dc0b544a283bf8a0f6f516, type: 2}
+  - key: Hat_Cowboy
+    asset: {fileID: 4300000, guid: 41f5c837081c50248ac54d4100534c25, type: 2}
+  - key: Hat_Pirate
+    asset: {fileID: 4300000, guid: 181d39272edff444085ac8ab4ebe5e24, type: 2}
+  - key: Hat_BunnyEars
+    asset: {fileID: 4300000, guid: 2b4db6c30816b0340877d29a04586a4f, type: 2}
+  - key: Hat_TrafficCone
+    asset: {fileID: 4300000, guid: fa1f148c10720b84299f2aaed2c0abb4, type: 2}
+  - key: Hat_Captain
+    asset: {fileID: 4300000, guid: 0b3796d9eba2998449211a4914700bbb, type: 2}
+  - key: Hat_TopHat
+    asset: {fileID: 4300000, guid: d0698fb5ce5bc26498af6eac5c02d5e0, type: 2}
+  - key: Wraith_Body
+    asset: {fileID: 4300000, guid: c8d8165371a6ce84d81da3505cf84daa, type: 2}
+  - key: Wraith_Eyes
+    asset: {fileID: 4300000, guid: 804cad13235f9a2478b0baa1a4f3b258, type: 2}
+  - key: Seagull_Body
+    asset: {fileID: 4300000, guid: d3b3d1bccaa83604dbda06ac0d9eabc4, type: 2}
+  - key: Seagull_WingL
+    asset: {fileID: 4300000, guid: 63ac3b94a5f6b384dba24e081968208d, type: 2}
+  - key: Seagull_WingR
+    asset: {fileID: 4300000, guid: 86923446dccbd8c40bb0d7409768c969, type: 2}
+  - key: Crab_Body
+    asset: {fileID: 4300000, guid: c58d257893e93e34c8d894d562c9b160, type: 2}
+  - key: Crab_ClawL
+    asset: {fileID: 4300000, guid: e2c2d0f72ada4b74fabb44a5e27a0aed, type: 2}
+  - key: Crab_LegsL
+    asset: {fileID: 4300000, guid: 1e816fea7246ebd4eaa0d34895377b74, type: 2}
+  - key: Crab_ClawR
+    asset: {fileID: 4300000, guid: e5a13b7751cbcee419c11b5c4237a130, type: 2}
+  - key: Crab_LegsR
+    asset: {fileID: 4300000, guid: b52b4d913f16ec14db9725e0fd29836a, type: 2}
+  - key: KeeperBird_Body
+    asset: {fileID: 4300000, guid: fa0548a5ef42eda4ea3fdf6f8172b3fe, type: 2}
+  - key: KeeperBird_WingL
+    asset: {fileID: 4300000, guid: 6490bf464f1766749a27ad1c6f26127e, type: 2}
+  - key: KeeperBird_WingR
+    asset: {fileID: 4300000, guid: 6750f1fa0d8953446a8b7208bb9c0395, type: 2}
+  - key: Ghost_Body
+    asset: {fileID: 4300000, guid: 40b5eae4d59fe5645a87b655eb497c3a, type: 2}
+  - key: Ghost_Tail
+    asset: {fileID: 4300000, guid: bd611c56d35969c40a2b9e4b61efeb40, type: 2}
+  - key: Rowboat
+    asset: {fileID: 4300000, guid: 683a200c625d28740bdd31f77a2eb228, type: 2}
+  - key: Shipwreck
+    asset: {fileID: 4300000, guid: feb71c504ec70224884f3371f0743bf7, type: 2}
+  - key: Ship
+    asset: {fileID: 4300000, guid: 185f816c530b989479b03e82a39c2720, type: 2}
+  - key: Beam_Cone
+    asset: {fileID: 4300000, guid: dbe0cdf07f210ea439b2f2b1fd84bb49, type: 2}
+  materials:
+  - key: Mat_VertexLit
+    asset: {fileID: 2100000, guid: 7c8802f11acc8834e822fd4fccde985a, type: 2}
+  - key: Mat_VertexLit_Metal
+    asset: {fileID: 2100000, guid: fc8e047727ecad64b944c6fa23de2839, type: 2}
+  - key: Mat_VertexLit_Glossy
+    asset: {fileID: 2100000, guid: 36798d2604c764e48a16a7c66b7c84ef, type: 2}
+  - key: Mat_VertexLit_DoubleSided
+    asset: {fileID: 2100000, guid: a50960a1d303ce6479da824c1436935c, type: 2}
+  - key: Mat_Terrain
+    asset: {fileID: 2100000, guid: ab2ccd408f8c3ca49aaa3fe2e85525c2, type: 2}
+  - key: Mat_Foliage
+    asset: {fileID: 2100000, guid: 36bad03c39007c44c955d715a069b97d, type: 2}
+  - key: Mat_Grass
+    asset: {fileID: 2100000, guid: 77cc7233eb52ba04f90cd90ca95d2ffb, type: 2}
+  - key: Mat_WindowGlow
+    asset: {fileID: 2100000, guid: 998f2eaabdb80694b844702ed27ae9c6, type: 2}
+  - key: Mat_LampGlow
+    asset: {fileID: 2100000, guid: 03ce66a5f84ffa44d9ef80e50633a929, type: 2}
+  - key: Mat_WindowDark
+    asset: {fileID: 2100000, guid: e4aeaaefcd697444e8a437c2ff7b708c, type: 2}
+  - key: Mat_ShipLights
+    asset: {fileID: 2100000, guid: e6a18dfe918d0c64abe041d6488f6a81, type: 2}
+  - key: Mat_NavLightRed
+    asset: {fileID: 2100000, guid: 9be55f1937de5b5409de694e714aff03, type: 2}
+  - key: Mat_NavLightGreen
+    asset: {fileID: 2100000, guid: 91114f94670b21e4cb4213b4a1b8cb29, type: 2}
+  - key: Mat_WraithEyes
+    asset: {fileID: 2100000, guid: e25da9b9de706834495e553a1b3c8b32, type: 2}
+  - key: Mat_FlareGlow
+    asset: {fileID: 2100000, guid: 4038a3acc91d12a4085b3df4084c6046, type: 2}
+  - key: Mat_SpiritGlow
+    asset: {fileID: 2100000, guid: 70a4a8ed45047bb47a59c2d2dbae5624, type: 2}
+  - key: Mat_LampCore
+    asset: {fileID: 2100000, guid: 707f602645609af4eb9cf3d438837814, type: 2}
+  - key: Mat_Player_Overalls
+    asset: {fileID: 2100000, guid: 99626a6ea38120d498ec6c4d08667972, type: 2}
+  - key: Mat_Player_Skin
+    asset: {fileID: 2100000, guid: ba7117ce113261f4ba015ccd7696f824, type: 2}
+  - key: Mat_Glass
+    asset: {fileID: 2100000, guid: 288f19e4f768ced4b88445f0f6d35141, type: 2}
+  - key: Mat_LensGlass
+    asset: {fileID: 2100000, guid: 70bb532baf58c30498b4624516d38f57, type: 2}
+  - key: Mat_Crystal
+    asset: {fileID: 2100000, guid: 3c9dbd9fc2dd1cb4782942e49069c671, type: 2}
+  - key: Mat_Water
+    asset: {fileID: 2100000, guid: babd88c87d2e2d34eac7750c6ec126fe, type: 2}
+  - key: Mat_LightBeam
+    asset: {fileID: 2100000, guid: 2fa0daa6cd58e9e479ecb1448f6eedfe, type: 2}
+  - key: Mat_LanternBeam
+    asset: {fileID: 2100000, guid: aa442e88559ad4e49b8fbd83c504d18a, type: 2}
+  - key: Mat_FlareHalo
+    asset: {fileID: 2100000, guid: cae2fd129c4da27479714ca341758609, type: 2}
+  - key: Mat_Ghost
+    asset: {fileID: 2100000, guid: e5582f5d970c98e46936187d64f0db16, type: 2}
+  - key: Mat_Wraith
+    asset: {fileID: 2100000, guid: 8fbf4cc6e15526a4fb5a0d49c239bbb3, type: 2}
+  - key: Mat_Sky
+    asset: {fileID: 2100000, guid: f62ba034c9a981d46a4476221d0f402e, type: 2}
+  - key: Mat_FX_Smoke
+    asset: {fileID: 2100000, guid: 0d4b05862a050b841a8fc11b45088113, type: 2}
+  - key: Mat_FX_Spray
+    asset: {fileID: 2100000, guid: 89ede6231645a394da41dd838ca187a4, type: 2}
+  - key: Mat_FX_Rain
+    asset: {fileID: 2100000, guid: 10d0d02a704446e498b19372162a206f, type: 2}
+  - key: Mat_FX_Sparkle
+    asset: {fileID: 2100000, guid: 18df2a1a88cacd44aae8abd5cbff216b, type: 2}
+  - key: Mat_FX_Firefly
+    asset: {fileID: 2100000, guid: 05c2bf1ddb804ca4d957314825c80532, type: 2}
+  - key: Mat_FX_Dust
+    asset: {fileID: 2100000, guid: adadea6d3bc6352448ec13e6131f83a4, type: 2}
+  - key: Mat_FX_Spark
+    asset: {fileID: 2100000, guid: d7883447bc14a3549aa2c06cbed10b3d, type: 2}
+  - key: Mat_FX_Chunk
+    asset: {fileID: 2100000, guid: 8211399cd2ababc4d988d320f116a96c, type: 2}
+  - key: Mat_FX_GhostTrail
+    asset: {fileID: 2100000, guid: 40ae9f2a52358cd44a2e9753e240630f, type: 2}
+  prefabs:
+  - key: IslandTerrain
+    asset: {fileID: 7210057352173784367, guid: 11ec0f14aad03ca42b1547d4482ba4d0, type: 3}
+  - key: Sea
+    asset: {fileID: 690659788375489342, guid: a6b2441c61c578c45b9c61ba644df58b, type: 3}
+  - key: Lighthouse
+    asset: {fileID: 2507713750125085883, guid: f2de284b90f26114397179675d554264, type: 3}
+  - key: Cabin
+    asset: {fileID: 1452345539187588208, guid: 0811bb784cd59ad4194fcbd048fe36f3, type: 3}
+  - key: Barn
+    asset: {fileID: 1636234965221494413, guid: 3922028cd46e1414d8b4d6c359d4b006, type: 3}
+  - key: Dock
+    asset: {fileID: 4348498453044436328, guid: 5fe5c2a236ca4484495e9a3433047840, type: 3}
+  - key: PineTree_A
+    asset: {fileID: 7959291553973176981, guid: 8bb082510f1889a4f9780902dac7cf81, type: 3}
+  - key: PineTree_B
+    asset: {fileID: 701404616519181379, guid: 629fb37c47587634c97383ba9c06edde, type: 3}
+  - key: PineTree_C
+    asset: {fileID: 6755635052772650740, guid: f974039cb4b094a46b34443e675e09df, type: 3}
+  - key: PineTree_D
+    asset: {fileID: 3690407127661404468, guid: 9c3f63b91c04ac441ab9caef4b485122, type: 3}
+  - key: PineTree_E
+    asset: {fileID: 1708929398069574100, guid: edf7c2c320c5244449f124d54f595c3e, type: 3}
+  - key: DeadTree_A
+    asset: {fileID: 8871201372563329624, guid: 23b842fcf478a5f43901b5e4d87f99a5, type: 3}
+  - key: DeadTree_B
+    asset: {fileID: 5586915438520471064, guid: afa8933162359a84baffa58e59181557, type: 3}
+  - key: Rock_A
+    asset: {fileID: 3524437258520710696, guid: bab11cb7eac9dbb478223093f80738cf, type: 3}
+  - key: Rock_B
+    asset: {fileID: 6216787917815627915, guid: 922ef4f9953505042857a6d0c249f0a0, type: 3}
+  - key: Rock_C
+    asset: {fileID: 2484627969382571305, guid: 1b938f64ac208bc44bf25093be0e0922, type: 3}
+  - key: Rock_D
+    asset: {fileID: 6183774608198346369, guid: ed4f4fac6df7585499cd57ec725dfbf1, type: 3}
+  - key: Rock_E
+    asset: {fileID: 4782205879994404991, guid: 32f9e260e25948e4382353dc465de581, type: 3}
+  - key: Bush_A
+    asset: {fileID: 4415543171254792517, guid: 28922782cfd5f0241bbb185bb528cd6d, type: 3}
+  - key: Bush_B
+    asset: {fileID: 1674447281056578310, guid: 4ad01fc2d4c7c5547be925d3fa4b3391, type: 3}
+  - key: Grass_A
+    asset: {fileID: 3971894537671689514, guid: a230c6728f37de342bd8dbcb6ba82b72, type: 3}
+  - key: Grass_B
+    asset: {fileID: 413561406152532901, guid: 6416ec90857e5c1468f865abef7376e2, type: 3}
+  - key: Grass_Beach
+    asset: {fileID: 2956042784675282397, guid: 268519a316c37114eac864d6c0f25bdb, type: 3}
+  - key: Mushrooms
+    asset: {fileID: 787033760975961628, guid: cc7be13855a37004a8e6fe4feb42520b, type: 3}
+  - key: Pebbles_A
+    asset: {fileID: 5201671741468440700, guid: e6ed34d8d5f427349925d79def61f188, type: 3}
+  - key: Pebbles_Beach
+    asset: {fileID: 7397499244291763249, guid: b5988ea5fcad408459d27e50967929fd, type: 3}
+  - key: Flowers_Patch
+    asset: {fileID: 7686655480905802656, guid: 57bf825cfb7b4664fad330b1b2654ef5, type: 3}
+  - key: Shells
+    asset: {fileID: 3279281406589128167, guid: b0518bb418657614abacd2629a293bdc, type: 3}
+  - key: Stump
+    asset: {fileID: 7032755136074641188, guid: 473c8a40bc649ba4c910c658951e2b28, type: 3}
+  - key: Log_Fallen
+    asset: {fileID: 1935159455479581448, guid: 69977160f769ecd4ea47db7bd12a3ac5, type: 3}
+  - key: Driftwood
+    asset: {fileID: 5366824730741731853, guid: 4af95a2ece618e149b130c752e59c164, type: 3}
+  - key: Fence_Segment
+    asset: {fileID: 1797820244061104265, guid: 280a0dff0d9c74942bed2b22334c0280, type: 3}
+  - key: Fence_Broken
+    asset: {fileID: 646809091797715939, guid: 9d4ffe1b274f64a408405c8ba45f301f, type: 3}
+  - key: Gravestone_A
+    asset: {fileID: 7653646568301216160, guid: ef1668409127e9444876db285869c6ac, type: 3}
+  - key: Gravestone_B
+    asset: {fileID: 1797964222315095704, guid: fda6a53c68ab55944bd0ef8dfd803193, type: 3}
+  - key: Gravestone_C
+    asset: {fileID: 401221452855845423, guid: ee410e0a9f0d1a14da18055333161b6d, type: 3}
+  - key: Crate
+    asset: {fileID: 3126766439426207819, guid: 3510e374bafb499428b66ea71b1a5fa0, type: 3}
+  - key: Crate_Small
+    asset: {fileID: 710901008062570888, guid: dd6dc4023cc0ed94c8f2b0a41b0eedcc, type: 3}
+  - key: Barrel
+    asset: {fileID: 1076640487091711844, guid: 7218fac6f0a21fc459076ebd76600621, type: 3}
+  - key: Signpost
+    asset: {fileID: 5560811440066988915, guid: 6725897040e1873438a339931b590615, type: 3}
+  - key: Table
+    asset: {fileID: 6859871267192058861, guid: b242d8950a106aa4ebe36fcb75083279, type: 3}
+  - key: Chair
+    asset: {fileID: 1960774898918095763, guid: dd084b2b21b89af41a5ec320b19b4ad7, type: 3}
+  - key: Shelf
+    asset: {fileID: 4446088079925960189, guid: a03b00a7a270d394aa925b46285c2ae5, type: 3}
+  - key: Bed
+    asset: {fileID: 3883167938415178942, guid: f3061cd910dfa6343b734228f423d10a, type: 3}
+  - key: ShopBoard
+    asset: {fileID: 795386238120108558, guid: 9d9d5a723d001b3499b0d46eb83aeee9, type: 3}
+  - key: Wardrobe
+    asset: {fileID: 5710944482570271488, guid: 2ca4e99edce2a3d478698d372843cb43, type: 3}
+  - key: Wheelbarrow
+    asset: {fileID: 7312049655091780051, guid: c4eaa8db25053d54486a1c7a69a4679d, type: 3}
+  - key: HayBale
+    asset: {fileID: 6743215461943872252, guid: 79f888008a78fd646a81d2ff7aefcbbc, type: 3}
+  - key: Bench
+    asset: {fileID: 1819739339040187454, guid: 956d723316186b54e8bc1c975dd449b2, type: 3}
+  - key: Logbook
+    asset: {fileID: 3669985653982953379, guid: ff6ce288973b87c489d2c5a45f558f7a, type: 3}
+  - key: Anchor
+    asset: {fileID: 7555310055871569647, guid: e18f7d99c055367448a4895d3c1b6a78, type: 3}
+  - key: Rowboat
+    asset: {fileID: 4747820914689399379, guid: 581792ded1beeb34bb2d6ce69f1cf755, type: 3}
+  - key: FogHorn
+    asset: {fileID: 7201368071479332786, guid: 7045fe9128b42cc41b86f46e86e045a8, type: 3}
+  - key: GearCrank
+    asset: {fileID: 3884856849293213097, guid: 18c497bea4641934193e65a320025844, type: 3}
+  - key: PipeValve
+    asset: {fileID: 8723426017301721664, guid: 753b6d0f183a64749a05567005bd7916, type: 3}
+  - key: FuelIntake
+    asset: {fileID: 5758491402856152279, guid: 29bd9d87786f97f4294d7bd7260588de, type: 3}
+  - key: DeliveryChest
+    asset: {fileID: 9067002179888097712, guid: 7e961a37813d3ac4abf18b19fdff215e, type: 3}
+  - key: RopeCoil
+    asset: {fileID: 6716411441293247408, guid: 6729dce4bcc44d742ba9a34f7cec0f61, type: 3}
+  - key: Bucket
+    asset: {fileID: 3616219839087509109, guid: 109a48d97937e704ab791442cf5f12fb, type: 3}
+  - key: LobsterTrap
+    asset: {fileID: 4621115514210942803, guid: d15fa74126dad62419c60cd93a44eafe, type: 3}
+  - key: Oars
+    asset: {fileID: 5764732108523939197, guid: 5c2b3e792e8828e4f82e139e03cf5251, type: 3}
+  - key: Well
+    asset: {fileID: 6787592525502062687, guid: b19c855d4edd3b047bb3e046e70f29f6, type: 3}
+  - key: FishingNet
+    asset: {fileID: 4200171426670838341, guid: 99b70891b6c711243863608c57262dc5, type: 3}
+  - key: Shipwreck
+    asset: {fileID: 6232234871892491400, guid: 7d821cc2395d68444a5fe2884e5e63e7, type: 3}
+  - key: Stove
+    asset: {fileID: 3422871448886946366, guid: 5ff202c2800d2d24a83fbbb655fa4bb0, type: 3}
+  - key: LampPost
+    asset: {fileID: 8971568905689973702, guid: 6ef7b01544dc25a418e4018326bb8ab2, type: 3}
+  - key: Buoy
+    asset: {fileID: 4772286490683267765, guid: 7cf565f7e20b2bd4eafc27fc1d29de15, type: 3}
+  - key: ShiftBell
+    asset: {fileID: 1523419404536005216, guid: 0e8eb20407c23b04381b2e492cc52d64, type: 3}
+  - key: SpiritBell
+    asset: {fileID: 6213357602136488176, guid: 764f856c2f9d8424c9767a3451abedb2, type: 3}
+  - key: GearCrankRig
+    asset: {fileID: 1482120555735946853, guid: 1c1abe17d4947d641a16af5d97e3cfdc, type: 3}
+  - key: PipeValveRig
+    asset: {fileID: 1242726915296485759, guid: 948e61f7ede708744a251c0c541a58c3, type: 3}
+  - key: FuelIntakeRig
+    asset: {fileID: 2235810008751695671, guid: a10c0f359310c8448b1325c5da89cdd8, type: 3}
+  - key: DeliveryChestRig
+    asset: {fileID: 2189593683879755505, guid: 93804da1a313f694197babb69f324660, type: 3}
+  - key: Door_Cabin
+    asset: {fileID: 3949388873963111123, guid: 8215eeb2f3c339f428e97efd5908a0be, type: 3}
+  - key: Door_BarnL
+    asset: {fileID: 8892313303423528662, guid: 56e0e0310e931e74ba48bac34f95cd8e, type: 3}
+  - key: Door_BarnR
+    asset: {fileID: 1054650484972332942, guid: 9acd3c8b6d6204b47b556257190425d5, type: 3}
+  - key: Door_Lighthouse
+    asset: {fileID: 6139481057584777941, guid: 0224445c785d2e54299d6b8c62ba9bd1, type: 3}
+  - key: Campfire
+    asset: {fileID: 1240003777696985438, guid: 15ef5c0816133d647ac56b2ecc85ece8, type: 3}
+  - key: LogBench
+    asset: {fileID: 1230553777226634873, guid: 288340a3822d4d94fa6992a57ce15aad, type: 3}
+  - key: SitStump
+    asset: {fileID: 5478044679297610489, guid: 61287497cd6b86b4b806533a4e3b3aad, type: 3}
+  - key: Item_Branch
+    asset: {fileID: 1314725990132345820, guid: 69df5796c7bff204e82a23dbad08cdb6, type: 3}
+  - key: Item_Firewood
+    asset: {fileID: 5874060403739441590, guid: 74cbc7794a38ce249ae6a2fce289bef3, type: 3}
+  - key: Item_PipeShort
+    asset: {fileID: 3331856654534073376, guid: 03e1bb063829bbb4ab95d0dee9dc3f76, type: 3}
+  - key: Item_PipeLong
+    asset: {fileID: 5535353999676602948, guid: e4ff64ba6ffcdb4428aa00bb892f434a, type: 3}
+  - key: Item_CatapultFrame
+    asset: {fileID: 4447332204685877572, guid: 04058ba564ea80f4281fda5b599b06d4, type: 3}
+  - key: Item_CatapultArm
+    asset: {fileID: 5861016899058430195, guid: 228467a57cbbfaa4687bf92e0e5bebe5, type: 3}
+  - key: Item_CatchNet
+    asset: {fileID: 9077699645493045901, guid: 122189c15c66d8b4a9cd1884736f4a35, type: 3}
+  - key: KitCrate
+    asset: {fileID: 2437459794768951945, guid: da117666adf86934788e1d0507bba8fc, type: 3}
+  - key: FuelDepot
+    asset: {fileID: 7265961543842582738, guid: 525fa8f2ddad36746bada06c300de8fe, type: 3}
+  - key: PipeInstall_1
+    asset: {fileID: 9058105645823401190, guid: 3866ce29cd8a34d46b3911ae5db4d822, type: 3}
+  - key: PipeInstall_2
+    asset: {fileID: 8936066503132930222, guid: c62f03105cadc884d863a722c560e039, type: 3}
+  - key: PipeInstall_3
+    asset: {fileID: 6114492065446706221, guid: 171a3c46e6f4e7d40a7a6a62e564cebf, type: 3}
+  - key: PipeInstall_4
+    asset: {fileID: 7219916489598593465, guid: f54296289e2c8be4cb235be71fdacaa1, type: 3}
+  - key: PipeInstall_5
+    asset: {fileID: 1747884810231805664, guid: 8d58e52402faa764995931c01b40d354, type: 3}
+  - key: CatapultInstall
+    asset: {fileID: 3841112435180174852, guid: 666d7d2d9201e3a409fefb61f417a3c1, type: 3}
+  - key: CatchNetInstall
+    asset: {fileID: 1639664745548926953, guid: ba9636f6de61f71419aad7cfc5bac94e, type: 3}
+  - key: SkewerBasket
+    asset: {fileID: 7743454375880521054, guid: ac920b49b16d33a4c803bb62cfd56bb0, type: 3}
+  - key: Item_SkewerFish
+    asset: {fileID: 1319060271415654786, guid: cb401b0e652a84a4293c44a6ac997638, type: 3}
+  - key: Item_SkewerSucuk
+    asset: {fileID: 7932678923784968275, guid: db645b67fee9a2346a15ba4365ce7f04, type: 3}
+  - key: FogHornCrank
+    asset: {fileID: 5067299996577011976, guid: f46d1bfbfe6a0ae4798f70227b9756c6, type: 3}
+  - key: AutoHornInstall
+    asset: {fileID: 5044198072769356386, guid: 2b8b69d6d9674fe4796e01e6d1f3cb3b, type: 3}
+  - key: GullHornInstall
+    asset: {fileID: 7894912029361379389, guid: 508714cae96a21544b8c0b1696ea22a3, type: 3}
+  - key: OilerInstall
+    asset: {fileID: 6002439183463931952, guid: 4ed6b4cce73f1704bad629292c89df28, type: 3}
+  - key: CraneInstall
+    asset: {fileID: 5691750216674771237, guid: 46bacf7404f02d744a956e486e73456b, type: 3}
+  - key: ZiplineInstall
+    asset: {fileID: 3395548660671911049, guid: d5af7aabeca8757448b583ebe4b191ce, type: 3}
+  - key: ZipTrolley
+    asset: {fileID: 7101346505858730040, guid: 20a6744578c81794eb8ed3d931fee125, type: 3}
+  - key: Rockfall_1
+    asset: {fileID: 5333000117565327379, guid: 1ba4f4c3ae1d265428c82eededacc5a4, type: 3}
+  - key: Rockfall_2
+    asset: {fileID: 2481792160409329810, guid: 2a2019c630cd45e4a865eefbbc10f8dc, type: 3}
+  - key: Rockfall_3
+    asset: {fileID: 9056116680863254956, guid: 5866cfcd6daae7b4dbf8023a8737792e, type: 3}
+  - key: Item_Pickaxe
+    asset: {fileID: 838308908064564017, guid: 16d108d23ed56964e961bda8860c18aa, type: 3}
+  - key: Item_Axe
+    asset: {fileID: 6598538245439403196, guid: 1b579012b597763489416b89c6d2261c, type: 3}
+  - key: Item_HornClockwork
+    asset: {fileID: 5021085912993560862, guid: 5b6fdfae680e0474699fd9c5ca3a582f, type: 3}
+  - key: Item_HornBellows
+    asset: {fileID: 4295355978544789605, guid: 802a2853dbc22c6468490fc6e0676235, type: 3}
+  - key: Item_GullHut
+    asset: {fileID: 6021304983952731227, guid: eb6a94bea2db1b749be3102199381bd4, type: 3}
+  - key: Item_GullHorn
+    asset: {fileID: 5122722618796309400, guid: f72c838bfcb08c749832fec50798368f, type: 3}
+  - key: Item_OilerTank
+    asset: {fileID: 6858165728094613027, guid: 5f13feb52e8b32944a2f740623700388, type: 3}
+  - key: Item_OilerPipe
+    asset: {fileID: 8787882895562410545, guid: c6cb13281901def45b8ad2ede1e69a72, type: 3}
+  - key: Item_CraneMast
+    asset: {fileID: 4114066787632962472, guid: 2cb33425afb3d4c439fdf78cb7b56f00, type: 3}
+  - key: Item_CraneBoom
+    asset: {fileID: 884679405412277758, guid: 40f078be87029e6488754fe3819772ca, type: 3}
+  - key: Item_CraneWinch
+    asset: {fileID: 8212748914235262761, guid: 2ae0c073442954f40b20410ddeac235f, type: 3}
+  - key: Item_ZipCable
+    asset: {fileID: 1000475171470838004, guid: 6a063b7042510644fbfb69df1ee0860c, type: 3}
+  - key: Item_ZipPosts
+    asset: {fileID: 5635766911371075801, guid: 60ef4b5ece825a749bd6b000e5c5db35, type: 3}
+  - key: Item_SlingBand
+    asset: {fileID: 6370449246758026712, guid: 163da856faf7a184f9ef8b6c11eb31b6, type: 3}
+  - key: RadioHut
+    asset: {fileID: 5247257307893898981, guid: 7bffd98d43d4d684197ea4d169f331e5, type: 3}
+  - key: WreckSite_0
+    asset: {fileID: 8286805327072870052, guid: 3f9f11df000fd1a4c9c7bbe80a5c5c42, type: 3}
+  - key: WreckSite_1
+    asset: {fileID: 9072127987518205175, guid: 953df5d43f680ad488bc3214321f5dfd, type: 3}
+  - key: WreckSite_2
+    asset: {fileID: 5364527544245241903, guid: d893f634523eeba4c97b5113ce3b5ed4, type: 3}
+  - key: WreckSite_3
+    asset: {fileID: 3128670110052897167, guid: 3db55733e95bf4e48843cfbfa5f0d1f4, type: 3}
+  - key: Item_SilverCompass
+    asset: {fileID: 5599884202035148973, guid: 8a9100d70494e68438cb76c996bcf03e, type: 3}
+  - key: Item_ShipBell
+    asset: {fileID: 8337558235945760108, guid: 83364655a363f4f4481a0d9c898b48f5, type: 3}
+  - key: Item_SpyglassBrass
+    asset: {fileID: 8126741373839356291, guid: 58c9e4b1bd8e8cc40a557d82bee2cd18, type: 3}
+  - key: Item_GoldIngotCrate
+    asset: {fileID: 8671281382009682992, guid: a2d210b5f0e2443438d679f6e90858ee, type: 3}
+  - key: GeneratorInstall
+    asset: {fileID: 5982226539060701673, guid: 26e7200fa9a1441488dfa72d21ac6ccd, type: 3}
+  - key: LampPostInstall_1
+    asset: {fileID: 2575453389338874626, guid: dc37c911fb3b6804e8ea2d4cedcec6cc, type: 3}
+  - key: LampPostInstall_2
+    asset: {fileID: 8439807658361556022, guid: 381e1b6f5473b6e45b70ce0bd8fc58ac, type: 3}
+  - key: LampPostInstall_3
+    asset: {fileID: 1353808066173818099, guid: f384f0c5d028ef149b41318e8ab222d4, type: 3}
+  - key: LampPostInstall_4
+    asset: {fileID: 1541048857909796744, guid: 430f47fd07fffac44bc294c60d09f499, type: 3}
+  - key: LampPostInstall_5
+    asset: {fileID: 1340391860782907952, guid: 9a6f80dacce23084d879e40a6cef4c9b, type: 3}
+  - key: LampPostInstall_6
+    asset: {fileID: 3195443380245600939, guid: fac747cdd08070e43b4b19fbf2a8e350, type: 3}
+  - key: LampPostInstall_7
+    asset: {fileID: 1992191704965507085, guid: 18bdb0b909f52ac4fa7b52144a53b48a, type: 3}
+  - key: LampPostInstall_8
+    asset: {fileID: 8789272165913361270, guid: 9380c197e518f1b4aa3554df5cf874df, type: 3}
+  - key: LampPostInstall_9
+    asset: {fileID: 789719489118799780, guid: d44580a31875d834597a8a8c5bcda1b0, type: 3}
+  - key: LampPostInstall_10
+    asset: {fileID: 3495758603935767673, guid: 04c377073c6e18e4abccfdc340df2482, type: 3}
+  - key: LampPostInstall_11
+    asset: {fileID: 916935534107881113, guid: 3b5481bf628d20c4f8762bd82ed52f8f, type: 3}
+  - key: LampPostInstall_12
+    asset: {fileID: 3000118545126213841, guid: 5f0cafeb1a7117f47964c37357305b2a, type: 3}
+  - key: LampPostInstall_13
+    asset: {fileID: 1322358571023826301, guid: d5b78f59f5e6bd647b5e8f180f1a46a0, type: 3}
+  - key: FlareRampInstall
+    asset: {fileID: 2901792450684126674, guid: 37f796c57f5d4d74483ec19d098dee4e, type: 3}
+  - key: FlareShell
+    asset: {fileID: 3627397163430765971, guid: 356cf4e37b44d09489ec450b928960f3, type: 3}
+  - key: RailInstall_1
+    asset: {fileID: 2846147466289730295, guid: 475c02c1ff550ed47999f2763fec0f89, type: 3}
+  - key: RailInstall_2
+    asset: {fileID: 101190679393213828, guid: 19b9b5903b40ce4479a4048bced2b514, type: 3}
+  - key: RailInstall_3
+    asset: {fileID: 6837656813038753798, guid: f68e7e89694bf1c43ae609eb72b03b4a, type: 3}
+  - key: RailInstall_4
+    asset: {fileID: 8091787024295106624, guid: 59b5a3b65f8d9ac499435d4d0468dfcd, type: 3}
+  - key: RailInstall_5
+    asset: {fileID: 8506832981094378863, guid: bc59573e59a451348b8fae3150c5d478, type: 3}
+  - key: RailBufferInstall
+    asset: {fileID: 7866618164571804757, guid: 966d1156ed13b51468d735b823fe409c, type: 3}
+  - key: SledRackInstall
+    asset: {fileID: 4024727739176564720, guid: b7265900ce1a0da46b183e610627ceaa, type: 3}
+  - key: Sled
+    asset: {fileID: 7077325260869795423, guid: 28a79ca999359f34e9f909e354ee22d9, type: 3}
+  - key: FellTree_1
+    asset: {fileID: 1600292573884177964, guid: 7b869b4c46916814cb2b2a00e1239b8e, type: 3}
+  - key: FellTree_2
+    asset: {fileID: 3260347723816597684, guid: 9fc1a75e03cb9324785d2167492bbc85, type: 3}
+  - key: FellTree_3
+    asset: {fileID: 8414291246439469456, guid: 3591d19c638908647bdbe5f6f5b1b76b, type: 3}
+  - key: FellTree_4
+    asset: {fileID: 5927451801091377664, guid: 16349deae29f272468d8a7a4337f81cb, type: 3}
+  - key: FellTree_5
+    asset: {fileID: 8997923266811727304, guid: cc4d9d6c658c67b4180a5fa94ee7b2d1, type: 3}
+  - key: FallenTree
+    asset: {fileID: 2813070329272111372, guid: 9d1a3184c7ec13346a5326662762dc48, type: 3}
+  - key: TreeStump
+    asset: {fileID: 5358590317330388278, guid: d66ca744fa85c984db35934abd120ee6, type: 3}
+  - key: Hearth
+    asset: {fileID: 8187428836370061082, guid: 7f0125aa9cbc54b4d82664ed1964c623, type: 3}
+  - key: Item_Generator
+    asset: {fileID: 2610638038155908301, guid: aa3476ac7a2297a489608d7dfa203f78, type: 3}
+  - key: Item_CableReel
+    asset: {fileID: 1580156758081632890, guid: 1f49c37221b3b714083df627dae7588b, type: 3}
+  - key: Item_LampHead
+    asset: {fileID: 484997873995191722, guid: 7799edd7cf842634e8e0a029c93c3cd9, type: 3}
+  - key: Item_FlareRack
+    asset: {fileID: 9161318602731191114, guid: 1941eb25cc1fb8c4da51c0c50fd2880d, type: 3}
+  - key: Item_FlareTubes
+    asset: {fileID: 8820081264976558821, guid: 0481f0cabc2eb5a4aa80f7cba047b1c2, type: 3}
+  - key: Item_FlareCrate
+    asset: {fileID: 8117405764337955923, guid: 1553d9d838910a948b137ed9a1be2d60, type: 3}
+  - key: Item_RailSection
+    asset: {fileID: 251597811372869395, guid: 524fa61872f2c32409ad59e21eae11d4, type: 3}
+  - key: Item_BufferStop
+    asset: {fileID: 9160775093942328045, guid: 195f3093ec4bf534ba8a1924f47fa913, type: 3}
+  - key: Item_SledRunners
+    asset: {fileID: 8445538790192449467, guid: c7990d624c886764b8fabbebce8a25d2, type: 3}
+  - key: Item_GreaseBucket
+    asset: {fileID: 4623344173420691839, guid: 646a6d23b4bb5c048972008d30a41eda, type: 3}
+  - key: Ship_Flagship
+    asset: {fileID: 5800807051640491271, guid: 16c679234ad2c4947af3449eed1d71d8, type: 3}
+  - key: FinalDecor
+    asset: {fileID: 5552453473801981886, guid: ce721f985f53bf04eba88ad41c983eb7, type: 3}
+  - key: LighthouseBeam
+    asset: {fileID: 2729292012400628053, guid: 2329b9dbf612a9840a6f7e237ba256b3, type: 3}
+  - key: FX_Rain
+    asset: {fileID: 2842546208969713350, guid: 5df101df575ff1e4db2d679a9900434e, type: 3}
+  - key: FX_SeaSpray
+    asset: {fileID: 5997620111804494964, guid: f0acdb452a665d045bddcb65f269afa8, type: 3}
+  - key: FX_ChimneySmoke
+    asset: {fileID: 4790536066080850802, guid: e0139f7e3be3e0c43b0df9b6ad7c03ed, type: 3}
+  - key: FX_Fireflies
+    asset: {fileID: 4834836179771584819, guid: b95f6c387a781b541bc53b3cf62d94b4, type: 3}
+  - key: FX_BeamDust
+    asset: {fileID: 1108648657596384468, guid: acf988c785540014894395e4bb33053b, type: 3}
+  - key: FX_FlareSparks
+    asset: {fileID: 1966013095007015693, guid: 1ad894c70af81a444bce05a24f7f3af4, type: 3}
+  - key: FX_Sparkle
+    asset: {fileID: 4083441663035796735, guid: 529cec8c107bdad499c91ba8d054cd3a, type: 3}
+  - key: FX_WaveFoam
+    asset: {fileID: 2463426625375471908, guid: c7be283f69fb41d42bdf1ec9a321ff47, type: 3}
+  - key: FX_GhostTrail
+    asset: {fileID: 7202774467183970808, guid: 8d9fed6f4df1aa04bbfc607ef5854b48, type: 3}
+  - key: FX_PipeLeak
+    asset: {fileID: 1482773012682837309, guid: c690cfb0eecb39c4eb6c2175a783359c, type: 3}
+  - key: Player_Visual
+    asset: {fileID: 8057185462654819186, guid: c073c1f5e90f6a1449144a8567be2371, type: 3}
+  - key: Hat_Cap
+    asset: {fileID: 8907381452888732876, guid: 23e28978d79a0414fa3d7f529345badc, type: 3}
+  - key: Hat_Beanie
+    asset: {fileID: 6104912883483661264, guid: dd22dbc4c4592d24c9de2cb8a14aeef9, type: 3}
+  - key: Hat_Cowboy
+    asset: {fileID: 3186274375191261512, guid: aea24d8229a66e4448c7a84287101de0, type: 3}
+  - key: Hat_Pirate
+    asset: {fileID: 6062820167038059229, guid: 58e6653a9f0b2934c9ec4e08d45c5506, type: 3}
+  - key: Hat_BunnyEars
+    asset: {fileID: 5635002984562925997, guid: 2a13b3aa2ec6beb45b63d9c9e804944b, type: 3}
+  - key: Hat_TrafficCone
+    asset: {fileID: 3719319576823829654, guid: cfe27da83bc1e28459bdf456c8a69d7d, type: 3}
+  - key: Hat_Captain
+    asset: {fileID: 4406394009019847513, guid: be49de2de3b9c404481439285204d1c6, type: 3}
+  - key: Hat_TopHat
+    asset: {fileID: 2131438226808925555, guid: 02c7db546ab7aaf4cbfe6cc9c2c15b89, type: 3}
+  - key: Wraith_Visual
+    asset: {fileID: 4068311291936980751, guid: b4c6f6b68365ab74c926b8b92698d1b1, type: 3}
+  - key: Ghost_Visual
+    asset: {fileID: 451284119549351194, guid: b663dab9012c51448b6cbbe577beafc8, type: 3}
+  - key: Seagull_Visual
+    asset: {fileID: 2361394015973026875, guid: fde41a822c330be4181e3b96b750c699, type: 3}
+  - key: Crab_Visual
+    asset: {fileID: 5120585699126575878, guid: 6b3b4c28ffb3f904bb8e10b0b52e3653, type: 3}
+  - key: KeeperBird_Visual
+    asset: {fileID: 1746757576919666775, guid: fd18d2525c8046849aeb79db64a06327, type: 3}
+  - key: Ship_Visual
+    asset: {fileID: 1326768692328393138, guid: 11eea1e3d35e6934ab8abf9132cf1576, type: 3}
+  - key: Item_FuelCanister
+    asset: {fileID: 9038341648648890626, guid: 46696e1dd2c004e43b46ec33acdc3083, type: 3}
+  - key: Item_FuelBarrel
+    asset: {fileID: 1944021518491216263, guid: 84eb4dabd0ce8e9419c1d231629c6f52, type: 3}
+  - key: Item_Lantern
+    asset: {fileID: 3183349288152047691, guid: fd9ea1d5e7d06264296dd67f272fc321, type: 3}
+  - key: Item_Flare
+    asset: {fileID: 2378177880662578018, guid: d9adbf2347dea6e4aab807439df9e8f4, type: 3}
+  - key: Item_Wrench
+    asset: {fileID: 1601137865282428978, guid: b594275087aa96f41bdfabd6469cd9c0, type: 3}
+  - key: Item_MessageBottle
+    asset: {fileID: 2880829030399917851, guid: 56c2c14c3300f50479791de7f0bd327f, type: 3}
+  - key: Item_Vase
+    asset: {fileID: 979660603513485836, guid: e7501586616dd71438b402c71f6dc002, type: 3}
+  - key: Item_Compass
+    asset: {fileID: 8725178908073042978, guid: 441979f7d1732ad42a4008e245a9473d, type: 3}
+  - key: Item_TreasureChest
+    asset: {fileID: 1899372812063383950, guid: 54afb272f79dcaa44a31675c47b9d523, type: 3}
+  - key: Item_CrystalBall
+    asset: {fileID: 7927833152462732973, guid: 4f3fb24d8e7a62d40bb4d63dff52dbb2, type: 3}
+  - key: Item_OldClock
+    asset: {fileID: 5621131973504350798, guid: 496af0e5994ecde469a92d763996d543, type: 3}
+  - key: Item_RumKeg
+    asset: {fileID: 1078346257319514954, guid: bc91f3118d5d70b49aba26a9e34ff32d, type: 3}
+  - key: Item_GoldenBell
+    asset: {fileID: 1680685337246937995, guid: 219d2a4afc9c3454287e08d0351c8255, type: 3}
+  - key: Item_ChestKey
+    asset: {fileID: 7742914864338088039, guid: 09f7384d1b5d07d4ba4c3670f5602e6c, type: 3}
+  - key: Item_HandCart
+    asset: {fileID: 2326306001648684050, guid: 9038d2f9a95cb1745977aa6ec918600c, type: 3}
+  - key: Lighting_Rig
+    asset: {fileID: 5660027972681660651, guid: 07db3c18065a36343a05394de89eed5c, type: 3}
+  misc:
+  - key: Volume_Night
+    asset: {fileID: 11400000, guid: 6c91f4bc8bc5187419f674e48eb7e71d, type: 2}
+  - key: Volume_Dusk
+    asset: {fileID: 11400000, guid: e66d781e032cfe94cbf927a7dad155e2, type: 2}
+  - key: Tex_Noise
+    asset: {fileID: 2800000, guid: 336e5a32b2f9ecb43b4005e2769499d3, type: 3}
+  - key: UI_PaperPanel
+    asset: {fileID: 21300000, guid: 8460a0cd44ce6bc4eb947b1e91edce8c, type: 3}
+  - key: UI_StampRing
+    asset: {fileID: 21300000, guid: 34c257407b1e767419e05e56c74a0e0a, type: 3}
+  - key: UI_BrassButton_Normal
+    asset: {fileID: 21300000, guid: 23e379ff96e58334ca3c48bbf1cb84f4, type: 3}
+  - key: UI_BrassButton_Hover
+    asset: {fileID: 21300000, guid: ef0817c29b47bed45a1804f0bee80478, type: 3}
+  - key: UI_BrassButton_Pressed
+    asset: {fileID: 21300000, guid: ee4b0478200b680449b79d612fdcc588, type: 3}
+  - key: UI_Keycap
+    asset: {fileID: 21300000, guid: 5c58cd8089b253d40ba09247c6f714ad, type: 3}
+  - key: UI_GaugeDial
+    asset: {fileID: 21300000, guid: 50d5cd5ffb88e2f4b998ded900742c57, type: 3}
+  - key: UI_GaugeNeedle
+    asset: {fileID: 21300000, guid: c4f11ea761ce52d48817f77d6c88aa0f, type: 3}
+  - key: UI_PocketWatch
+    asset: {fileID: 21300000, guid: d9f82a5ae6c0ac544a3954b51133e71d, type: 3}
+  - key: UI_WatchHandHour
+    asset: {fileID: 21300000, guid: b01b9cf716047b84da86651fccc77166, type: 3}
+  - key: UI_WatchHandMinute
+    asset: {fileID: 21300000, guid: 6399f5a37b6a3be4b9990a945d399a46, type: 3}
+  - key: UI_Emblem
+    asset: {fileID: 21300000, guid: 7bc67eadc953f1d4199d2278acf6a183, type: 3}
+  - key: UI_Emblem_Navy
+    asset: {fileID: 21300000, guid: d3be2decfd939564b9288b4eb2969c5f, type: 3}

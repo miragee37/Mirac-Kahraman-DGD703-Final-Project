@@ -1,0 +1,297 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &3119208564443395885
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5064269047074060035}
+  - component: {fileID: 4307824978310039541}
+  - component: {fileID: 840463879392813547}
+  m_Layer: 0
+  m_Name: CampfireSystems
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5064269047074060035
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3119208564443395885}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 7722781840570653869}
+  - {fileID: 1500696456313748841}
+  - {fileID: 586499997934913053}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4307824978310039541
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3119208564443395885}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
+  GlobalObjectIdHash: 0
+  InScenePlacedSourceGlobalObjectIdHash: 0
+  m_InScenePlacedDisabledByDefault: 0
+  DeferredDespawnTick: 0
+  Ownership: 1
+  AlwaysReplicateAsRoot: 0
+  SynchronizeTransform: 1
+  m_InScenePlaced: 0
+  ActiveSceneSynchronization: 0
+  SceneMigrationSynchronization: 1
+  SpawnWithObservers: 1
+  DontDestroyWithOwner: 0
+  AutoObjectParentSync: 1
+  SyncOwnerTransformWhenParented: 1
+  AllowOwnerToParent: 0
+--- !u!114 &840463879392813547
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3119208564443395885}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b22113d7b85ebc54a9b10113059ee67f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Fener.Gameplay.Campfire
+  ShowTopMostFoldoutHeaderGroup: 1
+  burnSecondsFromFull: 330
+  relightMinLevel: 0.2
+  relightHoldSeconds: 2
+  lowLevel: 0.25
+  radiusRange: {x: 2.5, y: 5.5}
+  consumeRadius: 1
+  flames: {fileID: 6376852466165402555}
+  embers: {fileID: 6690245303988160151}
+  fireLight: {fileID: 3476167194971998180}
+  flicker: {fileID: 110811479125054435}
+  dropPoint: {fileID: 1189296331044443749}
+  lightSource: {fileID: 7950185289852855939}
+  branchTarget: 6
+  branchRespawnSeconds: 55
+  logPile: 4
+  logRefillSeconds: 210
+--- !u!1 &4339195422941095461
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 586499997934913053}
+  - component: {fileID: 486665306138747895}
+  m_Layer: 10
+  m_Name: Interact
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &586499997934913053
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4339195422941095461}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.55, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5064269047074060035}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &486665306138747895
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4339195422941095461}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1.9, y: 1.3, z: 1.9}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!1 &7992563323112888710
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1500696456313748841}
+  - component: {fileID: 7950185289852855939}
+  m_Layer: 0
+  m_Name: FireLightSource
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1500696456313748841
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7992563323112888710}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.8, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5064269047074060035}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7950185289852855939
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7992563323112888710}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 455fdd0b871d79d4da8883e5dd7042a9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Fener.Core.LightSource
+  shape: 1
+  range: 5.5
+  coneAngle: 25
+  origin: {fileID: 0}
+  isOn: 1
+  intensityFactor: 1
+  requireLineOfSight: 1
+  occlusionMask:
+    serializedVersion: 2
+    m_Bits: 4097
+  freezesWraiths: 1
+  controlledLight: {fileID: 0}
+  syncLightShape: 1
+--- !u!1001 &7857603517341449750
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 5064269047074060035}
+    m_Modifications:
+    - target: {fileID: 443329609051808443, guid: 15ef5c0816133d647ac56b2ecc85ece8, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 443329609051808443, guid: 15ef5c0816133d647ac56b2ecc85ece8, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 443329609051808443, guid: 15ef5c0816133d647ac56b2ecc85ece8, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 443329609051808443, guid: 15ef5c0816133d647ac56b2ecc85ece8, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 443329609051808443, guid: 15ef5c0816133d647ac56b2ecc85ece8, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 443329609051808443, guid: 15ef5c0816133d647ac56b2ecc85ece8, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 443329609051808443, guid: 15ef5c0816133d647ac56b2ecc85ece8, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 443329609051808443, guid: 15ef5c0816133d647ac56b2ecc85ece8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 443329609051808443, guid: 15ef5c0816133d647ac56b2ecc85ece8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 443329609051808443, guid: 15ef5c0816133d647ac56b2ecc85ece8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1240003777696985438, guid: 15ef5c0816133d647ac56b2ecc85ece8, type: 3}
+      propertyPath: m_Name
+      value: Visual
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 15ef5c0816133d647ac56b2ecc85ece8, type: 3}
+--- !u!114 &110811479125054435 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7818951199708147189, guid: 15ef5c0816133d647ac56b2ecc85ece8, type: 3}
+  m_PrefabInstance: {fileID: 7857603517341449750}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f96ba4415cd268499effe3f14bc4e60, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Fener.Visual.Flicker
+--- !u!4 &1189296331044443749 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 9046300580169607283, guid: 15ef5c0816133d647ac56b2ecc85ece8, type: 3}
+  m_PrefabInstance: {fileID: 7857603517341449750}
+  m_PrefabAsset: {fileID: 0}
+--- !u!108 &3476167194971998180 stripped
+Light:
+  m_CorrespondingSourceObject: {fileID: 6716559613456759282, guid: 15ef5c0816133d647ac56b2ecc85ece8, type: 3}
+  m_PrefabInstance: {fileID: 7857603517341449750}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &6376852466165402555 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3851968892882908589, guid: 15ef5c0816133d647ac56b2ecc85ece8, type: 3}
+  m_PrefabInstance: {fileID: 7857603517341449750}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &6690245303988160151 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3590308353299953793, guid: 15ef5c0816133d647ac56b2ecc85ece8, type: 3}
+  m_PrefabInstance: {fileID: 7857603517341449750}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &7722781840570653869 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 443329609051808443, guid: 15ef5c0816133d647ac56b2ecc85ece8, type: 3}
+  m_PrefabInstance: {fileID: 7857603517341449750}
+  m_PrefabAsset: {fileID: 0}
