@@ -51,9 +51,12 @@ Beacon Keepers (Turkish: *Fener Bekçileri*) is a physics-comedy co-op game with
 
 | Game | What was taken from it |
 |---|---|
-| R.E.P.O. | The co-op "carry fragile valuables to a drop-off to meet a quota" loop, and a lean HUD that shows only the quota, money and the item in hand. |
-| PEAK | A friendly co-op tone, with emotes and proximity voice chat as part of the fun, and small in-world warnings instead of big pop-ups. |
-| How They Built the Pyramids | A small, always-visible progress indicator ("Station: x/y built") so the team sees the island improve night by night. |
+| R.E.P.O. | A lean HUD: only the quota, the money counter and the item in hand are on screen. |
+| PEAK | Small in-world prompts and warnings instead of big pop-ups that cover the view. |
+| Lethal Company | Terminal / monospace text for system messages → our typewriter telegram strip and toasts. |
+| Papers, Please | Paper documents and a rubber-stamp verdict → our Shift Report with the PASSED / STRIKE stamp. |
+| Return of the Obra Dinn | Logbook-page menus and a sepia ink look → our paper-panel Main Menu, Settings and Pause folder. |
+| DREDGE | A calm dark-sea menu and clear gauge widgets → our lamp-fuel bar and cold gauge. |
 
 **How the UI helps at a glance:** the fuel bar, night clock and quota line are always on screen. Every object you look at shows a short prompt under the crosshair (e.g. "[E] Carry", "[LMB hold] Throw  [RMB] Drop"). Danger messages arrive as colour-coded telegram toasts (WIRE / GOOD / ALERT / URGENT), banners such as "LAMP OUT! Pour fuel within N s" carry a countdown, and the end-of-night report uses one big stamp (PASSED / STRIKE / DISMISSED) so the outcome is readable in a second.
 

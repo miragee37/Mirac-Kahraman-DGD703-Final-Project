@@ -6,10 +6,13 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Game/Scenes/MainMenu.unity
+    path: Assets/Scenes/Splash.unity
+    guid: 09aaf393572052643a0f324cf6f8e70a
+  - enabled: 1
+    path: Assets/Scenes/MainMenu.unity
     guid: 4ee4bc4190d04ac42901983adfc1e9d5
   - enabled: 1
-    path: Assets/Game/Scenes/Island.unity
+    path: Assets/Scenes/Game.unity
     guid: dc3df31fe157f924aa1d0d1104a2dae9
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
