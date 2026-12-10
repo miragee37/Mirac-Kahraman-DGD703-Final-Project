@@ -1,68 +1,139 @@
-# Candy Parkour
+# Beacon Keepers
 
-> A parkour game set on dinner plates where the player collects coins and jumps toward the main food.
+> A 1–4 player online co-op game where clumsy new lighthouse keepers must keep the lamp burning through a stormy, haunted night until the mail ship gets safely past the rocks.
 
-Name: Miraç Kahraman · Student No: 240404049 · GitHub: [miragee37]  
+Name: Miraç Kahraman · Student No: 240404049 · GitHub: [miragee37](https://github.com/miragee37)  
 Unity version: 6000.3.12f1  
-Figma board: []  
+Figma board: [link — TBA](https://www.figma.com/design/guRyFOCGyR5gi3mvwv52MH/DGD703-final?node-id=14-31&t=a8gBkQMaFkQqokzi-1)  
+
+---
 
 ## 1. Concept
-An obstacle course game where the player advances by jumping across dinner plates. Across various levels, the player heads toward a different main food item in each stage while collecting gold coins along the way. Stars are earned based on the amount of gold collected.
+
+Beacon Keepers (Turkish: *Fener Bekçileri*) is a physics-comedy co-op game with a light horror flavour, played online with 1–4 friends (Unity Relay invite code, IP join, or solo). The players are newly hired, rather clumsy keepers of an old lighthouse on a foggy island. Each night they must keep the lamp fuelled and repaired, collect salvage for the nightly quota and deal with fog wraiths, gulls and crabs, all while a mail ship slowly approaches the rocky passage. The UI is themed as the paperwork of a lighthouse authority: logbook pages, telegrams, rubber stamps and brass buttons.
 
 ## 2. Core Mechanic
-- The player: Moves around, jumps over plates, and collects gold coins placed on plates while heading toward the main food.
-- Win when: The player reaches the finish / main food.
-- Lose when: The player dies 3 times.
+
+- **The player:** a lighthouse keeper (first person) who walks, sprints, jumps, crouches, picks up and carries physics objects (fuel cans, barrels, salvage, pipe parts), pours fuel into the lamp, repairs breakdowns, installs station parts bought from the shop, and delivers valuables to the Delivery Chest on the pier. Light freezes the fog wraiths. A keeper who faints becomes a ghost who can push objects, ping and scare small enemies, and can be revived at the Spirit Bell.
+- **Win when:** the night reaches dawn (06:00) with the lamp lit, the mail ship has passed the rocks, and the night's money quota has been delivered. The shift report is stamped **PASSED**. Finishing the 3-night season shows the **Season Complete** letter, after which endless mode continues.
+- **Lose when:** the lamp stays dark too long, the mail ship is wrecked, every keeper is down, or the quota is missed. The night is stamped **STRIKE**: the team keeps half its earnings and replays the night. On the 3rd strike the **"You're Fired!"** letter appears and the run resets (cosmetics are kept).
 
 ## 3. Controls
-| Key / Input | Action |
-|-------------|--------|
-| W / A / S / D | Move |
-| Mouse | Look around |
-| Space | Jump |
+
+| Action | Key / Input |
+|---|---|
+| Move | W A S D / Arrow keys |
+| Look | Mouse |
+| Sprint | Left / Right Shift |
+| Jump | Space |
+| Crouch | Left / Right Ctrl |
+| Interact / pick up / pour / repair | E (hold E for timed actions) |
+| Use item / throw (hold to charge) | Left mouse button |
+| Drop held item | Right mouse button |
+| Inventory slots (bag) | 1 – 5 |
+| Throw tool (hold to charge, release to throw) | G |
+| Lantern | F |
+| Ping / mark a spot | Q |
+| Emotes (wave / point / dance) | Z / X / C |
+| Emote wheel | Hold middle mouse button |
+| Push-to-talk (proximity voice chat) | V |
+| Player roster | Tab |
+| Photo mode / take photo | P |
+| Hide HUD | F1 |
+| Skip tutorial (host) | F2 |
+| Pause menu / back / close panel | ESC |
 
 ## 4. UI Vision
-- What should the UI feel like? Playful, sweet, and rosy with bouncy candy-inspired feedback.
-- Which games inspired your UI and what did you take from each? Inspired by Candy Crush's colorful candy aesthetic and visual appeal, adapted into a parkour game experience.
-- How does your UI help the player? What can they understand at a glance? Clear, high-contrast buttons and visual cues help the player immediately recognize actions like Play, Settings, and Exit, as well as transition cleanly between screens.
+
+**Feel:** cosy but tense. The whole interface looks like the official paperwork of the "Island Lighthouse Authority": aged paper panels, ink-coloured typewriter text with slight per-letter jitter, red rubber stamps, brass plate buttons and telegram strips. Against the dark navy night it reads like a keeper's logbook lit by a warm lamp, which makes the scary night feel funny and handmade instead of a generic sci-fi HUD.
+
+**Inspiring games:**
+
+| Game | What was taken from it |
+|---|---|
+| R.E.P.O. | The co-op "carry fragile valuables to a drop-off to meet a quota" loop, and a lean HUD that shows only the quota, money and the item in hand. |
+| PEAK | A friendly co-op tone, with emotes and proximity voice chat as part of the fun, and small in-world warnings instead of big pop-ups. |
+| How They Built the Pyramids | A small, always-visible progress indicator ("Station: x/y built") so the team sees the island improve night by night. |
+
+**How the UI helps at a glance:** the fuel bar, night clock and quota line are always on screen. Every object you look at shows a short prompt under the crosshair (e.g. "[E] Carry", "[LMB hold] Throw  [RMB] Drop"). Danger messages arrive as colour-coded telegram toasts (WIRE / GOOD / ALERT / URGENT), banners such as "LAMP OUT! Pour fuel within N s" carry a countdown, and the end-of-night report uses one big stamp (PASSED / STRIKE / DISMISSED) so the outcome is readable in a second.
 
 ## 5. Style Guide
-- Font(s): LiberationSans
-- Colours: #CE306A (Play button and game title accent), alongside rosy/pastel candy UI tones
-- Button style: Rounded, juicy interactive UI buttons with hover scale and click feedback
-- Reference resolution: 1920 × 1080, Match 0.5
+
+| Element | Choice |
+|---|---|
+| Font(s) | System fonts loaded at runtime (no font files bundled): **Georgia** (fallback Cambria / Times New Roman) for headings and body, **Bahnschrift** (fallback Segoe UI / Arial) for numbers, labels and stamps, **Courier New** for typewriter text, **Segoe Print** for handwriting. |
+| Colours | Paper `#E9DFC7` · Ink `#2A2620` · Stamp red `#B3362C` · Brass `#B88A3E` · Night navy `#141A2E` (accent: warm lamp light `#FFC867`) |
+| Button style | Brass plate buttons with engraved text: glow on hover, and on press the text "sinks" 3 px. No Unity default colour transitions or default sprites. Main menu entries are ink lines on a logbook page, with a DOTween punch on click. |
+| Reference resolution | 1920 × 1080, CanvasScaler "Scale With Screen Size", Match Width/Height 0.5 (the in-game "Interface size" setting rescales it) |
 
 ## 6. Project Structure
-text
+
+```
 Assets/
-  Scenes/     SplashScreen,MainMenu, Lobby, Game (scenes in build order.)
-  Scripts/    GearButtonJuice.cs, MainMenuController.cs, MainMenuEntrance.cs, PlayButtonAction.cs, PlayButtonHoverFade.cs, RectangleFillBar.cs, SettingsController.cs, SplashLoader.cs, StayInflatedOnHover.cs, TitleBreathing.cs
-  Art/UI/     BackgroundPhoto, ExitPhoto, SettingsPhoto, GameNamePhoto, SettingsNamePhoto, PlayPhoto.
-  Fonts/      None
-  Prefabs/    None
-  
+├── Scenes/          Splash, MainMenu, Game
+├── Scripts/         C# scripts (UI, Player, Gameplay, Network, Visual, Audio...)
+├── Art/
+│   └── UI/          UI sprites and panel textures
+├── Fonts/           (fonts are loaded from the OS at runtime)
+├── Prefabs/         UI and gameplay prefabs
+├── Audio/           SFX and music
+└── Plugins/
+    └── Demigiant/   DOTween
+```
+
+**Build order:** 0 Splash · 1 MainMenu · 2 Game
+
+**Naming rules:** PascalCase for scenes, scripts, prefabs and folders (e.g. `MainMenuController.cs`, `PauseScreen`); type prefixes for assets (`Mat_`, `SFX_`, `UI_`); no spaces or Turkish characters in file names.
+
 ## 7. Screen List
-1-SplashLogo / title, loading progress bar, percentageMain Menu (auto)In Unity
-2-Main MenuGame title, Play, Settings, QuitGame, Settings In Unity
-3-SettingsVolume slider, music toggle, quality dropdown, BackMain Menu / Pause Planned
-4-Game HUDScore, time, lives, Pause buttonPause, Game Over / Win Planned
-5-PauseResume, Settings, Main MenuGame, Settings, Main MenuPlanned
-6-Game Over / WinResult (Win/Lose), score, Restart, Main MenuGame, Main Menu Planned
+
+Status: Planned / Wireframed / In Unity / Done
+
+| # | Screen | What is on it | Status |
+|---|---|---|---|
+| 1 | Splash | The new "Mirage Studio" studio logo fades and scales in, a loading bar fills, then the game moves to the Main Menu automatically. | In Unity |
+| 2 | Main Menu | Keeper's logbook page with emblem and the game title. Menu lines: **Open a Shift** (host: Invite Code via Relay / By IP / Solo), **Join a Lighthouse** (enter a 6-character invite code or an IP address), **Keeper's Locker** (name, overall colour, hat, rotating character preview), **Settings**, **Go Home** (quit). The connection status appears as a typewriter telegram strip. | Done |
+| 3 | Settings | Paper panel with tabs: **Display** (fullscreen, resolution, field of view, interface size, hide HUD, language TR/EN), **Controls** (mouse sensitivity, invert Y, head bob, hints, destination markers, emote keys), **Audio** (master, effects, music, voice chat, interface), **Microphone** (device, push-to-talk / open mic, threshold, level meter, "Hear Myself" test), plus "Restore defaults". | Done |
+| 4 | Game HUD | Lamp fuel bar (with a DARK warning), night label and clock, quota line "Tonight: x / y gold", team till, strikes, station progress, interaction prompts under the crosshair, telegram toasts, cold gauge (storm night), voice/mic indicator, ghost-mode panel (Push / Ping / Scare). In the cabin: "Preparing for Night N", keepers-ready counter, invite code slip, shop catalogue and vote board. | Done |
+| 5 | Pause | "BREAK" folder opened with ESC. The game does not stop in co-op ("the lamp keeps burning"). Buttons: Resume, Settings, Players (roster; the host can kick), Back to Main Menu (with confirmation). Shows the invite code with a Copy button when hosting via Relay. | Done |
+| 6 | Game Over / Win | **Shift Report — Night N**, typed line by line: delivered vs. quota, ships saluted/wrecked, items delivered/broken, fuel poured, repairs, revives, what was built tonight, commendations of the night, then a big stamp (**PASSED** or **STRIKE**). The host takes everyone back to the cabin. Separate letters for **Season Complete** (stamp "COMMENDED") and **You're Fired!** (stamp "DISMISSED", run resets). | Done |
 
 ## 8. Juice List
-1-Main Menu buttonsPunch scaleClickDOPunchScalen In Unity
-2-TitleBreathingAlways (loop)DOScale + SetLoops(-1, LoopType.Yoyo) In Unity
-3-Splash barProgress fill / width animationScene startSplashController / RectangleFillBar In Unity
-4-Score textPopScore changesDOPunchScalePlanned
-5-Game Over / Win panelScale in + fadeGame endsDOScale, DOFade Planned
+
+| # | Effect | Where | DOTween | Trigger | Status |
+|---|---|---|---|---|---|
+| 1 | Button punch | Main Menu buttons | `DOPunchScale` | Button click | Done |
+| 2 | Title breathing | Main Menu title | `DOScale` + `SetLoops(-1, LoopType.Yoyo)` | Always, while the menu is open | Done |
+| 3 | Logo fade / scale in | Splash | `DOFade`, `DOScale` | Splash scene start | In Unity |
+| 4 | Loading bar fills, then punches | Splash | `DOFillAmount`, `DOPunchScale` | While loading / when the bar is full | In Unity |
+| 5 | Camera shake (trauma-based Perlin shake, directional punch, short hit-stop) | Player camera | custom (no DOTween) | Hits, falls, waves | Done |
+| 6 | Item squash-and-stretch landing + dust ring; pocketed items shrink and fly into the bag | World items | custom (no DOTween) | Dropping / throwing / placing / pocketing an item | Done |
+| 7 | HUD pops: money counts up, "+80" pop, springy quota bar that bounces/sparkles when full, strike box "thud" | Game HUD | custom (no DOTween) | Delivering items, meeting the quota, getting a strike | Done |
+| 8 | Interaction prompt springs open; the [E] key pulses and presses in while held | Game HUD | custom (no DOTween) | Looking at an interactable / holding E | Done |
+| 9 | Results stamp slam (scale hit, slight rotation, paper shake) after the typewriter lines | Results screen | custom (no DOTween) | End of night | Done |
+| 10 | Brass button hover glow and press sink | Menus | custom (no DOTween) | Hover / press | Done |
+| 11 | Install "pop" sparks + completion celebration; hit sparks, splinters and dust puffs | World | custom (no DOTween) | Installing station parts, tool hits | Done |
 
 ## 9. Playtest
 
+*Filled in class on 17 December.*
+
+| Tester | What confused them | What they liked | What I changed |
+|---|---|---|---|
+| | | | |
+| | | | |
+| | | | |
+
 ## 10. AI Use
-I used Gemini for generate images for the game, asked questions "how can i do this" and scripts.
-# 11. Credits & Licences
-DOTween: Demigiant (Unity Asset Store / package — keep in its own plugin folder)
 
-Fonts / UI sprites / audio: Unity original
+Claude (Anthropic) via Claude Code was used as a coding assistant for scripts, project restructuring, the splash screen, DOTween menu juice and drafting this README.
 
+## 11. Credits & Licences
 
+| Asset | Author / Source | Licence |
+|---|---|---|
+| DOTween (free version) | Demigiant | [http://dotween.demigiant.com/license.php](http://dotween.demigiant.com/license.php) |
+| Unity packages: Netcode for GameObjects 2.14, Unity Transport 2.7, Unity Multiplayer Services 2.5 (Relay), Input System 1.19, URP 17.3, uGUI 2.0, AI Navigation 2.0 | Unity Technologies | Unity Companion License, see link: [unity.com/legal](https://unity.com/legal) |
+| Fonts: Georgia, Bahnschrift, Courier New, Segoe Print (and fallbacks) | Microsoft (Windows system fonts) | Not bundled with the project; read from the player's OS at runtime. See link: [Microsoft font FAQ](https://learn.microsoft.com/typography/fonts/font-faq) |
+| 3D models, materials, textures, UI graphics, sound effects | Generated by the project's own code (Miraç Kahraman) | Original work |
+| "Mirage Studio" logo | Miraç Kahraman | Original work |
