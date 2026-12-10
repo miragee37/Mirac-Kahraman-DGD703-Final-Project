@@ -5576,6 +5576,8 @@ GameObject:
   m_Component:
   - component: {fileID: 2016786523094593281}
   - component: {fileID: 4956246676868329836}
+  - component: {fileID: 5674046464090202030}
+  - component: {fileID: 8758430999924988709}
   m_Layer: 5
   m_Name: FiredLetter
   m_TagString: Untagged
@@ -5635,6 +5637,36 @@ MonoBehaviour:
   menuLink: {fileID: 188685026935346752}
   menuLinkText: {fileID: 8788862775896878865}
   demo: 0
+--- !u!114 &5674046464090202030
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 414660565863691956}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ddc3affe5da7aee41b3c841bc89fc843, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Fener.UI.PanelPopIn
+  target: {fileID: 121778685364114830}
+  fadeGroup: {fileID: 8758430999924988709}
+  fromScale: 0.85
+  scaleDuration: 0.32
+  fadeDuration: 0.22
+  scaleEase: 27
+--- !u!225 &8758430999924988709
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 414660565863691956}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &428879179706445639
 GameObject:
   m_ObjectHideFlags: 0
@@ -32226,12 +32258,12 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 7383469423930414646}
+  m_Father: {fileID: 6226584446544151124}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 26, y: -56}
-  m_SizeDelta: {x: 300, y: 30}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0.5}
 --- !u!222 &3193022682907057223
 CanvasRenderer:
@@ -65482,6 +65514,60 @@ MonoBehaviour:
   m_EffectColor: {r: 0, g: 0, b: 0, a: 0.6}
   m_EffectDistance: {x: 1.2, y: -1.2}
   m_UseGraphicAlpha: 1
+--- !u!1 &4979909464901414510
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6226584446544151124}
+  - component: {fileID: 5804607293044748661}
+  m_Layer: 5
+  m_Name: QuotaValuePunch
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &6226584446544151124
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4979909464901414510}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 6215379276561841295}
+  m_Father: {fileID: 7383469423930414646}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 26, y: -56}
+  m_SizeDelta: {x: 300, y: 30}
+  m_Pivot: {x: 0, y: 0.5}
+--- !u!114 &5804607293044748661
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4979909464901414510}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5315601f4690e9a47a1a23e0ffb828da, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Fener.UI.TextPunchOnChange
+  target: {fileID: 6226584446544151124}
+  punch: {x: 0.22, y: 0.22, z: 0}
+  duration: 0.35
+  vibrato: 7
+  elasticity: 0.6
 --- !u!1 &4993569203662363290
 GameObject:
   m_ObjectHideFlags: 0
@@ -71202,6 +71288,8 @@ GameObject:
   m_Component:
   - component: {fileID: 2857820869602073057}
   - component: {fileID: 8254283414258666535}
+  - component: {fileID: 2330380044525617862}
+  - component: {fileID: 2385579490990400925}
   m_Layer: 5
   m_Name: Pause
   m_TagString: Untagged
@@ -71256,6 +71344,36 @@ MonoBehaviour:
   copyLabel: {fileID: 7246116586942751813}
   roomInfo: {fileID: 1614043317034471182}
   DemoCode: 
+--- !u!114 &2330380044525617862
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5352401843782003119}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ddc3affe5da7aee41b3c841bc89fc843, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Fener.UI.PanelPopIn
+  target: {fileID: 1077598815758318512}
+  fadeGroup: {fileID: 2385579490990400925}
+  fromScale: 0.85
+  scaleDuration: 0.32
+  fadeDuration: 0.22
+  scaleEase: 27
+--- !u!225 &2385579490990400925
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5352401843782003119}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &5354235124125534859
 GameObject:
   m_ObjectHideFlags: 0
@@ -81010,6 +81128,8 @@ GameObject:
   m_Component:
   - component: {fileID: 8516320177028824402}
   - component: {fileID: 7241473858503114674}
+  - component: {fileID: 5106201724448057477}
+  - component: {fileID: 6550924689583048129}
   m_Layer: 5
   m_Name: Settings
   m_TagString: Untagged
@@ -81100,6 +81220,36 @@ MonoBehaviour:
   defaultsButton: {fileID: 5077198140325617296}
   closeButton: {fileID: 4078948631187587002}
   demoLevel: -1
+--- !u!114 &5106201724448057477
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6082739408554316701}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4b2ae8498a2459e4896134afd3af66cd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Fener.UI.PanelSlideIn
+  target: {fileID: 8516320177028824402}
+  fadeGroup: {fileID: 6550924689583048129}
+  offset: {x: 70, y: 0}
+  slideDuration: 0.3
+  fadeDuration: 0.22
+  slideEase: 9
+--- !u!225 &6550924689583048129
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6082739408554316701}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &6098914887091820202
 GameObject:
   m_ObjectHideFlags: 0
@@ -84407,6 +84557,7 @@ MonoBehaviour:
     - {fileID: 6615027435297627419}
     doneStamp: {fileID: 242840400105467334}
     doneStampText: {fileID: 7556375828217102368}
+    valuePunch: {fileID: 5804607293044748661}
   objectives:
     root: {fileID: 1526808793545821616}
     paper: {fileID: 7191511809549351794}
@@ -94969,6 +95120,8 @@ GameObject:
   m_Component:
   - component: {fileID: 1282982848069883636}
   - component: {fileID: 2395300460301604677}
+  - component: {fileID: 2335306867998083889}
+  - component: {fileID: 2489137111667763614}
   m_Layer: 5
   m_Name: SeasonLetter
   m_TagString: Untagged
@@ -95028,6 +95181,36 @@ MonoBehaviour:
   menuLink: {fileID: 3815101548599414263}
   menuLinkText: {fileID: 5037560934910375436}
   demo: 0
+--- !u!114 &2335306867998083889
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7035201213995224846}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ddc3affe5da7aee41b3c841bc89fc843, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Fener.UI.PanelPopIn
+  target: {fileID: 6849050647862101540}
+  fadeGroup: {fileID: 2489137111667763614}
+  fromScale: 0.85
+  scaleDuration: 0.32
+  fadeDuration: 0.22
+  scaleEase: 27
+--- !u!225 &2489137111667763614
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7035201213995224846}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &7038348959499561478
 GameObject:
   m_ObjectHideFlags: 0
@@ -114175,6 +114358,8 @@ GameObject:
   m_Component:
   - component: {fileID: 6970514092820031193}
   - component: {fileID: 1274621051770739057}
+  - component: {fileID: 3371920080722296541}
+  - component: {fileID: 2163839142163370960}
   m_Layer: 5
   m_Name: Results
   m_TagString: Untagged
@@ -114239,6 +114424,36 @@ MonoBehaviour:
   maxAwards: 4
   demo: 0
   demoIsHost: 1
+--- !u!114 &3371920080722296541
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8400938382535042630}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ddc3affe5da7aee41b3c841bc89fc843, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Fener.UI.PanelPopIn
+  target: {fileID: 5140104681884055007}
+  fadeGroup: {fileID: 2163839142163370960}
+  fromScale: 0.85
+  scaleDuration: 0.32
+  fadeDuration: 0.22
+  scaleEase: 27
+--- !u!225 &2163839142163370960
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8400938382535042630}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &8401730540816242450
 GameObject:
   m_ObjectHideFlags: 0
@@ -122138,7 +122353,7 @@ RectTransform:
   - {fileID: 5647563459770526054}
   - {fileID: 1135963667067690624}
   - {fileID: 7119721024763304056}
-  - {fileID: 6215379276561841295}
+  - {fileID: 6226584446544151124}
   - {fileID: 3020639688540708406}
   - {fileID: 8999844979168024367}
   - {fileID: 7486159542177717081}

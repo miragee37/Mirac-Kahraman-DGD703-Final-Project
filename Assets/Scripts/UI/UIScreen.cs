@@ -28,13 +28,14 @@ namespace Fener.UI
             if (Application.isPlaying) transform.SetAsLastSibling();
             if (panel != null) panel.Show();
             if (blocksInput && Application.isPlaying) InputBlocker.Add(this);
-            if (!was) OnOpened();
+            if (!was) { PlayOpenFx(); OnOpened(); }
         }
 
         public void Close()
         {
             if (!m_Open) return;
             m_Open = false;
+            CompleteOpenFx(); // [UI/UX] never leave the screen half-faded / half-scaled
             if (panel != null) panel.Hide();
             if (Application.isPlaying) InputBlocker.Remove(this);
             OnClosedInternal();
@@ -45,8 +46,23 @@ namespace Fener.UI
         public void OpenImmediate()
         {
             Open();
+            CompleteOpenFx();
             if (panel != null) panel.SetShown(true);
             m_Back = 1f; ApplyBackdrop();
+        }
+
+        // [UI/UX] Optional DOTween open effects on the screen root (PanelPopIn / PanelSlideIn).
+        void PlayOpenFx()
+        {
+            if (!Application.isPlaying) return;
+            if (TryGetComponent(out PanelPopIn pop)) pop.Play();
+            if (TryGetComponent(out PanelSlideIn slide)) slide.Play();
+        }
+
+        void CompleteOpenFx()
+        {
+            if (TryGetComponent(out PanelPopIn pop)) pop.Complete();
+            if (TryGetComponent(out PanelSlideIn slide)) slide.Complete();
         }
 
         protected override void OnInit()

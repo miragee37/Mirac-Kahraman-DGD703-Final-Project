@@ -20096,6 +20096,8 @@ GameObject:
   m_Component:
   - component: {fileID: 153043677379918537}
   - component: {fileID: 3771196920907816089}
+  - component: {fileID: 6658153143964939344}
+  - component: {fileID: 6744996160957958068}
   m_Layer: 5
   m_Name: Settings
   m_TagString: Untagged
@@ -20185,6 +20187,36 @@ MonoBehaviour:
   defaultsButton: {fileID: 7105637933916203774}
   closeButton: {fileID: 2487733946295794287}
   demoLevel: -1
+--- !u!114 &6658153143964939344
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4574607949025968620}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4b2ae8498a2459e4896134afd3af66cd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Fener.UI.PanelSlideIn
+  target: {fileID: 153043677379918537}
+  fadeGroup: {fileID: 6744996160957958068}
+  offset: {x: 70, y: 0}
+  slideDuration: 0.3
+  fadeDuration: 0.22
+  slideEase: 9
+--- !u!225 &6744996160957958068
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4574607949025968620}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &4643131667968035074
 GameObject:
   m_ObjectHideFlags: 0

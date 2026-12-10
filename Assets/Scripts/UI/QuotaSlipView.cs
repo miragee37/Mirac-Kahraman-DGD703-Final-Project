@@ -19,6 +19,8 @@ namespace Fener.UI
         public Image[] strikeMarks;
         public RectTransform doneStamp;
         public Text doneStampText;
+        [Tooltip("[UI/UX] DOTween punch on a wrapper above mainLine (mainLine's own scale is driven below)")]
+        public TextPunchOnChange valuePunch;
 
         int m_LastEarn = -1; float m_Punch; float m_StampT = -1f;
         // [v0.15.2 JUICE] sayarak artan kazanç/kasa, "+80" pop'u, yaylı kota çubuğu + dolunca sekme/parıltı, İHTAR kutusu "pat"
@@ -91,6 +93,12 @@ namespace Fener.UI
                     m_TargetPrev = target;
                     if (d > 0 || HubMode) ShowDelta(d);
                     else m_ShownVal = target; // gece sıfırlaması vb.: geri sayma yok
+                }
+                // [UI/UX] DOTween pop when the delivered amount (night) / money (hub) goes up; first network sync only sets the baseline
+                if (valuePunch != null && Application.isPlaying)
+                {
+                    if (settle) valuePunch.ResetBaseline(target, HubMode ? 1 : 0);
+                    else valuePunch.Report(target, HubMode ? 1 : 0);
                 }
                 float diff = target - m_ShownVal;
                 m_ShownVal = Mathf.MoveTowards(m_ShownVal, target, Mathf.Max(Mathf.Abs(diff) * 5f, 30f) * dt);

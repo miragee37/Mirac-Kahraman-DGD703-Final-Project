@@ -203,6 +203,7 @@ namespace Fener.EditorTools.UIBuild
             BuildMenuNote(root, mm);
             mm.confirm = BuildConfirm(root); // [v0.15.1] "Yeni sezon" onayı
             BuildCurtain(root);
+            UIFxSetup.Apply(root.gameObject); // [UI/UX] DOTween: Settings PanelSlideIn
             CourseSceneBuilder.ApplyMenuJuice(root.gameObject); // [UI/UX] DOTween: ButtonPunch + TitleBreathe + net hiyerarşi adları
             return root.gameObject;
         }
@@ -662,6 +663,7 @@ namespace Fener.EditorTools.UIBuild
             ctrl.confirm.transform.SetAsLastSibling();
             ctrl.seasonLetter.transform.SetAsLastSibling();
             BuildCurtain(root);
+            UIFxSetup.Apply(root.gameObject); // [UI/UX] DOTween: PanelPopIn / PanelSlideIn / quota TextPunchOnChange
             return root.gameObject;
         }
 
