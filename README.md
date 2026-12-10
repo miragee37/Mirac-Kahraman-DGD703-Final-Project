@@ -113,13 +113,14 @@ Status: Planned / Wireframed / In Unity / Done
 | 6 | Panel slide-in + fade | Settings (from Main Menu and from Pause) | `DOAnchorPos` (OutCubic), `DOFade` | Opening Settings | In Unity |
 | 7 | Panel scale in + fade | Game Over / Win (Shift Report, Season Complete, You're Fired letters) | `DOScale`, `DOFade` | End of night / season / run | In Unity |
 | 8 | Quota / money text pop | Game HUD | `DOPunchScale` | Delivered amount or money goes up | In Unity |
-| 9 | Camera shake (trauma-based Perlin shake, directional punch, short hit-stop) | Player camera | custom (no DOTween) | Hits, falls, waves | Done |
-| 10 | Item squash-and-stretch landing + dust ring; pocketed items shrink and fly into the bag | World items | custom (no DOTween) | Dropping / throwing / placing / pocketing an item | Done |
-| 11 | HUD pops: money counts up, "+80" pop, springy quota bar that bounces/sparkles when full, strike box "thud" | Game HUD | custom (no DOTween) | Delivering items, meeting the quota, getting a strike | Done |
-| 12 | Interaction prompt springs open; the [E] key pulses and presses in while held | Game HUD | custom (no DOTween) | Looking at an interactable / holding E | Done |
-| 13 | Results stamp slam (scale hit, slight rotation, paper shake) after the typewriter lines | Results screen | custom (no DOTween) | End of night | Done |
-| 14 | Brass button hover glow and press sink | Menus | custom (no DOTween) | Hover / press | Done |
-| 15 | Install "pop" sparks + completion celebration; hit sparks, splinters and dust puffs | World | custom (no DOTween) | Installing station parts, tool hits | Done |
+| 9 | Menu line colour states: brass highlight on hover, red flash on press (matches the Figma style guide) | Main Menu + Pause menu lines | `DOColor` | Hover / press | In Unity |
+| 10 | Camera shake (trauma-based Perlin shake, directional punch, short hit-stop) | Player camera | custom (no DOTween) | Hits, falls, waves | Done |
+| 11 | Item squash-and-stretch landing + dust ring; pocketed items shrink and fly into the bag | World items | custom (no DOTween) | Dropping / throwing / placing / pocketing an item | Done |
+| 12 | HUD pops: money counts up, "+80" pop, springy quota bar that bounces/sparkles when full, strike box "thud" | Game HUD | custom (no DOTween) | Delivering items, meeting the quota, getting a strike | Done |
+| 13 | Interaction prompt springs open; the [E] key pulses and presses in while held | Game HUD | custom (no DOTween) | Looking at an interactable / holding E | Done |
+| 14 | Results stamp slam (scale hit, slight rotation, paper shake) after the typewriter lines | Results screen | custom (no DOTween) | End of night | Done |
+| 15 | Brass button hover glow and press sink | Menus | custom (no DOTween) | Hover / press | Done |
+| 16 | Install "pop" sparks + completion celebration; hit sparks, splinters and dust puffs | World | custom (no DOTween) | Installing station parts, tool hits | Done |
 
 ## 9. Playtest
 
