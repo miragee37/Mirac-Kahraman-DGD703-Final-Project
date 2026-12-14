@@ -35,7 +35,7 @@ namespace Fener.UI
         {
             if (!m_Open) return;
             m_Open = false;
-            CompleteOpenFx(); // [UI/UX] never leave the screen half-faded / half-scaled
+            PlayCloseFx(); // [UI/UX] DOTween close effect (faster than opening); OnDisable snaps back for the next open
             if (panel != null) panel.Hide();
             if (Application.isPlaying) InputBlocker.Remove(this);
             OnClosedInternal();
@@ -57,6 +57,13 @@ namespace Fener.UI
             if (!Application.isPlaying) return;
             if (TryGetComponent(out PanelPopIn pop)) pop.Play();
             if (TryGetComponent(out PanelSlideIn slide)) slide.Play();
+        }
+
+        void PlayCloseFx()
+        {
+            if (!Application.isPlaying) { CompleteOpenFx(); return; }
+            if (TryGetComponent(out PanelPopIn pop)) pop.PlayOut();
+            if (TryGetComponent(out PanelSlideIn slide)) slide.PlayOut();
         }
 
         void CompleteOpenFx()

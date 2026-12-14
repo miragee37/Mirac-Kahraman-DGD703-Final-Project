@@ -52,6 +52,18 @@ namespace Fener.UI
             }
         }
 
+        [Tooltip("Close effect: duration (faster than opening)")] [Min(0.01f)] public float closeDuration = 0.14f;
+
+        /// <summary>[UI/UX] Close effect: quick shrink + fade out (faster than opening).</summary>
+        public void PlayOut()
+        {
+            if (!Application.isPlaying) return;
+            Kill();
+            CacheBase();
+            Group.DOFade(0f, closeDuration).SetEase(Ease.InQuad).SetUpdate(true).SetLink(gameObject);
+            if (target != null) target.DOScale(m_BaseScale * 0.9f, closeDuration).SetEase(Ease.InBack).SetUpdate(true).SetLink(gameObject);
+        }
+
         /// <summary>Stops the effect and snaps to the fully shown state (alpha 1, original scale).</summary>
         public void Complete()
         {

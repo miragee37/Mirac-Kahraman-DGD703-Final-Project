@@ -105,9 +105,13 @@ namespace Fener.UI
             if (this == null) return;
             UIFont.RelocalizeAll(gameObject);
             if (IsOpen) { LoadValues(); SelectTab(m_Tab); }
+            ApplyBackLabel();
         }
 
-        protected override void OnOpened() { LoadValues(); SelectTab(m_Tab); }
+        protected override void OnOpened() { LoadValues(); SelectTab(m_Tab); ApplyBackLabel(); }
+
+        // [UI/UX] The close button reads "Back" (returns to the Main Menu / Pause), as the course brief asks.
+        void ApplyBackLabel() { if (closeButton != null) closeButton.SetLabel(UIStrings.Back); }
         protected override void OnClosedInternal() { MicTester.StopMonitor(); }
 
         public void SelectTab(int i)

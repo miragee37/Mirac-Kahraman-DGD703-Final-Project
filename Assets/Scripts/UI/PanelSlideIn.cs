@@ -52,6 +52,18 @@ namespace Fener.UI
             t.DOAnchorPos(m_BasePos, slideDuration).SetEase(slideEase).SetUpdate(true).SetLink(gameObject);
         }
 
+        [Tooltip("Close effect: duration (faster than opening)")] [Min(0.01f)] public float closeDuration = 0.14f;
+
+        /// <summary>[UI/UX] Close effect: quick fade out while sliding back toward the offset (faster than opening).</summary>
+        public void PlayOut()
+        {
+            if (!Application.isPlaying) return;
+            Kill();
+            CacheBase();
+            Group.DOFade(0f, closeDuration).SetEase(Ease.InQuad).SetUpdate(true).SetLink(gameObject);
+            Target.DOAnchorPos(m_BasePos + offset * 0.5f, closeDuration).SetEase(Ease.InCubic).SetUpdate(true).SetLink(gameObject);
+        }
+
         /// <summary>Stops the effect and snaps to the resting state (alpha 1, original position).</summary>
         public void Complete()
         {
