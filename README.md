@@ -129,9 +129,11 @@ Status: Planned / Wireframed / In Unity / Done
 
 | Tester | What confused them | What they liked | What I changed |
 |---|---|---|---|
-| | | | |
-| | | | |
-| | | | |
+| Taha Berk Yıldız (classmate) | Could not find the lighthouse; the island felt too big to find the way. Suggested a minimap. Also asked for Back buttons on the in-game screens too, not only in Settings. | The UI. | *Planned:* a minimap, and Back buttons on the in-game panels. |
+| Selman Erdoğdu (classmate) | Did not know where to go. | The interfaces and the game's graphics. | *Planned:* a minimap (same problem as above). |
+| Enes Yoraz (instructor of another course) | The game felt too dark; suggested a brighter colour palette. Not clear where the player is: add a minimap, or "You are here" map boards around the island. Suggested moving the fuel gauge out of the bottom-left (smaller, at the top) and putting the minimap in the bottom-left. | The UI. | *Planned:* minimap in the bottom-left, smaller fuel gauge at the top, brighter night palette. |
+
+**Main finding:** all three testers had trouble with navigation, so the minimap is the first fix. This table will be updated with what was actually changed.
 
 ## 10. AI Use
 
