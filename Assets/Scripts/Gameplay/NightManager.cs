@@ -352,8 +352,18 @@ namespace Fener.Gameplay
         void Update()
         {
             if (!IsSpawned) return;
+            if (IsServer && GamePause.IsPaused) ShiftClocksServer(GamePause.FrozenDelta); // [UI/UX] solo pause freezes the night clock
             if (IsServer) ServerUpdate(Time.deltaTime);
             ClientUpdate(Time.deltaTime);
+        }
+
+        /// <summary>[UI/UX] Solo pause: ServerTime keeps running on unscaled time, so push every ServerTime-based clock forward.</summary>
+        void ShiftClocksServer(float secs)
+        {
+            if (secs <= 0f) return;
+            if (m_Phase.Value == GamePhase.Night) m_NightStart.Value += secs;
+            if (m_PhaseDeadline.Value > 0) m_PhaseDeadline.Value += secs;
+            if (m_FaintReviveAt.Value > 0) m_FaintReviveAt.Value += secs;
         }
 
         void ServerUpdate(float dt)

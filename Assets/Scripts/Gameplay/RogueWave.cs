@@ -89,6 +89,7 @@ namespace Fener.Gameplay
             if (!IsSpawned || !IsServer) return;
             var nm = NightManager.Instance;
             if (nm == null || !nm.IsNight) return;
+            if (GamePause.IsPaused && m_Incoming.Value) m_ImpactTime.Value += GamePause.FrozenDelta; // [UI/UX] solo pause
             if (m_Incoming.Value)
             {
                 if (NetworkManager.ServerTime.Time >= m_ImpactTime.Value) ImpactServer();

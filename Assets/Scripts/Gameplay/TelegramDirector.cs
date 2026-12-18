@@ -224,6 +224,8 @@ namespace Fener.Gameplay
             if (!IsSpawned || !IsServer) return;
             var nm = NightManager.Instance;
             if (nm == null || !nm.IsNight) return;
+            if (GamePause.IsPaused) // [UI/UX] solo pause: telegram deadlines are ServerTime (unscaled) → push them forward
+                for (int i = 0; i < m_List.Count; i++) { var tp = m_List[i]; if (!tp.IsActive) continue; tp.deadline += GamePause.FrozenDelta; m_List[i] = tp; }
             var b = GameBalance.Current;
             if (m_Schedule.Count > 0 && nm.NightElapsed >= m_Schedule[0] && ActiveCount < Mathf.Max(1, b.telegramMaxActive)
                 && (m_Ticket == null || !m_Ticket.IsQueued))

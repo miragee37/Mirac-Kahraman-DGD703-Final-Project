@@ -89,6 +89,7 @@ namespace Fener.Items
             if (!IsSpawned) return;
             if (IsServer)
             {
+                if (GamePause.IsPaused && m_Lit.Value) m_BurnEnd.Value += GamePause.FrozenDelta; // [UI/UX] solo pause
                 if (m_Lit.Value && NetworkManager.ServerTime.Time >= m_BurnEnd.Value)
                 {
                     m_Lit.Value = false;

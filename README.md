@@ -98,8 +98,8 @@ Status: Planned / Wireframed / In Unity / Done
 | 2 | Main Menu | Keeper's logbook page with emblem and the game title. Menu lines: **Open a Shift** (host: Invite Code via Relay / By IP / Solo), **Join a Lighthouse** (enter a 6-character invite code or an IP address), **Keeper's Locker** (name, overall colour, hat, rotating character preview), **Settings**, **Go Home** (quit). The connection status appears as a typewriter telegram strip. | Done |
 | 3 | Settings | Paper panel with tabs: **Display** (fullscreen, resolution, field of view, interface size, hide HUD, language TR/EN), **Controls** (mouse sensitivity, invert Y, head bob, hints, destination markers, emote keys), **Audio** (master, effects, music, voice chat, interface), **Microphone** (device, push-to-talk / open mic, threshold, level meter, "Hear Myself" test), plus "Restore defaults" and a **Back** button that returns to the Main Menu (or Pause). Opens with a slide + fade, closes faster with a fade out (DOTween). | Done |
 | 4 | Game HUD | **Minimap** (bottom-left, added after the playtest), lamp fuel gauge (top-right), lamp fuel bar (with a DARK warning), night label and clock, quota line "Tonight: x / y gold", team till, strikes, station progress, interaction prompts under the crosshair, telegram toasts, cold gauge (storm night), voice/mic indicator, ghost-mode panel (Push / Ping / Scare). In the cabin: "Preparing for Night N", keepers-ready counter, invite code slip, shop catalogue and vote board. | Done |
-| 5 | Pause | "BREAK" folder opened with ESC. The game does not stop in co-op ("the lamp keeps burning"). Buttons: Resume, Settings, Players (roster; the host can kick), Back to Main Menu (with confirmation). Shows the invite code with a Copy button when hosting via Relay. | Done |
-| 6 | Game Over / Win | **Shift Report — Night N**, typed line by line: delivered vs. quota, ships saluted/wrecked, items delivered/broken, fuel poured, repairs, revives, what was built tonight, commendations of the night, then a big stamp (**PASSED** or **STRIKE**). The host takes everyone back to the cabin. Separate letters for **Season Complete** (stamp "COMMENDED") and **You're Fired!** (stamp "DISMISSED", run resets). | Done |
+| 5 | Pause | "BREAK" folder opened with ESC. **In solo the game stops** (time, physics, night clock and sound freeze; the note reads "Game paused — the lamp waits for you"). Online it cannot freeze for everyone, so the note says "Online: the game keeps running". Buttons: Resume, Settings, Players (roster; the host can kick), Back to Main Menu (with confirmation). Shows the invite code with a Copy button when hosting via Relay. | Done |
+| 6 | Game Over / Win | **Shift Report — Night N**, typed line by line: delivered vs. quota, ships saluted/wrecked, items delivered/broken, fuel poured, repairs, revives, commendations of the night, then a big stamp (**PASSED** or **STRIKE**). Buttons: **Restart** (STRIKE: replay the night; You're Fired: reset the run) or **Back to the Cabin** (PASSED), and **Main Menu** (with confirmation). Only the host can restart; other players see "Waiting for the captain". Separate letters for **Season Complete** (stamp "COMMENDED") and **You're Fired!** (stamp "DISMISSED"). | Done |
 
 ## 8. Juice List
 
@@ -117,13 +117,14 @@ Status: Planned / Wireframed / In Unity / Done
 | 10 | Panel close: quick fade out + slide back (Settings) / shrink + fade out (Pause), faster than opening (0.14 s) | Settings, Pause | `DOFade`, `DOAnchorPos`, `DOScale` (InBack) | Back / Continue / ESC | Done |
 | 11 | Minimap pop-in (scale from 0.8 + fade) | Game Play HUD, bottom-left | `DOScale` (OutBack), `DOFade` on a CanvasGroup | HUD appears | Done |
 | 12 | Lighthouse icon pulse on the minimap | Game Play HUD minimap | `DOScale` + `SetLoops(-1, LoopType.Yoyo)` | Always, while playing | Done |
-| 13 | Camera shake (trauma-based Perlin shake, directional punch, short hit-stop) | Player camera | custom (no DOTween) | Hits, falls, waves | Done |
-| 14 | Item squash-and-stretch landing + dust ring; pocketed items shrink and fly into the bag | World items | custom (no DOTween) | Dropping / throwing / placing / pocketing an item | Done |
-| 15 | HUD pops: money counts up, "+80" pop, springy quota bar that bounces/sparkles when full, strike box "thud" | Game HUD | custom (no DOTween) | Delivering items, meeting the quota, getting a strike | Done |
-| 16 | Interaction prompt springs open; the [E] key pulses and presses in while held | Game HUD | custom (no DOTween) | Looking at an interactable / holding E | Done |
-| 17 | Results stamp slam (scale hit, slight rotation, paper shake) after the typewriter lines | Results screen | custom (no DOTween) | End of night | Done |
-| 18 | Brass button hover glow and press sink | Menus | custom (no DOTween) | Hover / press | Done |
-| 19 | Install "pop" sparks + completion celebration; hit sparks, splinters and dust puffs | World | custom (no DOTween) | Installing station parts, tool hits | Done |
+| 13 | End-screen buttons pop in one after another (fade + scale) after the stamp lands | Game Over / Win (Shift Report, letters) | `DOFade`, `DOScale` (OutBack), staggered `SetDelay` | Stamp lands | Done |
+| 14 | Camera shake (trauma-based Perlin shake, directional punch, short hit-stop) | Player camera | custom (no DOTween) | Hits, falls, waves | Done |
+| 15 | Item squash-and-stretch landing + dust ring; pocketed items shrink and fly into the bag | World items | custom (no DOTween) | Dropping / throwing / placing / pocketing an item | Done |
+| 16 | HUD pops: money counts up, "+80" pop, springy quota bar that bounces/sparkles when full, strike box "thud" | Game HUD | custom (no DOTween) | Delivering items, meeting the quota, getting a strike | Done |
+| 17 | Interaction prompt springs open; the [E] key pulses and presses in while held | Game HUD | custom (no DOTween) | Looking at an interactable / holding E | Done |
+| 18 | Results stamp slam (scale hit, slight rotation, paper shake) after the typewriter lines | Results screen | custom (no DOTween) | End of night | Done |
+| 19 | Brass button hover glow and press sink | Menus | custom (no DOTween) | Hover / press | Done |
+| 20 | Install "pop" sparks + completion celebration; hit sparks, splinters and dust puffs | World | custom (no DOTween) | Installing station parts, tool hits | Done |
 
 ## 9. Playtest
 

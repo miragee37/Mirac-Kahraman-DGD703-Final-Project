@@ -1,6 +1,10 @@
-// Mola dosyası (Esc): oyun durmaz. Devam, Ayarlar, Oyuncular, Ana Menüye Dön (onaylı). Relay ise davet kodu + kopyala.
+// Mola dosyası (Esc): Devam, Ayarlar, Oyuncular, Ana Menüye Dön (onaylı). Relay ise davet kodu + kopyala.
+// [UI/UX course] SOLO (tek oyuncu) iken oyun GERÇEKTEN durur: IslandUIController mola açıkken GamePause.Set(true) çağırır
+// (Time.timeScale = 0, AudioListener.pause, sunucu saatleri dondurulur). ÇEVRİMİÇİ çok oyunculuda dünya herkes için duramaz:
+// oyun sürer ve not satırı "Çevrimiçi: oyun devam ediyor" der. UI ölçeksiz zamanla çalışır (UIWidget + DOTween SetUpdate(true)).
 using System;
 using Fener.Network;
+using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -17,10 +21,27 @@ namespace Fener.UI
         public Button copyButton;
         public Text copyLabel;
         public Text roomInfo;
+        [Tooltip("[UI/UX] Note line under the title: 'Game paused' (solo) / 'Online: the game keeps running' (multiplayer)")]
+        public Text note;
 
         public event Action OnResume, OnSettings, OnPlayers, OnLeave;
         float m_CopiedTimer;
         public string DemoCode;
+        /// <summary>Preview only: -1 = live, 0 = show as solo, 1 = show as online.</summary>
+        [NonSerialized] public int DemoOnline = -1;
+
+        /// <summary>[UI/UX] Can the world freeze? Solo mode, or a host that is the only connected player.</summary>
+        public static bool CanFreezeWorld
+        {
+            get
+            {
+                var cm = ConnectionManager.Instance;
+                if (cm == null || !cm.IsInGame) return false;
+                if (cm.IsSolo) return true;
+                var net = NetworkManager.Singleton;
+                return net != null && net.IsServer && net.ConnectedClientsIds.Count <= 1;
+            }
+        }
 
         protected override void OnInit()
         {
@@ -45,6 +66,12 @@ namespace Fener.UI
             if (codeText != null) codeText.text = code ?? "";
             m_CopiedTimer -= dt;
             if (copyLabel != null) copyLabel.text = m_CopiedTimer > 0f ? UIStrings.Copied : UIStrings.Copy;
+            if (note != null)
+            {
+                bool online = DemoOnline >= 0 ? DemoOnline == 1 : !CanFreezeWorld;
+                note.text = online ? UIStrings.PauseNoteOnline : UIStrings.PauseNoteSolo;
+                note.color = online ? UIColors.StampRed : UIColors.A(UIColors.Ink, 0.85f);
+            }
             if (roomInfo != null)
             {
                 string s = "";

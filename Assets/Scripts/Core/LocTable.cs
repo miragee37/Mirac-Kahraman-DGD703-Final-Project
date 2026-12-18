@@ -34,6 +34,7 @@ namespace Fener.Core
             FillSeasonSave(); // [v0.15.1] LocTableSeason.cs (sezon kaydı / checkpoint; yeni anahtarlar, ezmez)
             FillJuiceWorld(); // [v0.15.2 JUICE] LocTableJuiceWorld.cs (kamera sarsıntısı ayarı; yeni anahtarlar, ezmez)
             FillCart0154(); // [v0.15.4] LocTableCart0154.cs (el arabası sürüşü + kızak binicisi; yeni anahtarlar, ezmez)
+            FillFinalScreens(); // [UI/UX course] LocTableFinalScreens.cs (solo pause note, Restart / Main Menu end-screen buttons)
         }
 
         // ================================================================== [M2] istasyon kurulumları + boru hattı + büyük depo

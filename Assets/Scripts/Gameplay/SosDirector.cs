@@ -242,6 +242,7 @@ namespace Fener.Gameplay
             ResolveAnchorsServer();
             var nm = NightManager.Instance;
             if (nm == null || !nm.IsNight) return;
+            if (GamePause.IsPaused && m_Deadline.Value > 0) m_Deadline.Value += GamePause.FrozenDelta; // [UI/UX] solo pause
             double now = NetworkManager.ServerTime.Time;
 
             // zamanlama: yalnız tutulmalı gecede, olay yönetmeninden BÜYÜK talep

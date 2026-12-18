@@ -665,6 +665,7 @@ namespace Fener.EditorTools.UIBuild
             BuildCurtain(root);
             UIFxSetup.Apply(root.gameObject); // [UI/UX] DOTween: PanelPopIn / PanelSlideIn / quota TextPunchOnChange
             PlaytestFixSetup.Apply(root.gameObject); // [UI/UX] playtest fixes: minimap, fuel gauge at the top, Players "Back" button
+            FinalScreensSetup.Apply(root.gameObject); // [UI/UX course] pause note (solo/online) + Restart / Main Menu on end screens
             return root.gameObject;
         }
 

@@ -201,6 +201,12 @@ namespace Fener.UI
         // ---------------------------------------------------------------- duraklat
         public static string PauseTitle => L("PauseTitle");
         public static string PauseNote => L("PauseNote");
+        // [UI/UX course] real pause (solo) + end-screen buttons — LocTableFinalScreens.cs
+        public static string PauseNoteSolo => L("PauseNoteSolo");
+        public static string PauseNoteOnline => L("PauseNoteOnline");
+        public static string Restart => L("Restart");
+        public static string MainMenu => L("MainMenu");
+        public static string WaitHostRestart => L("WaitHostRestart");
         public static string PauseResume => L("PauseResume");
         public static string PauseSettings => L("PauseSettings");
         public static string PausePlayers => L("PausePlayers");

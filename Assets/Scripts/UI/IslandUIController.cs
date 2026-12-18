@@ -1,5 +1,7 @@
 ﻿// Ada arayüzünün yöneticisi: HUD + ekranlar (dükkân, sonuç, mektup, mola, oyuncular, ayarlar, onay).
-// Esc: üstteki ekranı kapat / mola aç. Tab: bekçi listesi. Evre değişince sonuç / "Kovuldunuz!" ekranlarını açar. Oyun durmaz.
+// Esc: üstteki ekranı kapat / mola aç. Tab: bekçi listesi. Evre değişince sonuç / "Kovuldunuz!" ekranlarını açar.
+// [UI/UX course] Mola SOLO'da oyunu durdurur (GamePause: timeScale 0 + ses + sunucu saatleri); moladan açılan Ayarlar ve
+// ayrılma onayı da "mola" sayılır. Çevrimiçi çok oyunculuda oyun sürer. Sonuç/mektup ekranlarındaki "Ana Menü" → AskLeave.
 using Fener.Core;
 using Fener.Gameplay;
 using Fener.Network;
@@ -24,6 +26,7 @@ namespace Fener.UI
         [Tooltip("Önizleme/demo: oyun olaylarına bağlanma")] public bool demoMode;
 
         bool m_SettingsFromPause;
+        bool m_ConfirmFromPause, m_ReopenPause, m_Leaving; // [UI/UX] leave confirm opened from the pause menu keeps the game paused
         GamePhase m_LastPhase = (GamePhase)255;
 
         protected override void OnInit()
@@ -37,7 +40,12 @@ namespace Fener.UI
                 pause.OnLeave += AskLeave;
             }
             if (seasonLetter != null) seasonLetter.OnMenuRequested += AskLeave; // [DEMO CİLA] Demo Sonu → "Ana menü"
+            if (firedLetter != null) firedLetter.OnMenuRequested += AskLeave; // [UI/UX course] game over → "Main Menu"
+            if (results != null) results.OnMenuRequested += AskLeave; // [UI/UX course] night report → "Main Menu"
             if (settings != null) settings.OnClosed += () => { if (m_SettingsFromPause) { m_SettingsFromPause = false; pause?.Open(); } };
+            // [UI/UX] cancelling the leave confirm that came from the pause menu goes back to the pause menu (next frame: the
+            // "yes" callback runs right after Close and sets m_Leaving first)
+            if (confirm != null) confirm.OnClosed += () => { if (m_ConfirmFromPause) { m_ConfirmFromPause = false; m_ReopenPause = true; } };
         }
 
         void OnEnable()
@@ -53,6 +61,7 @@ namespace Fener.UI
 
         void OnDisable()
         {
+            if (!demoMode) GamePause.Set(false); // [UI/UX] never leave the world frozen
             NightManager.OnNightResult -= HandleResult;
             NightManager.OnPhaseChanged -= HandlePhase;
             GameplayEvents.OnShopOpenRequested -= HandleShop;
@@ -115,11 +124,14 @@ namespace Fener.UI
         {
             var cm = ConnectionManager.Instance;
             bool host = cm != null && (cm.State == ConnectionState.Host);
+            m_ConfirmFromPause = pause != null && pause.IsOpen;
             pause?.Close();
             if (confirm != null)
             {
                 confirm.Ask(host ? UIStrings.LeaveConfirmHost : UIStrings.LeaveConfirmClient, () =>
                 {
+                    // [UI/UX] unfreeze BEFORE leaving: LeaveToMenu's coroutine and the menu scene need timeScale 1
+                    m_Leaving = true; m_ReopenPause = false; GamePause.Set(false);
                     LoadingCurtain.Show(UIStrings.LoadToMenu);
                     if (ConnectionManager.Instance != null) ConnectionManager.Instance.LeaveToMenu();
                 }, UIStrings.PauseLeave);
@@ -139,11 +151,27 @@ namespace Fener.UI
                 hud.Covered = covered;
             }
             if (demoMode || !Application.isPlaying) return;
+            UpdatePause();
             var kb = Keyboard.current;
             if (kb == null) return;
             if (kb.f1Key.wasPressedThisFrame) UIPrefs.HideHud = !UIPrefs.HideHud;
             if (kb.escapeKey.wasPressedThisFrame && !PhotoMode.ConsumedEscapeThisFrame) HandleEscape(); // [LEFTOVERS] selfie Esc'i yutar
             else if (kb.tabKey.wasPressedThisFrame && !IsTyping()) TogglePlayers();
+        }
+
+        /// <summary>[UI/UX course] Solo: freeze the world while the pause menu (or Settings / leave confirm opened from it) is up.
+        /// Online: never freeze (PauseScreen shows "Online: the game keeps running"). Runs on unscaled time.</summary>
+        void UpdatePause()
+        {
+            if (m_ReopenPause)
+            {
+                m_ReopenPause = false;
+                if (!m_Leaving && (confirm == null || !confirm.IsOpen)) pause?.Open();
+            }
+            bool menuUp = (pause != null && pause.IsOpen)
+                          || (m_SettingsFromPause && settings != null && settings.IsOpen)
+                          || (m_ConfirmFromPause && confirm != null && confirm.IsOpen);
+            GamePause.Set(menuUp && !m_Leaving && PauseScreen.CanFreezeWorld);
         }
 
         static bool IsTyping()
@@ -173,6 +201,6 @@ namespace Fener.UI
             else { pause?.Close(); players.Open(); }
         }
 
-        void OnDestroy() { InputBlocker.Remove(this); }
+        void OnDestroy() { InputBlocker.Remove(this); if (!demoMode) GamePause.Set(false); }
     }
 }

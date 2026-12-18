@@ -1,6 +1,8 @@
 ﻿using Fener.Core;
 // "VARDİYA RAPORU": daktiloyla satır satır yazılır (her harf grubunda ui_type), övgüler, sonra büyük kırmızı damga TAK diye vurulur
 // (ui_stamp + ölçek vuruşu + hafif dönüş + kâğıt sarsıntısı). Kaptan "Kulübeye Dön"; diğerleri "Kaptan bekleniyor". Başarılıysa oylama panosu.
+// [UI/UX course] İHTAR (başarısız gece) → kaptan düğmesi "Yeniden Başla" (aynı gece tekrar). Herkese "Ana Menü" (ayrılma onayı).
+// Düğmeler damgadan sonra DOTween ile sırayla belirir (EndButtonsIntro).
 using System.Collections.Generic;
 using System.Text;
 using Fener.Gameplay;
@@ -26,6 +28,8 @@ namespace Fener.UI
         public Image stampInkSplat;
         [Header("Alt")]
         public BrassButton continueButton;
+        [Tooltip("[UI/UX] Main Menu (everyone) → IslandUIController leave confirm")] public BrassButton menuButton;
+        [Tooltip("[UI/UX] DOTween staggered pop-in of the button row after the stamp")] public EndButtonsIntro buttonsIntro;
         public Text waitText;
         public Text autoText;
         public VoteBoard voteBoard;
@@ -41,7 +45,9 @@ namespace Fener.UI
         readonly StringBuilder m_Typed = new StringBuilder();
         int m_Line, m_Char;
         float m_Acc, m_Timer, m_StampT, m_Shake;
-        bool m_Impacted, m_SeasonShown;
+        bool m_Impacted, m_SeasonShown, m_ButtonsShown;
+        /// <summary>[UI/UX] "Main Menu" pressed (IslandUIController opens the leave confirm; the report stays open behind it).</summary>
+        public event System.Action OnMenuRequested;
         Vector2 m_SheetPos; bool m_SheetPosSet;
         Vector3 m_SplatScale = Vector3.one; bool m_SplatScaleSet; // [v0.15.2 JUICE]
         public bool demo;
@@ -54,6 +60,7 @@ namespace Fener.UI
                 if (demo) return;
                 var nm = NightManager.Instance; if (nm != null) nm.RequestContinue();
             });
+            if (menuButton != null) menuButton.AddListener(() => { if (demo) return; OnMenuRequested?.Invoke(); });
         }
 
         public void Show(ResultData data)
@@ -75,7 +82,12 @@ namespace Fener.UI
             if (stampInkSplat != null) stampInkSplat.color = UIColors.A(sc, 0f);
             UIUtil.SetActive(stamp, false);
             UIUtil.SetActive(continueButton, false);
+            UIUtil.SetActive(menuButton, false);
             UIUtil.SetActive(waitText, false);
+            m_ButtonsShown = false;
+            // [UI/UX course] STRIKE = this night is lost → "Restart" replays it; PASSED → "Back to the Cabin" (next night)
+            if (continueButton != null) continueButton.SetLabel(data.success ? UIStrings.ResultsContinueHost : UIStrings.Restart);
+            if (menuButton != null) menuButton.SetLabel(UIStrings.MainMenu);
             m_Line = 0; m_Char = 0; m_Acc = 0f; m_Timer = 0.5f; m_StampT = 0f; m_Impacted = false; m_SeasonShown = false;
             m_Typed.Length = 0;
             m_State = St.Typing;
@@ -172,8 +184,10 @@ namespace Fener.UI
             if (m_State == St.Done)
             {
                 UIUtil.SetActive(continueButton, isHost);
+                UIUtil.SetActive(menuButton, true);
                 UIUtil.SetActive(waitText, !isHost);
-                if (waitText != null) waitText.text = UIStrings.ResultsWaitHost;
+                if (waitText != null) waitText.text = m_Data.success ? UIStrings.ResultsWaitHost : UIStrings.WaitHostRestart;
+                if (!m_ButtonsShown) { m_ButtonsShown = true; if (buttonsIntro != null) buttonsIntro.Play(); } // [UI/UX] DOTween pop-in
             }
             if (autoText != null)
             {

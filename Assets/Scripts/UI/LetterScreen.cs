@@ -1,5 +1,7 @@
 ﻿// Fener İdaresi mektubu: "Kovuldunuz!" görevden uzaklaştırma yazısı, 5. gece sonunda "Sezon Tamamlandı" takdirnamesi
 // veya [DEMO] 3. gece sonunda "Deneme Süresi Bitti" (teşekkür + tam sürüm + Steam istek listesi, ana menüye dön).
+// [UI/UX course] Damga inince düğmeler DOTween ile sırayla belirir: Kovuldunuz → "Yeniden Başla" (kaptan; koşu sıfırlanır) +
+// "Ana Menü" (herkes, ayrılma onayı); istemci "Kaptan yeniden başlatacak..." görür. Sezon → "Tamam" + "Ana Menü".
 using Fener.Core;
 using Fener.Gameplay;
 using Unity.Netcode;
@@ -24,12 +26,19 @@ namespace Fener.UI
         [Tooltip("[DEMO CİLA] Demo Sonu: Steam istek listesi düğmesi (Demo.StoreUrl)")] public BrassButton wishlistButton;
         [Tooltip("[DEMO CİLA] Demo Sonu: ana menü bağlantısı")] public Button menuLink;
         public Text menuLinkText;
+        [Header("[UI/UX course] end-screen buttons")]
+        [Tooltip("Main Menu brass button (Fired + Season; Demo keeps its own menu link)")] public BrassButton menuButton;
+        [Tooltip("Fired, clients: 'waiting for the captain to restart' (shown in place of Restart)")] public Text waitText;
+        [Tooltip("DOTween staggered pop-in of the buttons after the stamp lands")] public EndButtonsIntro buttonsIntro;
+        bool m_ButtonsShown;
 
         public enum Mode { Fired, Season, Demo }
         Mode m_Mode;
         float m_T;
         bool m_Stamped;
         public bool demo;
+        /// <summary>Preview only: show the client (non-host) variant.</summary>
+        [System.NonSerialized] public bool demoClient;
 
         /// <summary>[DEMO CİLA] Demo Sonu mektubunda "Ana menü" (IslandUIController ayrılma onayını açar).</summary>
         public event System.Action OnMenuRequested;
@@ -51,6 +60,8 @@ namespace Fener.UI
                 Close();
                 OnMenuRequested?.Invoke();
             });
+            // [UI/UX course] Main Menu: the letter stays open behind the leave confirm (cancel = back to the letter)
+            if (menuButton != null) menuButton.AddListener(() => { if (demo) return; OnMenuRequested?.Invoke(); });
             if (button != null) button.AddListener(() =>
             {
                 if (m_Mode == Mode.Demo)
@@ -97,7 +108,12 @@ namespace Fener.UI
             if (stampText != null) stampText.text = m == Mode.Fired ? UIStrings.FiredStamp : m == Mode.Demo ? Loc.T("demo.stamp") : UIStrings.SeasonStamp;
             UIUtil.SetActive(waxSeal, m == Mode.Season);
             UIUtil.SetActive(stamp, false);
-            if (button != null) button.SetLabel(m == Mode.Fired ? UIStrings.Continue : m == Mode.Demo ? Loc.T("demo.again") : UIStrings.Ok);
+            // [UI/UX course] Fired = game over → "Restart" (host: NightManager continue = run reset to night 1)
+            if (button != null) button.SetLabel(m == Mode.Fired ? UIStrings.Restart : m == Mode.Demo ? Loc.T("demo.again") : UIStrings.Ok);
+            if (menuButton != null) menuButton.SetLabel(UIStrings.MainMenu);
+            UIUtil.SetActive(button, false); UIUtil.SetActive(menuButton, false); UIUtil.SetActive(waitText, false);
+            if (waitText != null) waitText.text = UIStrings.WaitHostRestart;
+            m_ButtonsShown = false;
             if (wishlistButton != null) { UIUtil.SetActive(wishlistButton, m == Mode.Demo); wishlistButton.SetLabel(Loc.T("demo.wishlist")); }
             if (menuLink != null) UIUtil.SetActive(menuLink, m == Mode.Demo);
             if (menuLinkText != null) menuLinkText.text = Loc.T("demo.toMenu");
@@ -113,8 +129,15 @@ namespace Fener.UI
             if (st > 0f && !m_Stamped) { UIUtil.SetActive(stamp, true); }
             if (st > 0f) ApplyStamp(st);
             if (!m_Stamped && st >= 0.55f) { m_Stamped = true; UISound.Stamp(); }
-            bool isHost = demo || (NetworkManager.Singleton != null && NetworkManager.Singleton.IsServer);
-            if (button != null) UIUtil.SetActive(button, m_Mode != Mode.Fired || isHost);
+            bool isHost = (demo && !demoClient) || (NetworkManager.Singleton != null && NetworkManager.Singleton.IsServer);
+            // [UI/UX course] buttons appear once the stamp has landed (DOTween staggered pop-in); clients get "waiting" instead of Restart
+            if (m_Stamped)
+            {
+                UIUtil.SetActive(button, m_Mode != Mode.Fired || isHost);
+                UIUtil.SetActive(menuButton, m_Mode != Mode.Demo);
+                UIUtil.SetActive(waitText, m_Mode == Mode.Fired && !isHost);
+                if (!m_ButtonsShown) { m_ButtonsShown = true; if (buttonsIntro != null) buttonsIntro.Play(); }
+            }
             if (footer != null)
             {
                 if (m_Mode == Mode.Fired)
