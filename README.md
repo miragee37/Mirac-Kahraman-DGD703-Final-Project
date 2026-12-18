@@ -97,7 +97,7 @@ Status: Planned / Wireframed / In Unity / Done
 | 1 | Splash | The new "Mirage Studio" studio logo fades and scales in, a loading bar fills, then the game moves to the Main Menu automatically. | Done |
 | 2 | Main Menu | Keeper's logbook page with emblem and the game title. Menu lines: **Open a Shift** (host: Invite Code via Relay / By IP / Solo), **Join a Lighthouse** (enter a 6-character invite code or an IP address), **Keeper's Locker** (name, overall colour, hat, rotating character preview), **Settings**, **Go Home** (quit). The connection status appears as a typewriter telegram strip. | Done |
 | 3 | Settings | Paper panel with tabs: **Display** (fullscreen, resolution, field of view, interface size, hide HUD, language TR/EN), **Controls** (mouse sensitivity, invert Y, head bob, hints, destination markers, emote keys), **Audio** (master, effects, music, voice chat, interface), **Microphone** (device, push-to-talk / open mic, threshold, level meter, "Hear Myself" test), plus "Restore defaults" and a **Back** button that returns to the Main Menu (or Pause). Opens with a slide + fade, closes faster with a fade out (DOTween). | Done |
-| 4 | Game HUD | Lamp fuel bar (with a DARK warning), night label and clock, quota line "Tonight: x / y gold", team till, strikes, station progress, interaction prompts under the crosshair, telegram toasts, cold gauge (storm night), voice/mic indicator, ghost-mode panel (Push / Ping / Scare). In the cabin: "Preparing for Night N", keepers-ready counter, invite code slip, shop catalogue and vote board. | Done |
+| 4 | Game HUD | **Minimap** (bottom-left, added after the playtest), lamp fuel gauge (top-right), lamp fuel bar (with a DARK warning), night label and clock, quota line "Tonight: x / y gold", team till, strikes, station progress, interaction prompts under the crosshair, telegram toasts, cold gauge (storm night), voice/mic indicator, ghost-mode panel (Push / Ping / Scare). In the cabin: "Preparing for Night N", keepers-ready counter, invite code slip, shop catalogue and vote board. | Done |
 | 5 | Pause | "BREAK" folder opened with ESC. The game does not stop in co-op ("the lamp keeps burning"). Buttons: Resume, Settings, Players (roster; the host can kick), Back to Main Menu (with confirmation). Shows the invite code with a Copy button when hosting via Relay. | Done |
 | 6 | Game Over / Win | **Shift Report — Night N**, typed line by line: delivered vs. quota, ships saluted/wrecked, items delivered/broken, fuel poured, repairs, revives, what was built tonight, commendations of the night, then a big stamp (**PASSED** or **STRIKE**). The host takes everyone back to the cabin. Separate letters for **Season Complete** (stamp "COMMENDED") and **You're Fired!** (stamp "DISMISSED", run resets). | Done |
 
@@ -115,13 +115,15 @@ Status: Planned / Wireframed / In Unity / Done
 | 8 | Quota / money text pop | Game HUD | `DOPunchScale` | Delivered amount or money goes up | In Unity |
 | 9 | Menu line colour states: brass highlight on hover, red flash on press (matches the Figma style guide) | Main Menu + Pause menu lines | `DOColor` | Hover / press | In Unity |
 | 10 | Panel close: quick fade out + slide back (Settings) / shrink + fade out (Pause), faster than opening (0.14 s) | Settings, Pause | `DOFade`, `DOAnchorPos`, `DOScale` (InBack) | Back / Continue / ESC | Done |
-| 11 | Camera shake (trauma-based Perlin shake, directional punch, short hit-stop) | Player camera | custom (no DOTween) | Hits, falls, waves | Done |
-| 12 | Item squash-and-stretch landing + dust ring; pocketed items shrink and fly into the bag | World items | custom (no DOTween) | Dropping / throwing / placing / pocketing an item | Done |
-| 13 | HUD pops: money counts up, "+80" pop, springy quota bar that bounces/sparkles when full, strike box "thud" | Game HUD | custom (no DOTween) | Delivering items, meeting the quota, getting a strike | Done |
-| 14 | Interaction prompt springs open; the [E] key pulses and presses in while held | Game HUD | custom (no DOTween) | Looking at an interactable / holding E | Done |
-| 15 | Results stamp slam (scale hit, slight rotation, paper shake) after the typewriter lines | Results screen | custom (no DOTween) | End of night | Done |
-| 16 | Brass button hover glow and press sink | Menus | custom (no DOTween) | Hover / press | Done |
-| 17 | Install "pop" sparks + completion celebration; hit sparks, splinters and dust puffs | World | custom (no DOTween) | Installing station parts, tool hits | Done |
+| 11 | Minimap pop-in (scale from 0.8 + fade) | Game Play HUD, bottom-left | `DOScale` (OutBack), `DOFade` on a CanvasGroup | HUD appears | Done |
+| 12 | Lighthouse icon pulse on the minimap | Game Play HUD minimap | `DOScale` + `SetLoops(-1, LoopType.Yoyo)` | Always, while playing | Done |
+| 13 | Camera shake (trauma-based Perlin shake, directional punch, short hit-stop) | Player camera | custom (no DOTween) | Hits, falls, waves | Done |
+| 14 | Item squash-and-stretch landing + dust ring; pocketed items shrink and fly into the bag | World items | custom (no DOTween) | Dropping / throwing / placing / pocketing an item | Done |
+| 15 | HUD pops: money counts up, "+80" pop, springy quota bar that bounces/sparkles when full, strike box "thud" | Game HUD | custom (no DOTween) | Delivering items, meeting the quota, getting a strike | Done |
+| 16 | Interaction prompt springs open; the [E] key pulses and presses in while held | Game HUD | custom (no DOTween) | Looking at an interactable / holding E | Done |
+| 17 | Results stamp slam (scale hit, slight rotation, paper shake) after the typewriter lines | Results screen | custom (no DOTween) | End of night | Done |
+| 18 | Brass button hover glow and press sink | Menus | custom (no DOTween) | Hover / press | Done |
+| 19 | Install "pop" sparks + completion celebration; hit sparks, splinters and dust puffs | World | custom (no DOTween) | Installing station parts, tool hits | Done |
 
 ## 9. Playtest
 
@@ -129,11 +131,11 @@ Status: Planned / Wireframed / In Unity / Done
 
 | Tester | What confused them | What they liked | What I changed |
 |---|---|---|---|
-| Taha Berk Yıldız (classmate) | Could not find the lighthouse; the island felt too big to find the way. Suggested a minimap. Also asked for Back buttons on the in-game screens too, not only in Settings. | The UI. | *Planned:* a minimap, and Back buttons on the in-game panels. |
-| Selman Erdoğdu (classmate) | Did not know where to go. | The interfaces and the game's graphics. | *Planned:* a minimap (same problem as above). |
-| Enes Yoraz (instructor of another course) | The game felt too dark; suggested a brighter colour palette. Not clear where the player is: add a minimap, or "You are here" map boards around the island. Suggested moving the fuel gauge out of the bottom-left (smaller, at the top) and putting the minimap in the bottom-left. | The UI. | *Planned:* minimap in the bottom-left, smaller fuel gauge at the top, brighter night palette. |
+| Taha Berk Yıldız (classmate) | Could not find the lighthouse; the island felt too big to find the way. Suggested a minimap. Also asked for Back buttons on the in-game screens too, not only in Settings. | The UI. | **Done:** minimap added (bottom-left). Every in-game panel now has a brass **Back** button: Settings, Shop, Wardrobe and the Players roster (new button). |
+| Selman Erdoğdu (classmate) | Did not know where to go. | The interfaces and the game's graphics. | **Done:** minimap with the player arrow and a pulsing lighthouse icon, so "where am I / where do I go" is visible at a glance. |
+| Enes Yoraz (instructor of another course) | The game felt too dark; suggested a brighter colour palette. Not clear where the player is: add a minimap, or "You are here" map boards around the island. Suggested moving the fuel gauge out of the bottom-left (smaller, at the top) and putting the minimap in the bottom-left. | The UI. | **Done:** minimap in the bottom-left; fuel gauge moved to the top-right (next to the pocket watch) and made 40% smaller. *Planned for the final:* brighter night palette. |
 
-**Main finding:** all three testers had trouble with navigation, so the minimap is the first fix. This table will be updated with what was actually changed.
+**Main finding:** all three testers had trouble with navigation, so the minimap was the first fix: a north-up paper chart of the island in a brass ring (same style as the other gauges), showing the local player (red arrow, turns with the camera), the lighthouse (pulsing), the delivery chest and the other keepers. It pops in with DOTween. Checked at 16:9 and 4:3: nothing overlaps.
 
 ## 10. AI Use
 

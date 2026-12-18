@@ -71,6 +71,13 @@ namespace Fener.UI
 
         protected override void OnDestroy() { base.OnDestroy(); GameplayEvents.OnPurchaseResult -= HandleResult; StationManager.OnPartPurchaseResult -= HandlePartResult; }
 
+        // [UI/UX] Playtest fix: every in-game panel has a "Back" button (label set on each open, so language changes apply).
+        protected override void OnOpened()
+        {
+            base.OnOpened();
+            if (closeButton != null) closeButton.SetLabel(UIStrings.Back);
+        }
+
         // ---------------------------------------------------------------- [M3 UI] sekmeler
         int RowsPerPage => kits != null ? Mathf.Max(1, kits.Length / 2) : 1;
         int InstallPages => Mathf.Max(1, (m_Rows.Count + RowsPerPage - 1) / RowsPerPage);

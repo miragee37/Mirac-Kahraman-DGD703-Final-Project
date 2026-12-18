@@ -73,6 +73,7 @@ namespace Fener.UI
 
         protected override void OnOpened()
         {
+            if (closeButton != null) closeButton.SetLabel(UIStrings.Back); // [UI/UX] playtest fix: every in-game panel has a "Back" button
             if (preview != null) { preview.Build(); preview.SetActiveRendering(true); }
             if (nickname != null) nickname.SetTextWithoutNotify(LocalProfile.Current.nickname);
             Refresh();

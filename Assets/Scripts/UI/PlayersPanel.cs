@@ -16,6 +16,7 @@ namespace Fener.UI
         public PlayerRow[] rows;
         public Text hint;
         public ConfirmDialog confirm;
+        [Tooltip("[UI/UX] Playtest fix: brass Back button (bottom-right) that closes the roster")] public BrassButton backButton;
 
         public struct DemoPlayer { public string name; public int color; public bool host, you, ghost, talking, muted; public int ping; }
         public List<DemoPlayer> demo;
@@ -23,6 +24,7 @@ namespace Fener.UI
 
         protected override void OnInit()
         {
+            if (backButton != null) backButton.AddListener(Close); // [UI/UX] playtest fix: every in-game panel has a "Back" button
             if (rows == null) return;
             foreach (var r in rows)
             {
@@ -44,6 +46,8 @@ namespace Fener.UI
                 });
             }
         }
+
+        protected override void OnOpened() { if (backButton != null) backButton.SetLabel(UIStrings.Back); }
 
         static int RttTo(ulong clientId)
         {

@@ -664,6 +664,7 @@ namespace Fener.EditorTools.UIBuild
             ctrl.seasonLetter.transform.SetAsLastSibling();
             BuildCurtain(root);
             UIFxSetup.Apply(root.gameObject); // [UI/UX] DOTween: PanelPopIn / PanelSlideIn / quota TextPunchOnChange
+            PlaytestFixSetup.Apply(root.gameObject); // [UI/UX] playtest fixes: minimap, fuel gauge at the top, Players "Back" button
             return root.gameObject;
         }
 
