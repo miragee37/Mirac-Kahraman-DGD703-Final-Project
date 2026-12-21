@@ -287,16 +287,26 @@ namespace Fener.EditorTools.UIBuild
             AssetDatabase.CreateFolder(parent, Path.GetFileName(path));
         }
 
+        /// <summary>Smallest power of two (32..2048) that holds the image's largest side: small icons don't need a 2048 max size.</summary>
+        public static int FitMaxSize(int width, int height)
+        {
+            int largest = Mathf.Max(width, height), size = 32;
+            while (size < largest && size < 2048) size *= 2;
+            return size;
+        }
+
         public static Sprite Save(Texture2D tex, string folder, string name, Vector4 border, Vector2? pivot = null, bool repeat = false, bool mips = false)
         {
             EnsureFolder(folder);
             string path = folder + "/" + name + ".png";
             File.WriteAllBytes(Path.GetFullPath(path), tex.EncodeToPNG());
+            int maxSize = FitMaxSize(tex.width, tex.height);
             Object.DestroyImmediate(tex);
             AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceUpdate);
             var imp = (TextureImporter)AssetImporter.GetAtPath(path);
             imp.textureType = TextureImporterType.Sprite;
             imp.spriteImportMode = SpriteImportMode.Single;
+            imp.maxTextureSize = maxSize;
             imp.alphaIsTransparency = true;
             imp.mipmapEnabled = mips;
             imp.wrapMode = repeat ? TextureWrapMode.Repeat : TextureWrapMode.Clamp;

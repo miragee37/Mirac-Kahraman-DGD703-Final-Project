@@ -6390,7 +6390,7 @@ GameObject:
   m_Component:
   - component: {fileID: 72367813}
   m_Layer: 0
-  m_Name: --- ENVIRONMENT ---
+  m_Name: EnvironmentGroup
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -36316,7 +36316,7 @@ GameObject:
   m_Component:
   - component: {fileID: 404206160}
   m_Layer: 0
-  m_Name: --- LIGHTING ---
+  m_Name: LightingGroup
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -72956,7 +72956,7 @@ GameObject:
   m_Component:
   - component: {fileID: 774167986}
   m_Layer: 0
-  m_Name: --- AUDIO ---
+  m_Name: AudioGroup
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -96187,7 +96187,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1005465182}
   m_Layer: 0
-  m_Name: --- UI ---
+  m_Name: UIGroup
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -164387,7 +164387,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1716417248}
   m_Layer: 0
-  m_Name: --- NETWORK ---
+  m_Name: NetworkGroup
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

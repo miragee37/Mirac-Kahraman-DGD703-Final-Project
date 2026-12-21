@@ -18,6 +18,20 @@ namespace Fener.EditorTools.AudioGen
         public const string PrefabPath = "Assets/Prefabs/Audio/AudioManager.prefab";
         public const float CeilingDb = -1.5f;
 
+        /// <summary>Clip file name for a sound id: the code keeps snake_case ids ("axe_thunk"), the .wav files are PascalCase
+        /// ("AxeThunk1.wav", "UIClick.wav"). variation 0 = single clip, 1..n = numbered variation. Must match ProjectCleanup.</summary>
+        public static string ClipFileName(string id, int variation)
+        {
+            var sb = new StringBuilder();
+            foreach (var part in id.Split(new[] { '_' }, StringSplitOptions.RemoveEmptyEntries))
+            {
+                if (part == "ui") { sb.Append("UI"); continue; }
+                sb.Append(char.ToUpperInvariant(part[0])).Append(part.Substring(1));
+            }
+            if (variation > 0) sb.Append(variation);
+            return sb.ToString();
+        }
+
         public sealed class Def
         {
             public string id;
@@ -266,7 +280,7 @@ namespace Fener.EditorTools.AudioGen
                 files[d.id] = list;
                 for (int v = 0; v < d.variations; v++)
                 {
-                    string name = d.variations > 1 ? d.id + "_" + (v + 1) : d.id;
+                    string name = ClipFileName(d.id, d.variations > 1 ? v + 1 : 0);
                     string assetPath = AudioRoot + "/" + d.folder + "/" + name + ".wav";
                     list.Add(assetPath);
                     if (onlySet != null && !onlySet.Contains(d.id)) continue;

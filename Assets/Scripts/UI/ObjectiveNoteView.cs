@@ -44,7 +44,7 @@ namespace Fener.UI
         [Tooltip("Yeni hedef gelince tam listenin açık kalma süresi (sn)")] public float expandSeconds = 4f;
         public Graphic titleLine;
         [Header("[A-LİSTESİ] Yeni hedef vurgusu")]
-        [Tooltip("Satır arkasındaki fosforlu kalem darbesi (G_Underline, yatay doldurma)")] public Image[] highlights;
+        [Tooltip("Satır arkasındaki fosforlu kalem darbesi (UI_Decor_Underline, yatay doldurma)")] public Image[] highlights;
         [Tooltip("Vurgunun tam görünür kaldığı süre (sn)")] public float highlightHold = 2.6f;
         [Tooltip("Vurgu sönme süresi (sn)")] public float highlightFade = 1.4f;
         [Tooltip("Vurgu rengi (fosforlu sarı-okra)")] public Color highlightColor = new Color(1f, 0.76f, 0.16f, 0.8f);
@@ -167,7 +167,7 @@ namespace Fener.UI
                         // Fosforlu kalem: satırın arkasına soldan sağa çekilir, bekler, söner
                         float lineW = Mathf.Min(rt.sizeDelta.x, t.preferredWidth) + 22f;
                         var hrt = hl.rectTransform;
-                        // İlk yazı satırının arkası (sarılmış satırda ilk satır işaretlenir); G_Underline darbesi dokunun ~%35'i
+                        // İlk yazı satırının arkası (sarılmış satırda ilk satır işaretlenir); UI_Decor_Underline darbesi dokunun ~%35'i
                         float lineH = Mathf.Min(h, 34f);
                         hrt.anchoredPosition = new Vector2(rt.anchoredPosition.x - 12f, y - lineH * 0.5f - 2f);
                         hrt.sizeDelta = new Vector2(lineW, lineH * 2.3f);

@@ -113,11 +113,11 @@ namespace Fener.EditorTools.UIBuild
             var view = panel.gameObject.AddComponent<MinimapView>();
 
             var frame = R(panel, "MinimapFrame"); frame.Stretch();
-            var shadow = Img(frame, "MinimapShadow", "G_Disc", new Color(0.02f, 0.03f, 0.06f, 0.5f)); shadow.rectTransform.C(4f, -7f, PanelSize + 4f, PanelSize + 4f);
+            var shadow = Img(frame, "MinimapShadow", "UI_Shape_Disc", new Color(0.02f, 0.03f, 0.06f, 0.5f)); shadow.rectTransform.C(4f, -7f, PanelSize + 4f, PanelSize + 4f);
             var map = Img(frame, "MinimapMap", MapSprite); map.rectTransform.C(0f, 0f, MapDiameter, MapDiameter);
 
             var lh = R(map.transform, "LighthouseIcon"); lh.C(0f, 0f, 34f, 34f);
-            var pulse = Img(lh, "LighthousePulse", "G_Glow", UIColors.A(UIColors.Warm, 0.85f)); pulse.rectTransform.C(0f, 4f, 58f, 58f);
+            var pulse = Img(lh, "LighthousePulse", "UI_Effect_Glow", UIColors.A(UIColors.Warm, 0.85f)); pulse.rectTransform.C(0f, 4f, 58f, 58f);
             var lhImg = Img(lh, "LighthouseImage", LighthouseSprite); lhImg.rectTransform.C(0f, 0f, 34f, 34f);
 
             var chest = Img(map.transform, "ChestIcon", ChestSprite); chest.rectTransform.C(0f, 0f, 18f, 18f);
@@ -125,7 +125,7 @@ namespace Fener.EditorTools.UIBuild
             var dots = new Image[3];
             for (int i = 0; i < dots.Length; i++)
             {
-                var d = Img(map.transform, "OtherPlayerDot" + i, "G_Disc", Color.white); d.rectTransform.C(0f, 0f, 13f, 13f);
+                var d = Img(map.transform, "OtherPlayerDot" + i, "UI_Shape_Disc", Color.white); d.rectTransform.C(0f, 0f, 13f, 13f);
                 d.Outlined(UIColors.A(UIColors.Ink, 0.9f), 1.6f);
                 d.gameObject.SetActive(false);
                 dots[i] = d;

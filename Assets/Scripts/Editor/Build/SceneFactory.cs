@@ -119,11 +119,11 @@ namespace Fener.EditorTools.Build
         {
             var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
             SetupRenderSettings();
-            var net = Group("--- NETWORK ---");
-            var env = Group("--- ENVIRONMENT ---");
-            var lighting = Group("--- LIGHTING ---");
-            var audio = Group("--- AUDIO ---");
-            var ui = Group("--- UI ---");
+            var net = Group("NetworkGroup");
+            var env = Group("EnvironmentGroup");
+            var lighting = Group("LightingGroup");
+            var audio = Group("AudioGroup");
+            var ui = Group("UIGroup");
 
             MakeBootstrap(net, false);
             Instance(LoadPrefab(PrefabFactory.AudioManagerPath), audio, Vector3.zero, null, "AudioManager");
@@ -189,13 +189,13 @@ namespace Fener.EditorTools.Build
         {
             var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
             SetupRenderSettings();
-            var net = Group("--- NETWORK ---");
-            var env = Group("--- ENVIRONMENT ---");
-            var gameplay = Group("--- GAMEPLAY ---");
-            var spawn = Group("--- SPAWN POINTS ---");
-            var lighting = Group("--- LIGHTING ---");
-            var audio = Group("--- AUDIO ---");
-            var ui = Group("--- UI ---");
+            var net = Group("NetworkGroup");
+            var env = Group("EnvironmentGroup");
+            var gameplay = Group("GameplayGroup");
+            var spawn = Group("SpawnPointsGroup");
+            var lighting = Group("LightingGroup");
+            var audio = Group("AudioGroup");
+            var ui = Group("UIGroup");
 
             MakeBootstrap(net, true);
             Instance(LoadPrefab(PrefabFactory.AudioManagerPath), audio, Vector3.zero, null, "AudioManager");

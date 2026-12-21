@@ -25,10 +25,10 @@ namespace Fener.EditorTools.UIBuild
         public const string FontPath = "Assets/Fonts/LiberationSans.ttf";
         public const string FontAssetPath = "Assets/Fonts/LiberationSansDynamicSDF.asset";
         public const string StyledButtonPath = "Assets/Prefabs/UI/StyledButton.prefab";
-        const string WhiteSprite = "Assets/Art/UI/Gen/G_White.png";
-        const string BrassNormal = "Assets/Art/UI/UI_BrassButton_Normal.png";
-        const string BrassHover = "Assets/Art/UI/UI_BrassButton_Hover.png";
-        const string BrassPressed = "Assets/Art/UI/UI_BrassButton_Pressed.png";
+        const string WhiteSprite = "Assets/Art/UI/Gen/UI_Shape_White.png";
+        const string BrassNormal = "Assets/Art/UI/UI_Button_BrassNormal.png";
+        const string BrassHover = "Assets/Art/UI/UI_Button_BrassHover.png";
+        const string BrassPressed = "Assets/Art/UI/UI_Button_BrassPressed.png";
 
         /// <summary>Main menu rows (MainMenuController.hostItem ... quitItem) — "Host" is the game's Play entry.</summary>
         public static readonly string[] MenuItemNames = { "PlayButton", "JoinButton", "WardrobeButton", "SettingsButton", "QuitButton" };

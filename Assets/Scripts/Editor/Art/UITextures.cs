@@ -141,11 +141,13 @@ namespace Fener.EditorTools.Art
             ArtIO.EnsureFolder(Folder);
             string path = Folder + "/" + name + ".png";
             File.WriteAllBytes(Path.GetFullPath(path), tex.EncodeToPNG());
+            int maxSize = Fener.EditorTools.UIBuild.UIRaster.FitMaxSize(tex.width, tex.height);
             Object.DestroyImmediate(tex);
             AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceUpdate);
             var imp = (TextureImporter)AssetImporter.GetAtPath(path);
             imp.textureType = TextureImporterType.Sprite;
             imp.spriteImportMode = SpriteImportMode.Single;
+            imp.maxTextureSize = maxSize;
             imp.alphaIsTransparency = true;
             imp.mipmapEnabled = false;
             imp.wrapMode = TextureWrapMode.Clamp;
@@ -211,7 +213,7 @@ namespace Fener.EditorTools.Art
                     col.a = alpha;
                     c.Px[y * S + x] = col;
                 }
-            SaveSprite(c.ToTex(), "UI_PaperPanel", new Vector4(44, 44, 44, 44));
+            SaveSprite(c.ToTex(), "UI_Panel_Paper", new Vector4(44, 44, 44, 44));
         }
 
         // ------------------------------------------------------------------ mühür halkası
@@ -227,7 +229,7 @@ namespace Fener.EditorTools.Art
                 Star(m, new Vector2(cx + Mathf.Cos(a) * 102f, cy + Mathf.Sin(a) * 102f), 4.5f, a);
             }
             m.Grunge(11, 0.75f);
-            SaveSprite(m.ToTex(StampRed), "UI_StampRing", Vector4.zero);
+            SaveSprite(m.ToTex(StampRed), "UI_Stamp_Ring", Vector4.zero);
         }
 
         static void Star(Mask m, Vector2 c, float r, float rot)
@@ -245,9 +247,9 @@ namespace Fener.EditorTools.Art
         // ------------------------------------------------------------------ pirinç butonlar
         static void BrassButtons()
         {
-            BrassButton("UI_BrassButton_Normal", 1f, false);
-            BrassButton("UI_BrassButton_Hover", 1.15f, false);
-            BrassButton("UI_BrassButton_Pressed", 0.82f, true);
+            BrassButton("UI_Button_BrassNormal", 1f, false);
+            BrassButton("UI_Button_BrassHover", 1.15f, false);
+            BrassButton("UI_Button_BrassPressed", 0.82f, true);
         }
 
         static void BrassButton(string name, float bright, bool pressed)
@@ -318,7 +320,7 @@ namespace Fener.EditorTools.Art
                     col.a = Mathf.Clamp01(0.5f - outer);
                     c.Px[y * S + x] = col;
                 }
-            SaveSprite(c.ToTex(), "UI_Keycap", new Vector4(18, 18, 18, 18));
+            SaveSprite(c.ToTex(), "UI_Frame_Keycap", new Vector4(18, 18, 18, 18));
         }
 
         // ------------------------------------------------------------------ gösterge
@@ -364,7 +366,7 @@ namespace Fener.EditorTools.Art
             Composite(c, m, Ink);
             // merkez göbeği
             for (int y = -12; y <= 12; y++) for (int x = -12; x <= 12; x++) { float d = Mathf.Sqrt(x * x + y * y); if (d < 11.5f) c.Blend((int)cx + x, (int)cy + y, Color.Lerp(BrassLight, BrassDark, (d / 11.5f)), Mathf.Clamp01(11.5f - d)); }
-            SaveSprite(c.ToTex(), "UI_GaugeDial", Vector4.zero);
+            SaveSprite(c.ToTex(), "UI_Gauge_Dial", Vector4.zero);
             // ibre (pivot alt kısımda)
             var n = new Canvas(32, 128, new Color(0, 0, 0, 0));
             var nm = new Mask(32, 128);
@@ -372,7 +374,7 @@ namespace Fener.EditorTools.Art
             nm.Poly(new List<Vector2> { new Vector2(12, 16), new Vector2(20, 16), new Vector2(18, 2), new Vector2(14, 2) });
             Composite(n, nm, Hex(0x8E2420));
             for (int y = -7; y <= 7; y++) for (int x = -7; x <= 7; x++) { float d = Mathf.Sqrt(x * x + y * y); if (d < 6.5f) n.Blend(16 + x, 16 + y, Ink, Mathf.Clamp01(6.5f - d)); }
-            SaveSprite(n.ToTex(), "UI_GaugeNeedle", Vector4.zero, new Vector2(0.5f, 16f / 128f));
+            SaveSprite(n.ToTex(), "UI_Gauge_Needle", Vector4.zero, new Vector2(0.5f, 16f / 128f));
         }
 
         static void Composite(Canvas c, Mask m, Color col)
@@ -426,9 +428,9 @@ namespace Fener.EditorTools.Art
             }
             Composite(c, night, new Color(0.15f, 0.19f, 0.31f, 0.55f));
             Composite(c, m, Ink);
-            SaveSprite(c.ToTex(), "UI_PocketWatch", Vector4.zero, new Vector2(0.5f, cy / S));
+            SaveSprite(c.ToTex(), "UI_Gauge_PocketWatch", Vector4.zero, new Vector2(0.5f, cy / S));
             // akrep ve yelkovan
-            foreach (var (name, len, w) in new[] { ("UI_WatchHandHour", 56f, 6f), ("UI_WatchHandMinute", 80f, 4f) })
+            foreach (var (name, len, w) in new[] { ("UI_Gauge_WatchHandHour", 56f, 6f), ("UI_Gauge_WatchHandMinute", 80f, 4f) })
             {
                 var hc = new Canvas(24, 112, new Color(0, 0, 0, 0));
                 var hm = new Mask(24, 112);
@@ -539,11 +541,11 @@ namespace Fener.EditorTools.Art
             // dış halkanın dışında kalanları temizle
             for (int y = 0; y < S; y++) for (int x = 0; x < S; x++) { float d = (new Vector2(x, y) - C).magnitude; if (d > 252) m.A[y * S + x] = 0f; else if (d > 202 && d < 236) { } }
             m.Grunge(23, 0.55f);
-            SaveSprite(m.ToTex(StampRed), "UI_Emblem", Vector4.zero);
+            SaveSprite(m.ToTex(StampRed), "UI_Icon_Emblem", Vector4.zero);
             // koyu mürekkep versiyonu (açık zemin üzerinde başlık için)
             var m2 = new Mask(S, S);
             System.Array.Copy(m.A, m2.A, m.A.Length);
-            SaveSprite(m2.ToTex(Hex(0x26304F)), "UI_Emblem_Navy", Vector4.zero);
+            SaveSprite(m2.ToTex(Hex(0x26304F)), "UI_Icon_EmblemNavy", Vector4.zero);
         }
     }
 }

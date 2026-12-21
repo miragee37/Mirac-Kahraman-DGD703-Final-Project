@@ -53,8 +53,8 @@ namespace Fener.EditorTools.UIBuild
         // ================================================================== kâğıtlar
         static void PaperSheets()
         {
-            PaperSheet("G_Paper", 512, 64, false, 1);
-            PaperSheet("G_PaperTorn", 384, 56, true, 2);
+            PaperSheet("UI_Panel_PaperSheet", 512, 64, false, 1);
+            PaperSheet("UI_Panel_PaperTorn", 384, 56, true, 2);
         }
 
         static void PaperSheet(string name, int S, int border, bool torn, int seed)
@@ -120,7 +120,7 @@ namespace Fener.EditorTools.UIBuild
                     col.a = a;
                     c.Px[y * S + x] = col;
                 }
-            Emit(c.ToTex(), "G_Kraft", new Vector4(40, 40, 40, 40));
+            Emit(c.ToTex(), "UI_Panel_Kraft", new Vector4(40, 40, 40, 40));
         }
 
         static void Telegram()
@@ -146,7 +146,7 @@ namespace Fener.EditorTools.UIBuild
                     col.a = a;
                     c.Px[y * W + x] = col;
                 }
-            Emit(c.ToTex(), "G_Telegram", new Vector4(48, 6, 48, 6));
+            Emit(c.ToTex(), "UI_Panel_Telegram", new Vector4(48, 6, 48, 6));
         }
 
         static void Shadow()
@@ -156,7 +156,7 @@ namespace Fener.EditorTools.UIBuild
             m.RoundRect(34, 34, S - 34, S - 34, 8);
             m.Blur(9); m.Blur(9);
             var t = m.ToTex(new Color(0.05f, 0.06f, 0.1f, 0.85f));
-            Emit(t, "G_Shadow", new Vector4(64, 64, 64, 64));
+            Emit(t, "UI_Effect_Shadow", new Vector4(64, 64, 64, 64));
         }
 
         static void Tape()
@@ -178,7 +178,7 @@ namespace Fener.EditorTools.UIBuild
                     col.a = a * (0.62f + n * 0.12f);
                     c.Px[y * W + x] = col;
                 }
-            Emit(c.ToTex(), "G_Tape", Vector4.zero);
+            Emit(c.ToTex(), "UI_Decor_Tape", Vector4.zero);
         }
 
         static void Pin()
@@ -201,7 +201,7 @@ namespace Fener.EditorTools.UIBuild
                     col.a = Mathf.Clamp01(16.5f - d);
                     c.Blend(x, y, col, 1f);
                 }
-            Emit(c.ToTex(), "G_Pin", Vector4.zero);
+            Emit(c.ToTex(), "UI_Decor_Pin", Vector4.zero);
         }
 
         static List<Vector2> Arc(float cx, float cy, float r, float a0, float a1, int n = 10)
@@ -231,7 +231,7 @@ namespace Fener.EditorTools.UIBuild
             var hl = new Mask(W, H); var hp = new List<Vector2>(); foreach (var p in path) hp.Add(p + new Vector2(-0.8f, 0.8f)); DrawPolyline(hl, hp, 1.3f);
             c.Composite(m, Hex(0x8C9198));
             c.Composite(hl, new Color(0.95f, 0.96f, 1f, 0.8f));
-            Emit(c.ToTex(), "G_Clip", Vector4.zero);
+            Emit(c.ToTex(), "UI_Decor_PaperClip", Vector4.zero);
         }
 
         static void DrawPolyline(Mask m, List<Vector2> pts, float w) { for (int i = 0; i < pts.Count - 1; i++) m.Line(pts[i], pts[i + 1], w); }
@@ -239,41 +239,41 @@ namespace Fener.EditorTools.UIBuild
         // ================================================================== mürekkep işaretleri (beyaz, renklendirilir)
         static void InkMarks()
         {
-            { var m = new Mask(512, 40); Stroke(m, P(6, 18, 140, 21, 300, 19, 505, 23), 13f, 8f, 5, 0.9f, 0.22f, 0.06f); m.InkTexture(5, 0.5f); Emit(m.ToTex(White), "G_Underline", Vector4.zero, new Vector2(0f, 0.5f)); }
+            { var m = new Mask(512, 40); Stroke(m, P(6, 18, 140, 21, 300, 19, 505, 23), 13f, 8f, 5, 0.9f, 0.22f, 0.06f); m.InkTexture(5, 0.5f); Emit(m.ToTex(White), "UI_Decor_Underline", Vector4.zero, new Vector2(0f, 0.5f)); }
             {
                 var m = new Mask(320, 128); var pts = new List<Vector2>();
                 for (int i = 0; i <= 26; i++) { float a = (205f + i * 15.5f) * Mathf.Deg2Rad; float r = 1f + Mathf.Sin(i * 1.3f) * 0.03f; pts.Add(new Vector2(160 + Mathf.Cos(a) * 146 * r, 64 + Mathf.Sin(a) * 50 * r + i * 0.25f)); }
-                Stroke(m, pts, 6f, 3.5f, 9, 0.8f, 0.3f, 0.08f); m.InkTexture(9, 0.45f); Emit(m.ToTex(White), "G_InkCircle", Vector4.zero);
+                Stroke(m, pts, 6f, 3.5f, 9, 0.8f, 0.3f, 0.08f); m.InkTexture(9, 0.45f); Emit(m.ToTex(White), "UI_Decor_InkCircle", Vector4.zero);
             }
             {
                 var m = new Mask(128, 128); var pts = new List<Vector2>();
                 for (int i = 0; i <= 26; i++) { float a = (100f + i * 15f) * Mathf.Deg2Rad; float r = 52f + Mathf.Sin(i * 0.9f) * 2.5f - i * 0.15f; pts.Add(new Vector2(64 + Mathf.Cos(a) * r, 64 + Mathf.Sin(a) * r)); }
-                Stroke(m, pts, 5f, 3f, 13, 0.7f, 0.3f, 0.06f); m.InkTexture(13, 0.4f); Emit(m.ToTex(White), "G_InkRing", Vector4.zero);
+                Stroke(m, pts, 5f, 3f, 13, 0.7f, 0.3f, 0.06f); m.InkTexture(13, 0.4f); Emit(m.ToTex(White), "UI_Decor_InkRing", Vector4.zero);
             }
-            { var m = new Mask(96, 96); Stroke(m, P(18, 79, 47, 49, 81, 14), 12f, 7f, 3, 0.8f); Stroke(m, P(21, 17, 52, 47, 79, 81), 11f, 8f, 4, 0.8f); m.InkTexture(3, 0.45f); Emit(m.ToTex(White), "G_InkX", Vector4.zero); }
-            { var m = new Mask(96, 96); Stroke(m, P(12, 50, 26, 36, 37, 20, 58, 52, 86, 84), 11f, 6f, 6, 0.6f, 0.25f, 0.12f); m.InkTexture(6, 0.4f); Emit(m.ToTex(White), "G_InkTick", Vector4.zero); }
+            { var m = new Mask(96, 96); Stroke(m, P(18, 79, 47, 49, 81, 14), 12f, 7f, 3, 0.8f); Stroke(m, P(21, 17, 52, 47, 79, 81), 11f, 8f, 4, 0.8f); m.InkTexture(3, 0.45f); Emit(m.ToTex(White), "UI_Icon_InkCross", Vector4.zero); }
+            { var m = new Mask(96, 96); Stroke(m, P(12, 50, 26, 36, 37, 20, 58, 52, 86, 84), 11f, 6f, 6, 0.6f, 0.25f, 0.12f); m.InkTexture(6, 0.4f); Emit(m.ToTex(White), "UI_Icon_InkTick", Vector4.zero); }
             {
                 var m = new Mask(64, 64);
                 Stroke(m, P(7, 9, 57, 7), 4.2f, 3.4f, 21, 0.5f); Stroke(m, P(55, 4, 57, 58), 3.8f, 3.4f, 22, 0.5f);
                 Stroke(m, P(60, 56, 8, 57), 4f, 3.6f, 23, 0.5f); Stroke(m, P(9, 60, 7, 6), 3.8f, 3f, 24, 0.5f);
-                Emit(m.ToTex(White), "G_InkBox", Vector4.zero);
+                Emit(m.ToTex(White), "UI_Frame_InkCheckbox", Vector4.zero);
             }
             {
                 var m = new Mask(64, 64);
                 Stroke(m, P(8, 31, 30, 33, 52, 32), 5.5f, 4.5f, 31, 0.5f, 0.2f, 0.1f);
                 Stroke(m, P(35, 47, 46, 39, 54, 32), 5f, 4f, 32, 0.4f); Stroke(m, P(54, 32, 45, 23, 36, 16), 4.5f, 4f, 33, 0.4f);
-                var t = m.ToTex(White); Emit(t, "G_ArrowR", Vector4.zero);
+                var t = m.ToTex(White); Emit(t, "UI_Icon_ArrowRight", Vector4.zero);
                 var m2 = new Mask(64, 64); for (int y = 0; y < 64; y++) for (int x = 0; x < 64; x++) m2.A[y * 64 + x] = m.A[y * 64 + (63 - x)];
-                Emit(m2.ToTex(White), "G_ArrowL", Vector4.zero);
+                Emit(m2.ToTex(White), "UI_Icon_ArrowLeft", Vector4.zero);
             }
-            { var m = new Mask(16, 512); var pts = new List<Vector2>(); for (int i = 0; i <= 8; i++) pts.Add(new Vector2(8 + Mathf.Sin(i * 1.7f) * 1.2f, 4 + i * 63f)); Stroke(m, pts, 2.6f, 2.2f, 41, 0.3f, 0.15f, 0.01f); Emit(m.ToTex(White), "G_InkLineV", Vector4.zero); }
-            { var m = new Mask(512, 24); var pts = new List<Vector2>(); for (int i = 0; i <= 16; i++) pts.Add(new Vector2(6 + i * 31.2f, 12 + Mathf.Sin(i * 1.1f) * 2.2f)); Stroke(m, pts, 3.2f, 2.4f, 51, 0.4f, 0.25f, 0.04f); Emit(m.ToTex(White), "G_Divider", new Vector4(24, 0, 24, 0)); }
+            { var m = new Mask(16, 512); var pts = new List<Vector2>(); for (int i = 0; i <= 8; i++) pts.Add(new Vector2(8 + Mathf.Sin(i * 1.7f) * 1.2f, 4 + i * 63f)); Stroke(m, pts, 2.6f, 2.2f, 41, 0.3f, 0.15f, 0.01f); Emit(m.ToTex(White), "UI_Decor_InkLineVertical", Vector4.zero); }
+            { var m = new Mask(512, 24); var pts = new List<Vector2>(); for (int i = 0; i <= 16; i++) pts.Add(new Vector2(6 + i * 31.2f, 12 + Mathf.Sin(i * 1.1f) * 2.2f)); Stroke(m, pts, 3.2f, 2.4f, 51, 0.4f, 0.25f, 0.04f); Emit(m.ToTex(White), "UI_Decor_Divider", new Vector4(24, 0, 24, 0)); }
             {
                 var m = new Mask(256, 16); m.RoundRect(3, 4, 253, 12, 4f); m.InkTexture(61, 0.3f);
-                Emit(m.ToTex(White), "G_Bar", new Vector4(8, 0, 8, 0));
+                Emit(m.ToTex(White), "UI_Bar_Fill", new Vector4(8, 0, 8, 0));
             }
-            { var m = new Mask(64, 12); m.RoundRect(1, 1, 63, 11, 5f); Emit(m.ToTex(White), "G_Groove", new Vector4(6, 0, 6, 0)); }
-            { var m = new Mask(8, 8); for (int i = 0; i < 64; i++) m.A[i] = 1f; Emit(m.ToTex(White), "G_White", new Vector4(2, 2, 2, 2)); }
+            { var m = new Mask(64, 12); m.RoundRect(1, 1, 63, 11, 5f); Emit(m.ToTex(White), "UI_Bar_Groove", new Vector4(6, 0, 6, 0)); }
+            { var m = new Mask(8, 8); for (int i = 0; i < 64; i++) m.A[i] = 1f; Emit(m.ToTex(White), "UI_Shape_White", new Vector4(2, 2, 2, 2)); }
         }
 
         // ================================================================== pirinç cetvel ve kol
@@ -312,7 +312,7 @@ namespace Fener.EditorTools.UIBuild
                 ticks.Line(new Vector2(x, 6), new Vector2(x, 6 + len * 0.6f), 1.2f);
             }
             c.Composite(ticks, new Color(0.18f, 0.12f, 0.06f, 0.85f));
-            Emit(c.ToTex(), "G_RulerTrack", new Vector4(20, 0, 20, 0));
+            Emit(c.ToTex(), "UI_Slider_RulerTrack", new Vector4(20, 0, 20, 0));
 
             int LW = 40, LH = 64;
             var k = new RCanvas(LW, LH);
@@ -331,14 +331,14 @@ namespace Fener.EditorTools.UIBuild
                     col.a = Mathf.Clamp01(0.5f - d);
                     k.Blend(x, y, col, 1f);
                 }
-            Emit(k.ToTex(), "G_Lever", Vector4.zero);
+            Emit(k.ToTex(), "UI_Slider_LeverHandle", Vector4.zero);
         }
 
         // ================================================================== alet yuvası
         static void Slots()
         {
-            SlotSprite("G_Slot", 1f, false);
-            SlotSprite("G_SlotSel", 1.18f, true);
+            SlotSprite("UI_Frame_Slot", 1f, false);
+            SlotSprite("UI_Frame_SlotSelected", 1.18f, true);
         }
 
         static void SlotSprite(string name, float bright, bool sel)
@@ -381,15 +381,15 @@ namespace Fener.EditorTools.UIBuild
         // ================================================================== halkalar / göstergeler
         static void Rings()
         {
-            { var m = new Mask(128, 128); m.Ring(64, 64, 47, 58); m.InkTexture(91, 0.35f); Emit(m.ToTex(White), "G_Ring", Vector4.zero); }
-            { var m = new Mask(256, 256); m.Ring(128, 128, 107, 118); Emit(m.ToTex(White), "G_Arc", Vector4.zero); }
+            { var m = new Mask(128, 128); m.Ring(64, 64, 47, 58); m.InkTexture(91, 0.35f); Emit(m.ToTex(White), "UI_Shape_Ring", Vector4.zero); }
+            { var m = new Mask(256, 256); m.Ring(128, 128, 107, 118); Emit(m.ToTex(White), "UI_Shape_Arc", Vector4.zero); }
             {
                 var c = new RCanvas(32, 32);
                 var o = new Mask(32, 32); o.Circle(16, 16, 7f); o.Blur(1);
                 c.Composite(o, new Color(0.08f, 0.07f, 0.06f, 0.6f));
                 var i = new Mask(32, 32); i.Circle(16, 16, 3.6f);
                 c.Composite(i, Hex(0xF5ECD6));
-                Emit(c.ToTex(), "G_Dot", Vector4.zero);
+                Emit(c.ToTex(), "UI_Shape_Dot", Vector4.zero);
             }
         }
 
@@ -400,14 +400,14 @@ namespace Fener.EditorTools.UIBuild
                 var m = new Mask(64, 64);
                 m.Poly(P(8, 24, 18, 24, 32, 12, 32, 52, 18, 40, 8, 40));
                 foreach (var r in new[] { 12f, 21f }) { var a = Arc(32, 32, r, -42, 42, 12); for (int i = 0; i < a.Count - 1; i++) m.Line(a[i], a[i + 1], 4.2f); }
-                Emit(m.ToTex(White), "G_Speaker", Vector4.zero);
+                Emit(m.ToTex(White), "UI_Icon_Speaker", Vector4.zero);
             }
             {
                 var m = new Mask(64, 64);
                 m.RoundRect(23, 26, 41, 56, 9f);
                 var a = Arc(32, 32, 15, 180, 360, 16); for (int i = 0; i < a.Count - 1; i++) m.Line(a[i], a[i + 1], 3.6f);
                 m.Line(new Vector2(32, 17), new Vector2(32, 9), 3.6f); m.Line(new Vector2(22, 8), new Vector2(42, 8), 3.6f);
-                Emit(m.ToTex(White), "G_Mic", Vector4.zero);
+                Emit(m.ToTex(White), "UI_Icon_Mic", Vector4.zero);
             }
             {
                 // ruh: yuvarlak kafa + kıvrılan, incelen kuyruk (oyundaki hayalet modeli gibi)
@@ -415,7 +415,7 @@ namespace Fener.EditorTools.UIBuild
                 m.Circle(36, 40, 17f);
                 Stroke(m, P(38, 30, 34, 20, 26, 13, 15, 12, 8, 17), 26f, 3f, 171, 0.2f, 0.05f, 0.02f);
                 m.Circle(30, 42, 3.6f, 1f, true); m.Circle(42, 42, 3.6f, 1f, true);
-                Emit(m.ToTex(White), "G_Ghost", Vector4.zero);
+                Emit(m.ToTex(White), "UI_Icon_Ghost", Vector4.zero);
             }
             {
                 var m = new Mask(64, 64);
@@ -425,24 +425,24 @@ namespace Fener.EditorTools.UIBuild
                 m.Circle(32, 27, 4.5f);                            // alev
                 m.Poly(P(17, 41, 47, 41, 32, 56));                 // kubbe
                 m.Line(new Vector2(32, 55), new Vector2(32, 61), 3f);
-                Emit(m.ToTex(White), "G_Lamp", Vector4.zero);
+                Emit(m.ToTex(White), "UI_Icon_Lamp", Vector4.zero);
             }
             {
                 // harita iğnesi (damla)
                 var fill = new Mask(64, 88); var drop = new List<Vector2>();
                 drop.AddRange(Arc(32, 56, 24, -30, 210, 28)); drop.Add(new Vector2(32, 6));
                 fill.Poly(drop); fill.Circle(32, 57, 9f, 1f, true);
-                Emit(fill.ToTex(White), "G_PingFill", Vector4.zero, new Vector2(0.5f, 6f / 88f));
+                Emit(fill.ToTex(White), "UI_Icon_PingFill", Vector4.zero, new Vector2(0.5f, 6f / 88f));
                 var line = new Mask(64, 88); var dl = new List<Vector2>(drop); dl.Add(drop[0]);
                 Stroke(line, dl, 4.5f, 4f, 101, 0.5f, 0.2f, 0.01f);
                 line.Ring(32, 57, 8f, 12f);
-                Emit(line.ToTex(White), "G_PingLine", Vector4.zero, new Vector2(0.5f, 6f / 88f));
+                Emit(line.ToTex(White), "UI_Icon_PingOutline", Vector4.zero, new Vector2(0.5f, 6f / 88f));
             }
             {
                 var m = new Mask(48, 48);
                 m.Circle(24, 32, 9f);
                 var sh = new List<Vector2>(); sh.AddRange(Arc(24, 8, 17, 0, 180, 16)); m.Poly(sh);
-                Emit(m.ToTex(White), "G_Person", Vector4.zero);
+                Emit(m.ToTex(White), "UI_Icon_Person", Vector4.zero);
             }
             {
                 // [v0.10.1] posta gemisi silueti (mürekkep): gövde, iki direk, yelkenler, flama + altında el çizimi dalga
@@ -456,7 +456,7 @@ namespace Fener.EditorTools.UIBuild
                 m.Poly(P(41, 70, 52, 73, 41, 76));                          // flama
                 Stroke(m, P(4, 6, 16, 9, 28, 5, 40, 8, 52, 5, 64, 8, 76, 5, 90, 8), 3.4f, 2.6f, 191, 0.5f, 0.2f, 0.05f);
                 m.InkTexture(191, 0.35f);
-                Emit(m.ToTex(White), "G_Ship", Vector4.zero);
+                Emit(m.ToTex(White), "UI_Icon_Ship", Vector4.zero);
             }
         }
 
@@ -469,7 +469,7 @@ namespace Fener.EditorTools.UIBuild
             m.RoundRect(26, 26, W - 26, H - 26, 4f);
             m.RoundRect(31, 31, W - 31, H - 31, 3f, 1f, true);
             m.Grunge(111, 0.7f, 0.03f);
-            Emit(m.ToTex(White), "G_StampBox", new Vector4(48, 48, 48, 48));
+            Emit(m.ToTex(White), "UI_Stamp_Box", new Vector4(48, 48, 48, 48));
         }
 
         static void Glow()
@@ -483,9 +483,9 @@ namespace Fener.EditorTools.UIBuild
                     float d = Mathf.Sqrt(dx * dx + dy * dy);
                     m.A[y * S + x] = Mathf.Pow(Mathf.Clamp01(1f - d), 2.2f);
                 }
-            Emit(m.ToTex(White), "G_Glow", Vector4.zero);
+            Emit(m.ToTex(White), "UI_Effect_Glow", Vector4.zero);
             var disc = new Mask(S, S); disc.Circle(64, 64, 60f);
-            Emit(disc.ToTex(White), "G_Disc", Vector4.zero);
+            Emit(disc.ToTex(White), "UI_Shape_Disc", Vector4.zero);
         }
 
         static void Vignette()
@@ -501,7 +501,7 @@ namespace Fener.EditorTools.UIBuild
                     float n = Fbm(x * 0.03f, y * 0.03f, 121, 3);
                     m.A[y * S + x] = Mathf.Pow(Mathf.Clamp01(Mathf.InverseLerp(0.45f, 1.25f, d + (n - 0.5f) * 0.18f)), 1.6f);
                 }
-            Emit(m.ToTex(White), "G_Vignette", Vector4.zero);
+            Emit(m.ToTex(White), "UI_Effect_Vignette", Vector4.zero);
         }
 
         static void Cork()
@@ -534,7 +534,7 @@ namespace Fener.EditorTools.UIBuild
                     col.a = Mathf.Clamp01(edge + 0.5f);
                     c.Px[y * S + x] = col;
                 }
-            Emit(c.ToTex(), "G_Cork", new Vector4(48, 48, 48, 48));
+            Emit(c.ToTex(), "UI_Background_Cork", new Vector4(48, 48, 48, 48));
         }
 
         static void WaxSeal()
@@ -565,14 +565,14 @@ namespace Fener.EditorTools.UIBuild
             emb.Poly(P(cx - 10, cy + 22, cx + 10, cy + 22, cx, cy + 31));
             for (int i = 0; i < 2; i++) emb.RoundRect(cx - 12, cy - 15 + i * 13, cx + 12, cy - 11 + i * 13, 1f, 1f, true);
             c.Composite(emb, new Color(0.25f, 0.04f, 0.03f, 0.75f));
-            Emit(c.ToTex(), "G_WaxSeal", Vector4.zero);
+            Emit(c.ToTex(), "UI_Stamp_WaxSeal", Vector4.zero);
         }
 
         static void Ruled()
         {
             var c = new RCanvas(64, 44);
             for (int x = 0; x < 64; x++) { c.Blend(x, 1, Hex(0x6F86A8), 0.36f); c.Blend(x, 2, Hex(0x6F86A8), 0.14f); }
-            Emit(c.ToTex(), "G_Ruled", Vector4.zero, null, true);
+            Emit(c.ToTex(), "UI_Background_Ruled", Vector4.zero, null, true);
         }
 
         static void Crease()
@@ -596,7 +596,7 @@ namespace Fener.EditorTools.UIBuild
                         else if (d2 >= 0) c.Blend(x, y, Color.white, 0.1f * (1f - d2 / 4f));
                     }
                 }
-            Emit(c.ToTex(), "G_Crease", Vector4.zero);
+            Emit(c.ToTex(), "UI_Overlay_Crease", Vector4.zero);
         }
 
         static void PhotoFrame()
@@ -614,7 +614,7 @@ namespace Fener.EditorTools.UIBuild
                     col.a = Mathf.Clamp01(edge + 0.5f);
                     c.Px[y * S + x] = col;
                 }
-            Emit(c.ToTex(), "G_PhotoFrame", new Vector4(28, 28, 28, 28));
+            Emit(c.ToTex(), "UI_Frame_Photo", new Vector4(28, 28, 28, 28));
         }
 
         static void Swatch()
@@ -632,7 +632,7 @@ namespace Fener.EditorTools.UIBuild
                     float brush = Mathf.PerlinNoise(x * 0.6f, y * 0.08f);
                     m.A[y * S + x] = a * (0.86f + brush * 0.14f);
                 }
-            Emit(m.ToTex(White), "G_Swatch", Vector4.zero);
+            Emit(m.ToTex(White), "UI_Shape_Swatch", Vector4.zero);
         }
 
         static void Tab()
@@ -652,7 +652,7 @@ namespace Fener.EditorTools.UIBuild
                     col.a = a;
                     c.Px[y * W + x] = col;
                 }
-            Emit(c.ToTex(), "G_Tab", new Vector4(30, 0, 30, 8));
+            Emit(c.ToTex(), "UI_Button_Tab", new Vector4(30, 0, 30, 8));
         }
 
         static void Mouse()
@@ -671,7 +671,7 @@ namespace Fener.EditorTools.UIBuild
                 var outl = new Mask(W, H); outl.RoundRect(6, 4, 50, 68, 20f); outl.RoundRect(9, 7, 47, 65, 17f, 1f, true);
                 outl.Line(new Vector2(28, 44), new Vector2(28, 67), 2.4f); outl.Line(new Vector2(7, 44), new Vector2(49, 44), 2.4f);
                 c.Composite(outl, Ink);
-                Emit(c.ToTex(), right ? "G_MouseR" : "G_MouseL", Vector4.zero);
+                Emit(c.ToTex(), right ? "UI_Icon_MouseRight" : "UI_Icon_MouseLeft", Vector4.zero);
             }
         }
 
@@ -699,7 +699,7 @@ namespace Fener.EditorTools.UIBuild
             Stroke(marks, P(20, 38, 26, 34, 31, 39, 36, 33, 42, 37), 2.4f, 2f, 161, 0.4f);
             Stroke(marks, P(21, 28, 29, 29, 34, 26, 41, 28), 2.2f, 2f, 162, 0.4f);
             c.Composite(marks, new Color(0.3f, 0.28f, 0.24f, 0.75f));
-            Emit(c.ToTex(), "G_Coin", Vector4.zero);
+            Emit(c.ToTex(), "UI_Icon_Coin", Vector4.zero);
         }
 
         static void Bell()
@@ -711,7 +711,7 @@ namespace Fener.EditorTools.UIBuild
             m.Poly(b);
             m.Circle(32, 9, 5f);
             m.Ring(32, 56, 3f, 6f);
-            Emit(m.ToTex(White), "G_Bell", Vector4.zero);
+            Emit(m.ToTex(White), "UI_Icon_Bell", Vector4.zero);
         }
 
         static void Battery()
@@ -719,7 +719,7 @@ namespace Fener.EditorTools.UIBuild
             var m = new Mask(24, 48);
             m.RoundRect(2, 2, 22, 42, 3f); m.RoundRect(5, 5, 19, 39, 1.5f, 1f, true);
             m.RoundRect(8, 42, 16, 47, 1f);
-            Emit(m.ToTex(White), "G_Battery", Vector4.zero);
+            Emit(m.ToTex(White), "UI_Icon_Battery", Vector4.zero);
         }
 
         // ================================================================== [M2 UI] el çizimi kurulum kiti ikonları (dükkân)
@@ -795,7 +795,7 @@ namespace Fener.EditorTools.UIBuild
             drop.Circle(dp.x, dp.y, 3.4f * KF); drop.Poly(new[] { dp + KV(-2.9f, 1.6f), dp + KV(2.9f, 1.6f), dp + KV(0.2f, 8.5f) });
             c.Composite(drop, new Color(0.78f, 0.5f, 0.18f, 0.9f));
             var dl = new Mask(KS, KS); dl.Circle(dp.x - 1.1f * KF, dp.y + 0.6f * KF, 1f * KF); c.Composite(dl, new Color(1f, 0.93f, 0.75f, 0.8f));
-            Emit(c.ToTex(), "G_Icon_KitPipe", Vector4.zero);
+            Emit(c.ToTex(), "UI_Icon_KitPipe", Vector4.zero);
         }
 
         static void KitCatapultIcon()
@@ -857,7 +857,7 @@ namespace Fener.EditorTools.UIBuild
             Stroke(ink, KP(110, 112, 118, 116), 1.6f * KF, 1.2f * KF, 480, 0.2f, 0.1f, 0.3f); Stroke(ink, KP(110, 104, 119, 105), 1.6f * KF, 1.2f * KF, 481, 0.2f, 0.1f, 0.3f);
             ink.InkTexture(491, 0.3f);
             c.Composite(ink, new Color(0.16f, 0.14f, 0.12f, 0.95f));
-            Emit(c.ToTex(), "G_Icon_KitCatapult", Vector4.zero);
+            Emit(c.ToTex(), "UI_Icon_KitCatapult", Vector4.zero);
         }
 
         // ================================================================== modellerden ikon
@@ -867,18 +867,18 @@ namespace Fener.EditorTools.UIBuild
         {
             var jobs = new List<(string name, string prefab, Vector3 euler, string child)>
             {
-                ("G_Icon_Lantern", VisualPrefabs + "Item_Lantern.prefab", new Vector3(8, 150, 0), null),
-                ("G_Icon_Flare", VisualPrefabs + "Item_Flare.prefab", new Vector3(10, 130, 38), null),
-                ("G_Icon_Wrench", VisualPrefabs + "Item_Wrench.prefab", new Vector3(70, 20, 35), null),
-                ("G_Icon_Barrel", VisualPrefabs + "Item_FuelBarrel.prefab", new Vector3(12, 150, 0), null),
-                ("G_Icon_Canister", VisualPrefabs + "Item_FuelCanister.prefab", new Vector3(10, 140, 0), null),
-                ("G_Icon_Bird", VisualPrefabs + "KeeperBird_Visual.prefab", new Vector3(8, 140, 0), null),
-                ("G_Icon_Gear", PropPrefabs + "GearCrank.prefab", new Vector3(14, 150, 0), null),
-                ("G_Icon_Boots", VisualPrefabs + "Player_Visual.prefab", new Vector3(16, 150, 0), "Foot"),
-                ("G_Icon_Keeper", VisualPrefabs + "Player_Visual.prefab", new Vector3(6, 160, 0), null),
+                ("UI_Icon_Lantern", VisualPrefabs + "Item_Lantern.prefab", new Vector3(8, 150, 0), null),
+                ("UI_Icon_Flare", VisualPrefabs + "Item_Flare.prefab", new Vector3(10, 130, 38), null),
+                ("UI_Icon_Wrench", VisualPrefabs + "Item_Wrench.prefab", new Vector3(70, 20, 35), null),
+                ("UI_Icon_Barrel", VisualPrefabs + "Item_FuelBarrel.prefab", new Vector3(12, 150, 0), null),
+                ("UI_Icon_Canister", VisualPrefabs + "Item_FuelCanister.prefab", new Vector3(10, 140, 0), null),
+                ("UI_Icon_Bird", VisualPrefabs + "KeeperBird_Visual.prefab", new Vector3(8, 140, 0), null),
+                ("UI_Icon_Gear", PropPrefabs + "GearCrank.prefab", new Vector3(14, 150, 0), null),
+                ("UI_Icon_Boots", VisualPrefabs + "Player_Visual.prefab", new Vector3(16, 150, 0), "Foot"),
+                ("UI_Icon_Keeper", VisualPrefabs + "Player_Visual.prefab", new Vector3(6, 160, 0), null),
             };
             for (int i = 0; i < 8; i++)
-                jobs.Add(("G_Icon_Hat" + i, VisualPrefabs + "Hat_" + Fener.Visual.PlayerModelInfo.HatKeys[i] + ".prefab", new Vector3(18, 150, 0), null));
+                jobs.Add(("UI_Icon_Hat" + i, VisualPrefabs + "Hat_" + Fener.Visual.PlayerModelInfo.HatKeys[i] + ".prefab", new Vector3(18, 150, 0), null));
             jobs.AddRange(SkewerIconJobs());
             jobs.AddRange(M3ToolIconJobs());
             jobs.AddRange(PocketIconJobs()); // [CEP]
@@ -888,25 +888,25 @@ namespace Fener.EditorTools.UIBuild
         // [M3] kazma + balta ikonları (sap sol altta, kafa sağ üstte)
         static List<(string name, string prefab, Vector3 euler, string child)> M3ToolIconJobs() => new List<(string name, string prefab, Vector3 euler, string child)>
         {
-            ("G_Icon_Pickaxe", VisualPrefabs + "Item_Pickaxe.prefab", new Vector3(0, 12, 40), null),
-            ("G_Icon_Axe", VisualPrefabs + "Item_Axe.prefab", new Vector3(0, 12, 40), null),
+            ("UI_Icon_Pickaxe", VisualPrefabs + "Item_Pickaxe.prefab", new Vector3(0, 12, 40), null),
+            ("UI_Icon_Axe", VisualPrefabs + "Item_Axe.prefab", new Vector3(0, 12, 40), null),
         };
 
         // [CEP] envanter yuvasındaki küçük eşya ikonları: (sprite, görsel prefab adayları — ilk bulunan, Grabbable.PocketKey)
         public static readonly (string sprite, string[] visuals, string key)[] PocketIconDefs =
         {
-            ("G_Icon_Branch", new[] { "Item_Branch" }, "Dal"),
-            ("G_Icon_Log", new[] { "Item_Firewood" }, "Odun"),
-            ("G_Icon_ChestKey", new[] { "Item_ChestKey" }, "Sandık Anahtarı"),
-            ("G_Icon_Val_Bottle", new[] { "Item_MessageBottle" }, "Şişede Mektup"),
-            ("G_Icon_Val_Vase", new[] { "Item_Vase" }, "Porselen Vazo"),
-            ("G_Icon_Val_Compass", new[] { "Item_Compass" }, "Pirinç Pusula"),
-            ("G_Icon_Val_Clock", new[] { "Item_OldClock" }, "Eski Saat"),
-            ("G_Icon_Val_Crystal", new[] { "Item_CrystalBall" }, "Kristal Küre"),
-            ("G_Icon_Val_GoldenBell", new[] { "Item_GoldenBell" }, "Altın Çan"),
-            ("G_Icon_Val_ShipBell", new[] { "Item_ShipBell", "Item_GoldenBell" }, "Gemi Çanı"),
-            ("G_Icon_Val_SilverCompass", new[] { "Item_SilverCompass", "Item_Compass" }, "Gümüş Pusula"),
-            ("G_Icon_Val_Spyglass", new[] { "Item_SpyglassBrass", "Item_Compass" }, "Pirinç Dürbün"),
+            ("UI_Icon_Branch", new[] { "Item_Branch" }, "Dal"),
+            ("UI_Icon_Log", new[] { "Item_Firewood" }, "Odun"),
+            ("UI_Icon_ChestKey", new[] { "Item_ChestKey" }, "Sandık Anahtarı"),
+            ("UI_Icon_Val_Bottle", new[] { "Item_MessageBottle" }, "Şişede Mektup"),
+            ("UI_Icon_Val_Vase", new[] { "Item_Vase" }, "Porselen Vazo"),
+            ("UI_Icon_Val_Compass", new[] { "Item_Compass" }, "Pirinç Pusula"),
+            ("UI_Icon_Val_Clock", new[] { "Item_OldClock" }, "Eski Saat"),
+            ("UI_Icon_Val_Crystal", new[] { "Item_CrystalBall" }, "Kristal Küre"),
+            ("UI_Icon_Val_GoldenBell", new[] { "Item_GoldenBell" }, "Altın Çan"),
+            ("UI_Icon_Val_ShipBell", new[] { "Item_ShipBell", "Item_GoldenBell" }, "Gemi Çanı"),
+            ("UI_Icon_Val_SilverCompass", new[] { "Item_SilverCompass", "Item_Compass" }, "Gümüş Pusula"),
+            ("UI_Icon_Val_Spyglass", new[] { "Item_SpyglassBrass", "Item_Compass" }, "Pirinç Dürbün"),
         };
 
         static List<(string name, string prefab, Vector3 euler, string child)> PocketIconJobs()
@@ -917,7 +917,7 @@ namespace Fener.EditorTools.UIBuild
                 string path = null;
                 foreach (var v in d.visuals) { string p = VisualPrefabs + v + ".prefab"; if (LoadPrefab(p) != null) { path = p; break; } }
                 if (path == null) { Debug.LogWarning("[FENER] cep ikonu: görsel yok " + string.Join("/", d.visuals)); continue; }
-                bool longItem = d.sprite == "G_Icon_Branch" || d.sprite == "G_Icon_Log" || d.sprite == "G_Icon_Val_Spyglass";
+                bool longItem = d.sprite == "UI_Icon_Branch" || d.sprite == "UI_Icon_Log" || d.sprite == "UI_Icon_Val_Spyglass";
                 l.Add((d.sprite, path, longItem ? new Vector3(0, 12, 40) : new Vector3(12, 150, 0), null));
             }
             return l;
@@ -963,7 +963,7 @@ namespace Fener.EditorTools.UIBuild
             var l = new List<(string name, string prefab, Vector3 euler, string child)>();
             foreach (var kind in new[] { "Fish", "Sucuk" })
                 foreach (var st in new[] { "Raw", "Cooked", "Burnt" })
-                    l.Add(("G_Icon_Skewer" + kind + "_" + st, VisualPrefabs + "Item_Skewer" + kind + ".prefab", new Vector3(-40, 100, 0), "Skewer:" + st));
+                    l.Add(("UI_Icon_Skewer" + kind + "_" + st, VisualPrefabs + "Item_Skewer" + kind + ".prefab", new Vector3(-40, 100, 0), "Skewer:" + st));
             return l;
         }
 

@@ -83,7 +83,7 @@ namespace Fener.UI
             RImg(root, "BulbInk", UIColors.Ink, new Vector2(26f, 26f), new Vector2(0f, 24f));
             bulb = RImg(root, "Bulb", UIColors.InkBlue, new Vector2(20f, 20f), new Vector2(0f, 27f));
             for (int i = 1; i < 5; i++) RImg(root, "Tick" + i, UIColors.A(UIColors.Ink, 0.8f), new Vector2(7f, 2f), new Vector2(13f, 43f + i * 22f));
-            var lgo = new GameObject("Label", typeof(RectTransform), typeof(Text));
+            var lgo = new GameObject("ColdGaugeLabel", typeof(RectTransform), typeof(Text));
             lgo.transform.SetParent(root, false);
             var lrt = (RectTransform)lgo.transform;
             lrt.anchorMin = lrt.anchorMax = new Vector2(0.5f, 0f); lrt.pivot = new Vector2(0.5f, 0f);

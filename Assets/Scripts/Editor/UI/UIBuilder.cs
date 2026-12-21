@@ -69,7 +69,7 @@ namespace Fener.EditorTools.UIBuild
         /// <summary>Dokular eksikse üretir (model ikonları -Graphics ister).</summary>
         public static void EnsureTextures()
         {
-            if (AssetDatabase.LoadAssetAtPath<Sprite>(UIGen.Folder + "/G_Paper.png") == null || AssetDatabase.LoadAssetAtPath<Sprite>(UIGen.Folder + "/G_Glow.png") == null)
+            if (AssetDatabase.LoadAssetAtPath<Sprite>(UIGen.Folder + "/UI_Panel_PaperSheet.png") == null || AssetDatabase.LoadAssetAtPath<Sprite>(UIGen.Folder + "/UI_Effect_Glow.png") == null)
                 UIGen.BuildAll(!Application.isBatchMode || SystemInfo.graphicsDeviceType != UnityEngine.Rendering.GraphicsDeviceType.Null);
             UIGen.KitIcons(); // [M2 UI] el çizimi kit ikonları (ucuz; her kurulumda tazelenir)
         }
@@ -104,26 +104,26 @@ namespace Fener.EditorTools.UIBuild
             EnsureFolder(PrefabFolder);
             var skin = AssetDatabase.LoadAssetAtPath<UISkin>(SkinPath);
             if (skin == null) { skin = ScriptableObject.CreateInstance<UISkin>(); AssetDatabase.CreateAsset(skin, SkinPath); }
-            skin.lantern = S("G_Icon_Lantern"); skin.flare = S("G_Icon_Flare"); skin.wrench = S("G_Icon_Wrench");
-            skin.keeper = S("G_Icon_Keeper");
-            skin.pickaxe = S("G_Icon_Pickaxe"); skin.axe = S("G_Icon_Axe"); // [M3]
+            skin.lantern = S("UI_Icon_Lantern"); skin.flare = S("UI_Icon_Flare"); skin.wrench = S("UI_Icon_Wrench");
+            skin.keeper = S("UI_Icon_Keeper");
+            skin.pickaxe = S("UI_Icon_Pickaxe"); skin.axe = S("UI_Icon_Axe"); // [M3]
             // [v0.13] şiş ikonları (UIGen.RenderSkewerIcons)
-            skin.skewerFish = new[] { S("G_Icon_SkewerFish_Raw"), S("G_Icon_SkewerFish_Cooked"), S("G_Icon_SkewerFish_Burnt") };
-            skin.skewerSucuk = new[] { S("G_Icon_SkewerSucuk_Raw"), S("G_Icon_SkewerSucuk_Cooked"), S("G_Icon_SkewerSucuk_Burnt") };
+            skin.skewerFish = new[] { S("UI_Icon_SkewerFish_Raw"), S("UI_Icon_SkewerFish_Cooked"), S("UI_Icon_SkewerFish_Burnt") };
+            skin.skewerSucuk = new[] { S("UI_Icon_SkewerSucuk_Raw"), S("UI_Icon_SkewerSucuk_Cooked"), S("UI_Icon_SkewerSucuk_Burnt") };
             // [CEP] envanter küçük eşya ikonları (UIGen.RenderPocketIconsBatch)
-            skin.canister = S("G_Icon_Canister"); skin.branch = S("G_Icon_Branch"); skin.log = S("G_Icon_Log"); skin.chestKey = S("G_Icon_ChestKey");
+            skin.canister = S("UI_Icon_Canister"); skin.branch = S("UI_Icon_Branch"); skin.log = S("UI_Icon_Log"); skin.chestKey = S("UI_Icon_ChestKey");
             {
                 var keys = new System.Collections.Generic.List<string>(); var icons = new System.Collections.Generic.List<Sprite>();
-                foreach (var d in UIGen.PocketIconDefs) { if (!d.sprite.StartsWith("G_Icon_Val_")) continue; keys.Add(d.key); icons.Add(S(d.sprite)); }
+                foreach (var d in UIGen.PocketIconDefs) { if (!d.sprite.StartsWith("UI_Icon_Val_")) continue; keys.Add(d.key); icons.Add(S(d.sprite)); }
                 skin.itemIconKeys = keys.ToArray(); skin.itemIcons = icons.ToArray();
             }
-            skin.hats = new Sprite[8]; for (int i = 0; i < 8; i++) skin.hats[i] = S("G_Icon_Hat" + i);
-            skin.upgrades = new[] { S("G_Icon_Barrel"), S("G_Icon_Lantern"), S("G_Icon_Flare"), S("G_Icon_Boots"), S("G_Icon_Gear"), S("G_Icon_Bird") };
-            skin.kitPipeline = S("G_Icon_KitPipe"); skin.kitCatapult = S("G_Icon_KitCatapult"); // [M2 UI]
-            skin.kitCrane = S("G_Icon_KitCrane"); skin.kitZipline = S("G_Icon_KitZipline"); skin.kitOiler = S("G_Icon_KitOiler"); // [M3 UI]
-            skin.kitAutoHorn = S("G_Icon_KitAutoHorn"); skin.kitGullHorn = S("G_Icon_KitGullHorn");
-            skin.kitGenerator = S("G_Icon_KitGenerator"); skin.kitFlareRamp = S("G_Icon_KitFlareRamp"); skin.kitRail = S("G_Icon_KitRail"); skin.kitSled = S("G_Icon_KitSled"); // [M4 UI]
-            skin.keycap = S("UI_Keycap"); skin.mouseLeft = S("G_MouseL"); skin.mouseRight = S("G_MouseR");
+            skin.hats = new Sprite[8]; for (int i = 0; i < 8; i++) skin.hats[i] = S("UI_Icon_Hat" + i);
+            skin.upgrades = new[] { S("UI_Icon_Barrel"), S("UI_Icon_Lantern"), S("UI_Icon_Flare"), S("UI_Icon_Boots"), S("UI_Icon_Gear"), S("UI_Icon_Bird") };
+            skin.kitPipeline = S("UI_Icon_KitPipe"); skin.kitCatapult = S("UI_Icon_KitCatapult"); // [M2 UI]
+            skin.kitCrane = S("UI_Icon_KitCrane"); skin.kitZipline = S("UI_Icon_KitZipline"); skin.kitOiler = S("UI_Icon_KitOiler"); // [M3 UI]
+            skin.kitAutoHorn = S("UI_Icon_KitAutoHorn"); skin.kitGullHorn = S("UI_Icon_KitGullHorn");
+            skin.kitGenerator = S("UI_Icon_KitGenerator"); skin.kitFlareRamp = S("UI_Icon_KitFlareRamp"); skin.kitRail = S("UI_Icon_KitRail"); skin.kitSled = S("UI_Icon_KitSled"); // [M4 UI]
+            skin.keycap = S("UI_Frame_Keycap"); skin.mouseLeft = S("UI_Icon_MouseLeft"); skin.mouseRight = S("UI_Icon_MouseRight");
             EditorUtility.SetDirty(skin);
             AssetDatabase.SaveAssets();
             return skin;
@@ -158,7 +158,7 @@ namespace Fener.EditorTools.UIBuild
             backdrop = null;
             if (backdropAlpha > 0f)
             {
-                backdrop = Img(r, "Backdrop", "G_White", UIColors.A(UIColors.Night, 0f), false, true);
+                backdrop = Img(r, "Backdrop", "UI_Shape_White", UIColors.A(UIColors.Night, 0f), false, true);
                 backdrop.rectTransform.Stretch(-200, -200, -200, -200);
             }
             return r;
@@ -181,7 +181,7 @@ namespace Fener.EditorTools.UIBuild
 
         static Image Divider(Transform parent, float x, float y, float w, float alpha = 0.5f)
         {
-            var d = Img(parent, "Divider", "G_Divider", UIColors.A(Ink, alpha), true);
+            var d = Img(parent, "Divider", "UI_Decor_Divider", UIColors.A(Ink, alpha), true);
             d.rectTransform.TL(x, y, w, 14f);
             return d;
         }
@@ -215,13 +215,13 @@ namespace Fener.EditorTools.UIBuild
             sheet.localScale = Vector3.one * 0.93f;
             mm.logbook = Panel(sheet, new Vector2(-1000f, -80f), -10f);
 
-            var ruled = Img(sheet, "Ruled", "G_Ruled", new Color(1, 1, 1, 0.85f));
+            var ruled = Img(sheet, "Ruled", "UI_Background_Ruled", new Color(1, 1, 1, 0.85f));
             ruled.type = Image.Type.Tiled;
             ruled.rectTransform.Stretch(30, 96, 24, 300);
-            var margin = Img(sheet, "Margin", "G_InkLineV", UIColors.A(Red, 0.5f));
+            var margin = Img(sheet, "Margin", "UI_Decor_InkLineVertical", UIColors.A(Red, 0.5f));
             margin.rectTransform.TL(104f, -22f, 6f, 836f);
 
-            var em = Img(sheet, "Emblem", "UI_Emblem_Navy", new Color(1, 1, 1, 0.9f));
+            var em = Img(sheet, "Emblem", "UI_Icon_EmblemNavy", new Color(1, 1, 1, 0.9f));
             em.rectTransform.TLc(120f, 126f, 178f, 178f).Rot(-8f);
             // Ad: büyük "BEACON / KEEPERS" (iki satır) + dile göre küçük alt başlık (TR "Fener Bekçileri", EN "Lighthouse Authority").
             var t1 = Txt(sheet, "TitleText", "BEACON", FontRole.Heading, 58, Ink, TextAnchor.LowerLeft, FontStyle.Bold);
@@ -236,7 +236,7 @@ namespace Fener.EditorTools.UIBuild
             sub.rectTransform.TL(222f, -194f, 400f, 44f); sub.Jitter(0.8f, 0.5f, 0.2f);
             Divider(sheet, 40f, -236f, 584f, 0.55f);
             // [A-LİSTESİ] oyuncu sayısı (defter başlığının altında, mürekkep kişi simgesiyle)
-            var crewIcon = Img(sheet, "CrewIcon", "G_Person", UIColors.A(Ink, 0.85f)); crewIcon.rectTransform.TL(222f, -250f, 24f, 24f);
+            var crewIcon = Img(sheet, "CrewIcon", "UI_Icon_Person", UIColors.A(Ink, 0.85f)); crewIcon.rectTransform.TL(222f, -250f, 24f, 24f);
             var crew = Txt(sheet, "CrewLine", UIStrings.MenuPlayers, FontRole.Typewriter, 17, Ink, TextAnchor.MiddleLeft, FontStyle.Bold);
             crew.rectTransform.TL(254f, -248f, 380f, 28f); crew.Jitter(0.8f, 0.5f, 0.2f, 14);
 
@@ -251,7 +251,7 @@ namespace Fener.EditorTools.UIBuild
             }
             mm.hostItem = items[0]; mm.joinItem = items[1]; mm.wardrobeItem = items[2]; mm.settingsItem = items[3]; mm.quitItem = items[4];
 
-            var sw = Img(sheet, "KeeperSwatch", "G_Swatch", PaperC);
+            var sw = Img(sheet, "KeeperSwatch", "UI_Shape_Swatch", PaperC);
             sw.rectTransform.TL(122f, -790f, 30f, 30f);
             mm.keeperSwatch = sw;
             var kl = Txt(sheet, "KeeperLine", UIStrings.F(UIStrings.MenuKeeperLine, "Bekçi"), FontRole.Typewriter, 18, Ink, TextAnchor.MiddleLeft, FontStyle.Bold);
@@ -270,7 +270,7 @@ namespace Fener.EditorTools.UIBuild
             var sheet = Sheet(root, name);
             sheet.At(new Vector2(0, 0.5f), new Vector2(0, 0.5f), 800f, 20f, w, h).Rot(rot);
             panel = Panel(sheet, new Vector2(120f, -1300f), 12f);
-            var clip = Img(sheet, "Clip", "G_Clip");
+            var clip = Img(sheet, "Clip", "UI_Decor_PaperClip");
             clip.rectTransform.TLc(74f, 6f, 46f, 124f).Rot(-9f);
             return sheet;
         }
@@ -287,7 +287,7 @@ namespace Fener.EditorTools.UIBuild
             var lead = Txt(sheet, "Lead", UIStrings.HostLead, FontRole.Body, 26, InkSoft, TextAnchor.MiddleLeft, FontStyle.Italic);
             lead.rectTransform.TL(50f, -108f, 450f, 44f);
             // [A-LİSTESİ] oyuncu sayısı (formun sağında, kişi simgesiyle)
-            var crewIcon = Img(sheet, "CrewIcon", "G_Person", UIColors.A(Ink, 0.85f)); crewIcon.rectTransform.TR(-198f, -118f, 24f, 24f);
+            var crewIcon = Img(sheet, "CrewIcon", "UI_Icon_Person", UIColors.A(Ink, 0.85f)); crewIcon.rectTransform.TR(-198f, -118f, 24f, 24f);
             var crew = Txt(sheet, "Crew", UIStrings.PlayersRange, FontRole.Typewriter, 18, Ink, TextAnchor.MiddleLeft, FontStyle.Bold);
             crew.rectTransform.TR(-36f, -114f, 156f, 32f);
             string[] labels = { UIStrings.HostRelay, UIStrings.HostSolo };
@@ -346,12 +346,12 @@ namespace Fener.EditorTools.UIBuild
             ce.boxes = new Text[6]; ce.marks = new Image[6];
             for (int i = 0; i < 6; i++)
             {
-                var b = Img(box, "Box" + i, "G_InkBox", UIColors.A(Ink, 0.8f));
+                var b = Img(box, "Box" + i, "UI_Frame_InkCheckbox", UIColors.A(Ink, 0.8f));
                 b.rectTransform.TL(i * 97f, 0f, 84f, 94f);
                 var l = Txt(box, "Letter" + i, "", FontRole.Typewriter, 56, Ink, TextAnchor.MiddleCenter, FontStyle.Bold);
                 l.rectTransform.TL(i * 97f, -2f, 84f, 94f); l.Jitter(2f, 1.5f, 0.15f, 31 + i);
                 ce.boxes[i] = l;
-                var mk = Img(box, "Mark" + i, "G_Bar", UIColors.A(Ink, 0.4f), true);
+                var mk = Img(box, "Mark" + i, "UI_Bar_Fill", UIColors.A(Ink, 0.4f), true);
                 mk.rectTransform.TL(i * 97f + 12f, -100f, 60f, 10f);
                 ce.marks[i] = mk;
             }
@@ -386,16 +386,16 @@ namespace Fener.EditorTools.UIBuild
             wp.closeButton = close;
 
             // kimlik kartı
-            var card = Sheet(sheet, "IdCard", "G_Paper", UIColors.PaperWarm, true, 0.55f);
+            var card = Sheet(sheet, "IdCard", "UI_Panel_PaperSheet", UIColors.PaperWarm, true, 0.55f);
             card.TL(40f, -118f, 440f, 680f).Rot(-1.4f);
-            var band = Img(card, "Band", "G_White", UIColors.A(UIColors.InkBlue, 0.92f));
+            var band = Img(card, "Band", "UI_Shape_White", UIColors.A(UIColors.InkBlue, 0.92f));
             band.rectTransform.TL(14f, -16f, 412f, 48f);
             var bt = Txt(band.transform, "Text", UIStrings.WardrobeCard, FontRole.Stamp, 20, UIColors.PaperWarm, TextAnchor.MiddleCenter, FontStyle.Bold);
             bt.rectTransform.Stretch(); bt.Spaced(3f);
             var photo = R(card, "Photo"); photo.TL(70f, -82f, 300f, 340f);
             var raw = R(photo, "Picture").Stretch(22, 22, 22, 22).gameObject.AddComponent<RawImage>();
             raw.color = new Color(1f, 0.95f, 0.86f, 1f); raw.raycastTarget = true;
-            var frame = Img(photo, "Frame", "G_PhotoFrame", Color.white, true);
+            var frame = Img(photo, "Frame", "UI_Frame_Photo", Color.white, true);
             frame.rectTransform.Stretch();
             var prev = raw.gameObject.AddComponent<WardrobePreview>();
             prev.target = raw;
@@ -403,7 +403,7 @@ namespace Fener.EditorTools.UIBuild
             prev.hatPrefabs = new GameObject[8];
             for (int i = 0; i < 8; i++) prev.hatPrefabs[i] = AssetDatabase.LoadAssetAtPath<GameObject>(Visual + "Hat_" + Fener.Visual.PlayerModelInfo.HatKeys[i] + ".prefab");
             wp.preview = prev;
-            var ring = Img(card, "StampRing", "UI_StampRing", new Color(1, 1, 1, 0.6f));
+            var ring = Img(card, "StampRing", "UI_Stamp_Ring", new Color(1, 1, 1, 0.6f));
             ring.rectTransform.TLc(340f, 404f, 150f, 150f).Rot(14f);
             var nl = Txt(card, "NameLabel", UIStrings.WardrobeName, FontRole.Typewriter, 14, Faded, TextAnchor.MiddleLeft);
             nl.rectTransform.TL(36f, -440f, 200f, 22f);
@@ -427,10 +427,10 @@ namespace Fener.EditorTools.UIBuild
             {
                 float x = 548f + (i % 4) * 104f, y = -166f - (i / 4) * 96f;
                 var r = R(sheet, "Swatch" + i); r.TL(x, y, 84f, 84f);
-                var hit = r.gameObject.AddComponent<Image>(); hit.sprite = S("G_White"); hit.color = new Color(1, 1, 1, 0); hit.raycastTarget = true;
+                var hit = r.gameObject.AddComponent<Image>(); hit.sprite = S("UI_Shape_White"); hit.color = new Color(1, 1, 1, 0); hit.raycastTarget = true;
                 var b = r.gameObject.AddComponent<Button>();
-                var paint = Img(r, "Paint", "G_Swatch", Color.white); paint.rectTransform.C(0, 0, 76f, 76f).Rot(i * 37f);
-                var rg = Img(r, "Ring", "G_InkRing", UIColors.A(Ink, 0.9f)); rg.rectTransform.C(0, 0, 104f, 104f);
+                var paint = Img(r, "Paint", "UI_Shape_Swatch", Color.white); paint.rectTransform.C(0, 0, 76f, 76f).Rot(i * 37f);
+                var rg = Img(r, "Ring", "UI_Decor_InkRing", UIColors.A(Ink, 0.9f)); rg.rectTransform.C(0, 0, 104f, 104f);
                 wp.swatches[i] = new SwatchButton { button = b, paint = paint, ring = rg };
             }
             // şapkalar
@@ -440,9 +440,9 @@ namespace Fener.EditorTools.UIBuild
             {
                 float x = 556f + (i % 3) * 122f, y = -410f - (i / 3) * 112f;
                 var r = R(sheet, "Hat" + i); r.TL(x, y, 104f, 100f);
-                var hit = r.gameObject.AddComponent<Image>(); hit.sprite = S("G_White"); hit.color = new Color(1, 1, 1, 0); hit.raycastTarget = true;
+                var hit = r.gameObject.AddComponent<Image>(); hit.sprite = S("UI_Shape_White"); hit.color = new Color(1, 1, 1, 0); hit.raycastTarget = true;
                 var b = r.gameObject.AddComponent<Button>();
-                var frameI = Img(r, "Frame", "G_InkBox", UIColors.A(Ink, 0.45f)); frameI.rectTransform.Stretch();
+                var frameI = Img(r, "Frame", "UI_Frame_InkCheckbox", UIColors.A(Ink, 0.45f)); frameI.rectTransform.Stretch();
                 Image icon = null;
                 if (i == 0)
                 {
@@ -451,9 +451,9 @@ namespace Fener.EditorTools.UIBuild
                 }
                 else
                 {
-                    icon = Img(r, "Icon", "G_Icon_Hat" + (i - 1), Color.white); icon.rectTransform.C(0, 2f, 92f, 92f); icon.preserveAspect = true;
+                    icon = Img(r, "Icon", "UI_Icon_Hat" + (i - 1), Color.white); icon.rectTransform.C(0, 2f, 92f, 92f); icon.preserveAspect = true;
                 }
-                var rg = Img(r, "Ring", "G_InkRing", UIColors.A(Red, 0.9f)); rg.rectTransform.C(0, 0, 124f, 124f);
+                var rg = Img(r, "Ring", "UI_Decor_InkRing", UIColors.A(Red, 0.9f)); rg.rectTransform.C(0, 0, 124f, 124f);
                 var lockS = Stamp(r, "Lock", UIStrings.WardrobeLocked, 116f, 36f, 15, UIColors.A(Red, 0.88f), -16f, out _, out _);
                 lockS.anchoredPosition = new Vector2(0, -6f);
                 wp.hats[i] = new HatButton { button = b, icon = icon, ring = rg, lockStamp = lockS };
@@ -480,7 +480,7 @@ namespace Fener.EditorTools.UIBuild
             {
                 var t = R(sheet, "Tab_" + i); t.TL(54f + i * 232f, 50f, 224f, 62f);
                 t.SetSiblingIndex(1);
-                var img = Img(t, "Tab", "G_Tab", Color.white, true, true); img.rectTransform.At(new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), 0, 0, 224f, 62f);
+                var img = Img(t, "Tab", "UI_Button_Tab", Color.white, true, true); img.rectTransform.At(new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), 0, 0, 224f, 62f);
                 var b = t.gameObject.AddComponent<Button>(); b.transition = Selectable.Transition.None; b.targetGraphic = img;
                 var nav = b.navigation; nav.mode = Navigation.Mode.None; b.navigation = nav;
                 var lbl = Txt(img.transform, "Label", UIStrings.Upper(tabNames[i]), FontRole.Typewriter, 19, Ink, TextAnchor.MiddleCenter, FontStyle.Bold);
@@ -536,9 +536,9 @@ namespace Fener.EditorTools.UIBuild
             Label(p3, UIStrings.SetMicThreshold, LX, Row(2)); sp.threshold = Slider(p3, "Threshold", CX, Row(2), 0.002f, 0.1f);
             var lvlLabel = Txt(p3, "LevelLabel", UIStrings.SetMicLevel, FontRole.Typewriter, 14, Faded, TextAnchor.MiddleRight);
             lvlLabel.rectTransform.TL(CX - 130f, Row(2) - 52f, 116f, 20f);
-            var lvlBack = Img(p3, "LevelBack", "G_Bar", UIColors.A(Ink, 0.15f), true);
+            var lvlBack = Img(p3, "LevelBack", "UI_Bar_Fill", UIColors.A(Ink, 0.15f), true);
             lvlBack.rectTransform.TL(CX + 16f, Row(2) - 56f, 416f, 12f);
-            var lvl = Img(p3, "Level", "G_Bar", UIColors.A(Ink, 0.55f));
+            var lvl = Img(p3, "Level", "UI_Bar_Fill", UIColors.A(Ink, 0.55f));
             lvl.rectTransform.TL(CX + 16f, Row(2) - 56f, 416f, 12f);
             Filled(lvl, Image.FillMethod.Horizontal, 0, 0.3f);
             sp.levelFill = lvl;
@@ -562,7 +562,7 @@ namespace Fener.EditorTools.UIBuild
         {
             var r = R(root, "Telegram").Stretch();
             var tg = r.gameObject.AddComponent<TelegramStrip>();
-            var strip = Img(r, "Strip", "G_Telegram", Color.white, true);
+            var strip = Img(r, "Strip", "UI_Panel_Telegram", Color.white, true);
             strip.rectTransform.BC(60f, 48f, 1120f, 62f).Rot(-0.6f);
             strip.Shadowed(new Color(0, 0, 0, 0.35f), 4f, -5f);
             var t = Txt(strip.transform, "Text", "", FontRole.Typewriter, 22, Ink, TextAnchor.MiddleLeft, FontStyle.Bold);
@@ -577,7 +577,7 @@ namespace Fener.EditorTools.UIBuild
         {
             var r = R(root, "TelegramHud").Stretch();
             var tg = r.gameObject.AddComponent<TelegramStrip>();
-            var strip = Img(r, "Strip", "G_Telegram", Color.white, true);
+            var strip = Img(r, "Strip", "UI_Panel_Telegram", Color.white, true);
             strip.rectTransform.TC(0f, -186f, 1060f, 54f).Rot(0.5f);
             strip.rectTransform.localScale = Vector3.one * 0.82f;
             strip.Shadowed(new Color(0, 0, 0, 0.35f), 4f, -5f);
@@ -590,7 +590,7 @@ namespace Fener.EditorTools.UIBuild
 
         static void BuildMenuNote(RectTransform root, MainMenuController mm)
         {
-            var sheet = Sheet(root, "MenuNote", "G_PaperTorn", null, true, 0.7f);
+            var sheet = Sheet(root, "MenuNote", "UI_Panel_PaperTorn", null, true, 0.7f);
             sheet.TR(-70f, -60f, 440f, 250f).Rot(3f);
             mm.menuNote = Panel(sheet, new Vector2(700f, 220f), 24f);
             Pin(sheet, 220f, 16f, 40f);
@@ -613,13 +613,13 @@ namespace Fener.EditorTools.UIBuild
             r.gameObject.AddComponent<GraphicRaycaster>();
             var lc = r.gameObject.AddComponent<LoadingCurtain>();
             lc.canvas = c;
-            var back = Img(r, "Backdrop", "G_White", UIColors.Night, false, true);
+            var back = Img(r, "Backdrop", "UI_Shape_White", UIColors.Night, false, true);
             back.rectTransform.Stretch(-300, -300, -300, -300);
             lc.backdrop = back;
             var slip = Sheet(r, "Slip");
             slip.C(0f, 0f, 1000f, 300f);
             lc.slip = slip;
-            var em = Img(slip, "Emblem", "UI_Emblem_Navy", Color.white);
+            var em = Img(slip, "Emblem", "UI_Icon_EmblemNavy", Color.white);
             em.rectTransform.TLc(160f, 150f, 210f, 210f).Rot(9f);
             lc.emblem = em.rectTransform;
             var msg = Txt(slip, "Message", UIStrings.LoadToIsland, FontRole.Typewriter, 36, Ink, TextAnchor.MiddleLeft, FontStyle.Bold);
@@ -673,7 +673,7 @@ namespace Fener.EditorTools.UIBuild
         static void BuildHud(RectTransform hudRoot, HudController hud)
         {
             // hayalet perdesi (en arkada)
-            var vig = Img(hudRoot, "GhostVignette", "G_Vignette", UIColors.A(UIColors.Ghost, 0f));
+            var vig = Img(hudRoot, "GhostVignette", "UI_Effect_Vignette", UIColors.A(UIColors.Ghost, 0f));
             vig.rectTransform.Stretch(-80, -80, -80, -80);
             vig.gameObject.SetActive(false);
             hud.ghost.vignette = vig;
@@ -722,23 +722,23 @@ namespace Fener.EditorTools.UIBuild
             var grp = w.gameObject.AddComponent<CanvasGroup>(); grp.interactable = false; grp.blocksRaycasts = false;
             const float D = 470f;
 
-            var sh = Img(w, "Shadow", "G_Disc", new Color(0.03f, 0.04f, 0.08f, 0.42f)); sh.rectTransform.C(9f, 18f, D + 6f, D + 6f);
+            var sh = Img(w, "Shadow", "UI_Shape_Disc", new Color(0.03f, 0.04f, 0.08f, 0.42f)); sh.rectTransform.C(9f, 18f, D + 6f, D + 6f);
             // mürekkep kenar: biraz büyük koyu disk (kartın kesik kenarı gibi), üstünde kâğıt disk
-            var edge = Img(w, "Edge", "G_Disc", UIColors.A(Ink, 0.85f)); edge.rectTransform.C(1f, 29f, D + 14f, D + 12f);
-            var face = Img(w, "Face", "G_Disc", UIColors.Paper); face.rectTransform.C(0f, 30f, D, D);
-            var inner = Img(face.transform, "InnerLine", "G_Disc", UIColors.A(UIColors.PaperShade, 0.55f)); inner.rectTransform.C(0f, 0f, D - 26f, D - 26f);
-            var inner2 = Img(face.transform, "InnerPaper", "G_Disc", UIColors.Paper); inner2.rectTransform.C(0f, 0f, D - 32f, D - 32f);
-            var wedge = Img(face.transform, "Wedge", "G_Disc", UIColors.A(UIColors.Kraft, 0f)); wedge.rectTransform.C(0f, 0f, D, D);
+            var edge = Img(w, "Edge", "UI_Shape_Disc", UIColors.A(Ink, 0.85f)); edge.rectTransform.C(1f, 29f, D + 14f, D + 12f);
+            var face = Img(w, "Face", "UI_Shape_Disc", UIColors.Paper); face.rectTransform.C(0f, 30f, D, D);
+            var inner = Img(face.transform, "InnerLine", "UI_Shape_Disc", UIColors.A(UIColors.PaperShade, 0.55f)); inner.rectTransform.C(0f, 0f, D - 26f, D - 26f);
+            var inner2 = Img(face.transform, "InnerPaper", "UI_Shape_Disc", UIColors.Paper); inner2.rectTransform.C(0f, 0f, D - 32f, D - 32f);
+            var wedge = Img(face.transform, "Wedge", "UI_Shape_Disc", UIColors.A(UIColors.Kraft, 0f)); wedge.rectTransform.C(0f, 0f, D, D);
             Filled(wedge, Image.FillMethod.Radial360, (int)Image.Origin360.Top, 1f / 6f); wedge.fillClockwise = true;
-            var hub = Img(face.transform, "Hub", "G_Disc", UIColors.A(UIColors.PaperShade, 0.75f)); hub.rectTransform.C(0f, 0f, 132f, 132f);
+            var hub = Img(face.transform, "Hub", "UI_Shape_Disc", UIColors.A(UIColors.PaperShade, 0.75f)); hub.rectTransform.C(0f, 0f, 132f, 132f);
 
             for (int i = 0; i < 6; i++)
             {
                 var arm = R(face.transform, "Arm" + i); arm.C(0f, 0f, 4f, 4f).Rot(-(i * 60f + 30f));
-                var ln = Img(arm, "Line", "G_InkLineV", UIColors.A(Ink, 0.5f));
+                var ln = Img(arm, "Line", "UI_Decor_InkLineVertical", UIColors.A(Ink, 0.5f));
                 ln.rectTransform.At(new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0f), (i % 2 == 0 ? 1f : -1f), 70f + (i % 3) * 2f, 6f, 154f - (i % 2) * 6f);
             }
-            var hr = Img(face.transform, "HubRing", "G_InkRing", UIColors.A(Ink, 0.7f)); hr.rectTransform.C(0f, 0f, 140f, 140f).Rot(-70f);
+            var hr = Img(face.transform, "HubRing", "UI_Decor_InkRing", UIColors.A(Ink, 0.7f)); hr.rectTransform.C(0f, 0f, 140f, 140f).Rot(-70f);
 
             string[] names = { Loc.T("ui.EmoWave"), Loc.T("ui.EmoPoint"), Loc.T("ui.EmoDance"), Loc.T("ui.EmoClap"), Loc.T("ui.EmoShrug"), Loc.T("ui.EmoSalute") };
             string[] keys = { "Z", "X", "C", "", "", "" };
@@ -748,7 +748,7 @@ namespace Fener.EditorTools.UIBuild
             {
                 float a = i * 60f * Mathf.Deg2Rad, r = 148f;
                 var s = R(face.transform, "Slice" + i); s.C(Mathf.Sin(a) * r, Mathf.Cos(a) * r, 170f, 90f).Rot(tilt[i]);
-                var circ = Img(s, "Circle", "G_InkCircle", UIColors.A(Red, 0.85f)); circ.rectTransform.C(0f, 3f, 168f, 74f).Rot(-tilt[i] * 1.5f);
+                var circ = Img(s, "Circle", "UI_Decor_InkCircle", UIColors.A(Red, 0.85f)); circ.rectTransform.C(0f, 3f, 168f, 74f).Rot(-tilt[i] * 1.5f);
                 Filled(circ, Image.FillMethod.Horizontal, 0, 0f); circ.enabled = false;
                 var lbl = Txt(s, "Label", names[i], FontRole.Hand, 25, InkSoft, TextAnchor.MiddleCenter, FontStyle.Bold);
                 lbl.rectTransform.C(0f, 6f, 176f, 44f);
@@ -761,15 +761,15 @@ namespace Fener.EditorTools.UIBuild
                 ew.slices[i] = new EmoteWheel.Slice { root = s, label = lbl, key = key, circle = circ };
             }
 
-            var needle = Img(face.transform, "Needle", "UI_GaugeNeedle"); needle.rectTransform.At(new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.125f), 0f, 0f, 20f, 82f);
+            var needle = Img(face.transform, "Needle", "UI_Gauge_Needle"); needle.rectTransform.At(new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.125f), 0f, 0f, 20f, 82f);
             needle.Shadowed(new Color(0, 0, 0, 0.3f), 2f, -3f);
-            var pin = Img(face.transform, "Pin", "G_Pin"); pin.rectTransform.C(1f, -1f, 26f, 26f);
+            var pin = Img(face.transform, "Pin", "UI_Decor_Pin"); pin.rectTransform.C(1f, -1f, 26f, 26f);
 
             Tape(w, 270f, 26f, 5f, 120f);
 
             // alt fiş: nasıl kullanılır
             var slip = R(w, "HintSlip"); slip.C(0f, -258f, 380f, 52f).Rot(1.8f);
-            var sp = Img(slip, "Paper", "G_PaperTorn", Color.white, true); sp.rectTransform.Stretch();
+            var sp = Img(slip, "Paper", "UI_Panel_PaperTorn", Color.white, true); sp.rectTransform.Stretch();
             sp.Shadowed(new Color(0.05f, 0.06f, 0.1f, 0.4f), 3f, -4f);
             var ht = Txt(slip, "Text", Loc.T("ui.EmoHint"), FontRole.Typewriter, 15, InkSoft, TextAnchor.MiddleCenter, FontStyle.Bold);
             ht.rectTransform.Stretch(14, 4, 14, 4);
@@ -782,21 +782,21 @@ namespace Fener.EditorTools.UIBuild
         {
             var g = R(main, "FuelGauge"); g.BL(14f, 10f, 250f, 300f); g.localScale = Vector3.one * 0.78f;
             var dial = R(g, "Dial"); dial.At(Vector2.zero, new Vector2(0.5f, 0.5f), 125f, 178f, 236f, 236f);
-            var face = Img(dial, "Face", "UI_GaugeDial"); face.rectTransform.Stretch();
+            var face = Img(dial, "Face", "UI_Gauge_Dial"); face.rectTransform.Stretch();
             face.Shadowed(new Color(0, 0, 0, 0.45f), 4f, -6f);
-            var danger = Img(dial, "Danger", "G_Disc", UIColors.A(Red, 0f)); danger.rectTransform.C(0, 0, 192f, 192f);
+            var danger = Img(dial, "Danger", "UI_Shape_Disc", UIColors.A(Red, 0f)); danger.rectTransform.C(0, 0, 192f, 192f);
             var e = Txt(dial, "Empty", UIStrings.GaugeEmpty, FontRole.Typewriter, 12, InkSoft, TextAnchor.MiddleCenter, FontStyle.Bold);
             e.rectTransform.C(-50f, -58f, 50f, 16f);
             var f = Txt(dial, "Full", UIStrings.GaugeFull, FontRole.Typewriter, 12, InkSoft, TextAnchor.MiddleCenter, FontStyle.Bold);
             f.rectTransform.C(50f, -58f, 50f, 16f);
             var pct = Txt(dial, "Percent", "%100", FontRole.Numbers, 20, UIColors.A(InkSoft, 0.85f), TextAnchor.MiddleCenter, FontStyle.Bold);
             pct.rectTransform.C(0f, 42f, 90f, 26f);
-            var glow = Img(dial, "LampGlow", "G_Glow", UIColors.A(UIColors.Warm, 0f)); glow.rectTransform.C(0f, -44f, 96f, 96f);
-            var lamp = Img(dial, "Lamp", "G_Lamp", UIColors.Warm); lamp.rectTransform.C(0f, -44f, 34f, 34f);
-            var needle = Img(dial, "Needle", "UI_GaugeNeedle"); needle.rectTransform.At(new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.125f), 0, 0, 24f, 96f);
+            var glow = Img(dial, "LampGlow", "UI_Effect_Glow", UIColors.A(UIColors.Warm, 0f)); glow.rectTransform.C(0f, -44f, 96f, 96f);
+            var lamp = Img(dial, "Lamp", "UI_Icon_Lamp", UIColors.Warm); lamp.rectTransform.C(0f, -44f, 34f, 34f);
+            var needle = Img(dial, "Needle", "UI_Gauge_Needle"); needle.rectTransform.At(new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.125f), 0, 0, 24f, 96f);
             needle.Shadowed(new Color(0, 0, 0, 0.3f), 2f, -3f);
-            var cap = Img(dial, "Cap", "G_Pin"); cap.rectTransform.C(1f, -1f, 30f, 30f);
-            var plate = Img(g, "Plate", "UI_BrassButton_Normal", Color.white, true);
+            var cap = Img(dial, "Cap", "UI_Decor_Pin"); cap.rectTransform.C(1f, -1f, 30f, 30f);
+            var plate = Img(g, "Plate", "UI_Button_BrassNormal", Color.white, true);
             plate.rectTransform.At(Vector2.zero, new Vector2(0.5f, 0f), 125f, 6f, 176f, 48f);
             plate.Shadowed(new Color(0, 0, 0, 0.4f), 3f, -4f);
             var pt = Txt(plate.transform, "Text", UIStrings.Fuel, FontRole.Stamp, 21, UIColors.BrassInk, TextAnchor.MiddleCenter, FontStyle.Bold);
@@ -808,19 +808,19 @@ namespace Fener.EditorTools.UIBuild
         static void BuildVoice(RectTransform main, HudController hud)
         {
             var v = R(main, "Voice"); v.BL(214f, 14f, 300f, 48f); v.localScale = Vector3.one * 0.85f;
-            var mic = Img(v, "Mic", "G_Mic", UIColors.Paper); mic.rectTransform.At(new Vector2(0, 0.5f), new Vector2(0.5f, 0.5f), 18f, 0f, 34f, 34f);
+            var mic = Img(v, "Mic", "UI_Icon_Mic", UIColors.Paper); mic.rectTransform.At(new Vector2(0, 0.5f), new Vector2(0.5f, 0.5f), 18f, 0f, 34f, 34f);
             mic.Shadowed(new Color(0, 0, 0, 0.6f), 1.5f, -2f);
-            var slash = Img(v, "Slash", "G_White", Red); slash.rectTransform.At(new Vector2(0, 0.5f), new Vector2(0.5f, 0.5f), 18f, 0f, 42f, 4f).Rot(45f);
+            var slash = Img(v, "Slash", "UI_Shape_White", Red); slash.rectTransform.At(new Vector2(0, 0.5f), new Vector2(0.5f, 0.5f), 18f, 0f, 42f, 4f).Rot(45f);
             slash.gameObject.SetActive(false);
             hud.voice.levels = new Image[5];
             for (int i = 0; i < 5; i++)
             {
-                var b = Img(v, "Level" + i, "G_White", UIColors.A(UIColors.Paper, 0.25f));
+                var b = Img(v, "Level" + i, "UI_Shape_White", UIColors.A(UIColors.Paper, 0.25f));
                 b.rectTransform.At(new Vector2(0, 0.5f), new Vector2(0.5f, 0.5f), 46f + i * 10f, 0f, 6f, 10f + i * 4f);
                 hud.voice.levels[i] = b;
             }
             var key = R(v, "PttKey"); key.At(new Vector2(0, 0.5f), new Vector2(0.5f, 0.5f), 116f, 0f, 34f, 34f);
-            var kc = Img(key, "Cap", "UI_Keycap", Color.white, true); kc.rectTransform.Stretch();
+            var kc = Img(key, "Cap", "UI_Frame_Keycap", Color.white, true); kc.rectTransform.Stretch();
             var kt = Txt(key, "Key", "V", FontRole.Numbers, 18, Ink, TextAnchor.MiddleCenter, FontStyle.Bold); kt.rectTransform.Stretch(0, 2, 0, 0);
             var st = Txt(v, "Status", UIStrings.MicPtt, FontRole.Numbers, 16, UIColors.Paper, TextAnchor.MiddleLeft);
             st.rectTransform.At(new Vector2(0, 0.5f), new Vector2(0, 0.5f), 142f, 0f, 200f, 30f);
@@ -831,35 +831,35 @@ namespace Fener.EditorTools.UIBuild
         static void BuildWatch(RectTransform main, HudController hud)
         {
             var w = R(main, "Watch"); w.TR(-12f, -8f, 210f, 210f); w.localScale = Vector3.one * 0.74f;
-            var face = Img(w, "Face", "UI_PocketWatch"); face.rectTransform.Stretch();
+            var face = Img(w, "Face", "UI_Gauge_PocketWatch"); face.rectTransform.Stretch();
             face.Shadowed(new Color(0, 0, 0, 0.45f), 4f, -6f);
             var hands = R(w, "Hands"); hands.At(new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), 0f, (120f / 256f - 0.5f) * 210f, 10f, 10f);
-            var hh = Img(hands, "Hour", "UI_WatchHandHour"); hh.rectTransform.At(new Vector2(0.5f, 0.5f), new Vector2(0.5f, 12f / 112f), 0, 0, 20f, 92f);
-            var mh = Img(hands, "Minute", "UI_WatchHandMinute"); mh.rectTransform.At(new Vector2(0.5f, 0.5f), new Vector2(0.5f, 12f / 112f), 0, 0, 18f, 92f);
-            var cap = Img(hands, "Cap", "G_Pin"); cap.rectTransform.C(0, 0, 18f, 18f);
+            var hh = Img(hands, "Hour", "UI_Gauge_WatchHandHour"); hh.rectTransform.At(new Vector2(0.5f, 0.5f), new Vector2(0.5f, 12f / 112f), 0, 0, 20f, 92f);
+            var mh = Img(hands, "Minute", "UI_Gauge_WatchHandMinute"); mh.rectTransform.At(new Vector2(0.5f, 0.5f), new Vector2(0.5f, 12f / 112f), 0, 0, 18f, 92f);
+            var cap = Img(hands, "Cap", "UI_Decor_Pin"); cap.rectTransform.C(0, 0, 18f, 18f);
             hud.watch.root = w; hud.watch.hourHand = hh.rectTransform; hud.watch.minuteHand = mh.rectTransform;
         }
 
         static void BuildSlip(RectTransform main, HudController hud)
         {
             var s = R(main, "QuotaSlip"); s.TR(-30f, -170f, 336f, 134f).Rot(-2.4f); s.localScale = Vector3.one * 0.8f;
-            var sh = Img(s, "Shadow", "G_Shadow", new Color(1, 1, 1, 0.7f), true); sh.rectTransform.Stretch(-22, -32, -32, -18);
-            var p = Img(s, "Paper", "G_PaperTorn", Color.white, true); p.rectTransform.Stretch();
-            var clip = Img(s, "Clip", "G_Clip"); clip.rectTransform.TLc(30f, 6f, 30f, 82f).Rot(14f);
+            var sh = Img(s, "Shadow", "UI_Effect_Shadow", new Color(1, 1, 1, 0.7f), true); sh.rectTransform.Stretch(-22, -32, -32, -18);
+            var p = Img(s, "Paper", "UI_Panel_PaperTorn", Color.white, true); p.rectTransform.Stretch();
+            var clip = Img(s, "Clip", "UI_Decor_PaperClip"); clip.rectTransform.TLc(30f, 6f, 30f, 82f).Rot(14f);
             var n = Txt(s, "Night", "1. GECE", FontRole.Typewriter, 15, InkSoft, TextAnchor.MiddleLeft, FontStyle.Bold);
             n.rectTransform.TL(52f, -12f, 270f, 24f); n.Spaced(1f);
             var m = Txt(s, "Main", UIStrings.F(UIStrings.QuotaLine, 0, 150), FontRole.Typewriter, 19, Ink, TextAnchor.MiddleLeft, FontStyle.Bold);
             m.rectTransform.At(new Vector2(0, 1), new Vector2(0, 0.5f), 26f, -56f, 300f, 30f); m.Jitter(1f, 0.7f, 0.2f, 41);
-            var pb = Img(s, "ProgressBack", "G_Bar", UIColors.A(Ink, 0.13f), true); pb.rectTransform.TL(26f, -76f, 280f, 8f);
-            var pr = Img(s, "Progress", "G_Bar", UIColors.A(Ink, 0.75f)); pr.rectTransform.TL(26f, -76f, 280f, 8f);
+            var pb = Img(s, "ProgressBack", "UI_Bar_Fill", UIColors.A(Ink, 0.13f), true); pb.rectTransform.TL(26f, -76f, 280f, 8f);
+            var pr = Img(s, "Progress", "UI_Bar_Fill", UIColors.A(Ink, 0.75f)); pr.rectTransform.TL(26f, -76f, 280f, 8f);
             Filled(pr, Image.FillMethod.Horizontal, 0, 0.4f);
             var sl = Txt(s, "StrikesLabel", UIStrings.Upper(UIStrings.StrikesLabel), FontRole.Typewriter, 14, InkSoft, TextAnchor.MiddleLeft, FontStyle.Bold);
             sl.rectTransform.TL(26f, -94f, 80f, 26f);
             hud.slip.strikeMarks = new Image[3];
             for (int i = 0; i < 3; i++)
             {
-                var bx = Img(s, "Box" + i, "G_InkBox", UIColors.A(Ink, 0.65f)); bx.rectTransform.TL(98f + i * 34f, -94f, 26f, 26f);
-                var x = Img(s, "X" + i, "G_InkX", UIColors.A(Red, 0.95f)); x.rectTransform.TL(93f + i * 34f, -88f, 36f, 36f).Rot(i * 9f - 6f);
+                var bx = Img(s, "Box" + i, "UI_Frame_InkCheckbox", UIColors.A(Ink, 0.65f)); bx.rectTransform.TL(98f + i * 34f, -94f, 26f, 26f);
+                var x = Img(s, "X" + i, "UI_Icon_InkCross", UIColors.A(Red, 0.95f)); x.rectTransform.TL(93f + i * 34f, -88f, 36f, 36f).Rot(i * 9f - 6f);
                 hud.slip.strikeMarks[i] = x;
             }
             var ds = Stamp(s, "DoneStamp", UIStrings.Upper(UIStrings.QuotaDone), 176f, 48f, 17, UIColors.A(Red, 0.9f), -11f, out _, out var dt);
@@ -874,8 +874,8 @@ namespace Fener.EditorTools.UIBuild
         {
             var s = R(main, "StationTag"); s.TR(-36f, -282f, 384f, 46f).Rot(1.4f); s.localScale = Vector3.one * 0.85f; // [M3 UI] 344 → 384: "Martı düdüğü 1/2" ikinci sütuna sığsın
             var grp = s.gameObject.AddComponent<CanvasGroup>(); grp.interactable = false; grp.blocksRaycasts = false;
-            var sh = Img(s, "Shadow", "G_Shadow", new Color(1, 1, 1, 0.55f), true); sh.rectTransform.Stretch(-18, -26, -26, -14);
-            var p = Img(s, "Paper", "G_PaperTorn", new Color(0.95f, 0.9f, 0.79f, 1f), true); p.rectTransform.Stretch();
+            var sh = Img(s, "Shadow", "UI_Effect_Shadow", new Color(1, 1, 1, 0.55f), true); sh.rectTransform.Stretch(-18, -26, -26, -14);
+            var p = Img(s, "Paper", "UI_Panel_PaperTorn", new Color(0.95f, 0.9f, 0.79f, 1f), true); p.rectTransform.Stretch();
             Pin(s, 364f, 10f, 26f);
             var t = Txt(s, "Title", Loc.F("st.hudShort", 0, 7), FontRole.Typewriter, 16, InkSoft, TextAnchor.MiddleLeft, FontStyle.Bold);
             t.rectTransform.TL(18f, -11f, 290f, 24f); t.Spaced(0.6f);
@@ -884,21 +884,21 @@ namespace Fener.EditorTools.UIBuild
             for (int i = 0; i < n; i++)
             {
                 float x = 162f + i * 16.5f;
-                var b = Img(s, "Mini" + i, "G_InkBox", UIColors.A(Ink, 0.9f)); b.rectTransform.At(new Vector2(0, 1), new Vector2(0.5f, 0.5f), x, -23f, 13f, 13f);
-                var mk = Img(s, "MiniMark" + i, "G_Disc", Ink); mk.rectTransform.At(new Vector2(0, 1), new Vector2(0.5f, 0.5f), x, -23f, 16f, 16f);
+                var b = Img(s, "Mini" + i, "UI_Frame_InkCheckbox", UIColors.A(Ink, 0.9f)); b.rectTransform.At(new Vector2(0, 1), new Vector2(0.5f, 0.5f), x, -23f, 13f, 13f);
+                var mk = Img(s, "MiniMark" + i, "UI_Shape_Disc", Ink); mk.rectTransform.At(new Vector2(0, 1), new Vector2(0.5f, 0.5f), x, -23f, 16f, 16f);
                 hud.stationTag.miniBoxes[i] = b; hud.stationTag.miniMarks[i] = mk;
             }
-            hud.stationTag.markPartial = S("G_Disc"); hud.stationTag.markDone = S("G_InkTick");
+            hud.stationTag.markPartial = S("UI_Shape_Disc"); hud.stationTag.markDone = S("UI_Icon_InkTick");
             hud.stationTag.boxes = new Image[n]; hud.stationTag.ticks = new Image[n]; hud.stationTag.labels = new Text[n]; hud.stationTag.highlights = new Image[n];
             for (int i = 0; i < n; i++)
             {
                 float x = 18f + (i % 2) * 178f, y = -38f - (i / 2) * 26f;
-                var hl = Img(s, "Highlight" + i, "G_Underline", UIColors.A(UIColors.Warm, 0f));
+                var hl = Img(s, "Highlight" + i, "UI_Decor_Underline", UIColors.A(UIColors.Warm, 0f));
                 hl.type = Image.Type.Filled; hl.fillMethod = Image.FillMethod.Horizontal; hl.fillOrigin = 0; hl.fillAmount = 1f; hl.raycastTarget = false;
                 hl.rectTransform.At(new Vector2(0, 1), new Vector2(0f, 0.5f), x + 16f, y - 14f, 120f, 40f);
                 hl.gameObject.SetActive(false);
-                var b = Img(s, "Box" + i, "G_InkBox", UIColors.A(Ink, 0.8f)); b.rectTransform.TL(x, y - 5f, 16f, 16f);
-                var tk = Img(s, "Tick" + i, "G_InkTick", UIColors.GoodInk); tk.rectTransform.TL(x - 2f, y + 1f, 22f, 22f).Rot(-4f);
+                var b = Img(s, "Box" + i, "UI_Frame_InkCheckbox", UIColors.A(Ink, 0.8f)); b.rectTransform.TL(x, y - 5f, 16f, 16f);
+                var tk = Img(s, "Tick" + i, "UI_Icon_InkTick", UIColors.GoodInk); tk.rectTransform.TL(x - 2f, y + 1f, 22f, 22f).Rot(-4f);
                 var l = Txt(s, "Label" + i, "", FontRole.Hand, 17, Ink, TextAnchor.MiddleLeft, FontStyle.Bold);
                 l.rectTransform.TL(x + 21f, y, 156f, 26f);
                 hud.stationTag.boxes[i] = b; hud.stationTag.ticks[i] = tk; hud.stationTag.labels[i] = l; hud.stationTag.highlights[i] = hl;
@@ -914,18 +914,18 @@ namespace Fener.EditorTools.UIBuild
         {
             var g = R(main, "InstallGauge"); g.C(0f, -228f, 460f, 112f).Rot(-0.8f); g.localScale = Vector3.one * 0.9f;
             var grp = g.gameObject.AddComponent<CanvasGroup>(); grp.interactable = false; grp.blocksRaycasts = false;
-            var p = Img(g, "Paper", "G_Paper", Color.white, true); p.rectTransform.Stretch();
+            var p = Img(g, "Paper", "UI_Panel_PaperSheet", Color.white, true); p.rectTransform.Stretch();
             p.Shadowed(new Color(0.05f, 0.06f, 0.1f, 0.35f), 2f, -3f);
             Vector2 tl = new Vector2(0, 1), lm = new Vector2(0f, 0.5f);
             var lb = Txt(g, "Label", "", FontRole.Typewriter, 19, Ink, TextAnchor.MiddleLeft, FontStyle.Bold); lb.rectTransform.TL(20f, -8f, 300f, 28f);
             var val = Txt(g, "Value", "", FontRole.Numbers, 22, Ink, TextAnchor.MiddleRight, FontStyle.Bold); val.rectTransform.TR(-20f, -6f, 140f, 30f);
             const float bx = 40f, by = -52f, bw = 380f;
-            var back = Img(g, "BarBack", "G_Bar", UIColors.A(Ink, 0.2f), true); back.rectTransform.At(tl, lm, bx, by, bw, 13f);
-            var fill = Img(g, "BarFill", "G_Bar", UIColors.A(Ink, 0.75f)); fill.rectTransform.At(tl, lm, bx, by, bw, 13f);
+            var back = Img(g, "BarBack", "UI_Bar_Fill", UIColors.A(Ink, 0.2f), true); back.rectTransform.At(tl, lm, bx, by, bw, 13f);
+            var fill = Img(g, "BarFill", "UI_Bar_Fill", UIColors.A(Ink, 0.75f)); fill.rectTransform.At(tl, lm, bx, by, bw, 13f);
             Filled(fill, Image.FillMethod.Horizontal, 0, 0.5f);
-            var e0 = Img(g, "End0", "G_InkLineV", UIColors.A(Ink, 0.8f)); e0.rectTransform.At(tl, new Vector2(0.5f, 0.5f), bx, by, 8f, 20f);
-            var e1 = Img(g, "End1", "G_InkLineV", UIColors.A(Ink, 0.8f)); e1.rectTransform.At(tl, new Vector2(0.5f, 0.5f), bx + bw, by, 8f, 20f);
-            var th = Img(g, "Threshold", "G_InkLineV", UIColors.A(Red, 1f)); th.rectTransform.At(tl, new Vector2(0.5f, 0.5f), bx, by - 1f, 12f, 28f).Rot(4f);
+            var e0 = Img(g, "End0", "UI_Decor_InkLineVertical", UIColors.A(Ink, 0.8f)); e0.rectTransform.At(tl, new Vector2(0.5f, 0.5f), bx, by, 8f, 20f);
+            var e1 = Img(g, "End1", "UI_Decor_InkLineVertical", UIColors.A(Ink, 0.8f)); e1.rectTransform.At(tl, new Vector2(0.5f, 0.5f), bx + bw, by, 8f, 20f);
+            var th = Img(g, "Threshold", "UI_Decor_InkLineVertical", UIColors.A(Red, 1f)); th.rectTransform.At(tl, new Vector2(0.5f, 0.5f), bx, by - 1f, 12f, 28f).Rot(4f);
             var lo = Txt(g, "Low", "", FontRole.Typewriter, 12, Faded, TextAnchor.MiddleLeft, FontStyle.Bold); lo.rectTransform.TL(bx - 6f, by - 10f, 160f, 18f);
             var hi = Txt(g, "High", "", FontRole.Typewriter, 12, Faded, TextAnchor.MiddleRight, FontStyle.Bold); hi.rectTransform.TL(bx + bw - 154f, by - 10f, 160f, 18f);
             var hint = Txt(g, "Hint", "", FontRole.Hand, 17, InkSoft, TextAnchor.MiddleCenter); hint.rectTransform.TL(10f, -82f, 440f, 24f);
@@ -939,15 +939,15 @@ namespace Fener.EditorTools.UIBuild
         {
             var g = R(main, "ColdGauge"); g.At(new Vector2(1f, 0.5f), new Vector2(1f, 0.5f), -30f, -30f, 66f, 196f).Rot(-1.2f);
             var grp = g.gameObject.AddComponent<CanvasGroup>(); grp.alpha = 0f; grp.interactable = false; grp.blocksRaycasts = false;
-            var sh = Img(g, "Shadow", "G_Shadow", new Color(1, 1, 1, 0.5f), true); sh.rectTransform.Stretch(-16, -22, -22, -12);
-            var p = Img(g, "Paper", "G_PaperTorn", new Color(0.95f, 0.9f, 0.79f, 1f), true); p.rectTransform.Stretch();
+            var sh = Img(g, "Shadow", "UI_Effect_Shadow", new Color(1, 1, 1, 0.5f), true); sh.rectTransform.Stretch(-16, -22, -22, -12);
+            var p = Img(g, "Paper", "UI_Panel_PaperTorn", new Color(0.95f, 0.9f, 0.79f, 1f), true); p.rectTransform.Stretch();
             Pin(g, 33f, 6f, 22f);
             Vector2 b = new Vector2(0.5f, 0f);
             var tubeInk = Img(g, "TubeInk", null, Ink); tubeInk.rectTransform.At(b, b, 0f, 46f, 16f, 122f);
             var tubeIn = Img(g, "TubeIn", null, UIColors.PaperShade); tubeIn.rectTransform.At(b, b, 0f, 49f, 10f, 116f);
             var fill = Img(g, "Fill", null, UIColors.InkBlue); fill.rectTransform.At(b, b, 0f, 49f, 10f, 0f);
-            var bulbInk = Img(g, "BulbInk", "G_Disc", Ink); bulbInk.rectTransform.At(b, b, 0f, 28f, 28f, 28f);
-            var bulb = Img(g, "Bulb", "G_Disc", UIColors.InkBlue); bulb.rectTransform.At(b, b, 0f, 31.5f, 21f, 21f);
+            var bulbInk = Img(g, "BulbInk", "UI_Shape_Disc", Ink); bulbInk.rectTransform.At(b, b, 0f, 28f, 28f, 28f);
+            var bulb = Img(g, "Bulb", "UI_Shape_Disc", UIColors.InkBlue); bulb.rectTransform.At(b, b, 0f, 31.5f, 21f, 21f);
             for (int i = 1; i < 5; i++) { var tk = Img(g, "Tick" + i, null, UIColors.A(Ink, 0.8f)); tk.rectTransform.At(b, b, 13f, 49f + i * 23f, 8f, 2f); }
             var lbl = Txt(g, "Label", Loc.T("cold.hud"), FontRole.Hand, 17, Ink, TextAnchor.MiddleCenter, FontStyle.Bold);
             lbl.rectTransform.At(b, b, 0f, 5f, 74f, 22f); lbl.horizontalOverflow = HorizontalWrapMode.Overflow;
@@ -960,27 +960,27 @@ namespace Fener.EditorTools.UIBuild
         {
             var g = R(main, "CatapultGauge"); g.C(0f, -218f, 460f, 86f).Rot(-0.8f); g.localScale = Vector3.one * 0.9f;
             var grp = g.gameObject.AddComponent<CanvasGroup>(); grp.interactable = false; grp.blocksRaycasts = false;
-            var p = Img(g, "Paper", "G_Paper", Color.white, true); p.rectTransform.Stretch();
+            var p = Img(g, "Paper", "UI_Panel_PaperSheet", Color.white, true); p.rectTransform.Stretch();
             p.Shadowed(new Color(0.05f, 0.06f, 0.1f, 0.35f), 2f, -3f);
             Vector2 tl = new Vector2(0, 1), mid5 = new Vector2(0.5f, 0.5f);
             var at = Txt(g, "Aim", "", FontRole.Typewriter, 19, Ink, TextAnchor.MiddleLeft, FontStyle.Bold); at.rectTransform.TL(20f, -8f, 210f, 28f);
             // nişan cetveli: ince mürekkep çizgi, orta çentik (= tam ağa), ±kademe çentikleri, kırmızı kalem işareti
             const float cx = 118f, cy = -58f;
-            var track = Img(g, "AimTrack", "G_Bar", UIColors.A(Ink, 0.6f), true); track.rectTransform.At(tl, mid5, cx, cy, 176f, 7f);
-            var midN = Img(g, "AimCenter", "G_InkLineV", UIColors.A(Ink, 0.95f)); midN.rectTransform.At(tl, mid5, cx, cy, 12f, 28f);
-            for (int i = -2; i <= 2; i++) { if (i == 0) continue; var tk = Img(g, "AimTick" + i, "G_InkLineV", UIColors.A(Ink, 0.7f)); tk.rectTransform.At(tl, mid5, cx + i * 40f, cy, 9f, 16f); }
-            var mark = Img(g, "AimMarker", "G_InkLineV", UIColors.A(Red, 1f)); mark.rectTransform.At(tl, mid5, cx, cy - 1f, 16f, 38f).Rot(4f);
-            var v = Img(g, "Split", "G_InkLineV", UIColors.A(Ink, 0.3f)); v.rectTransform.At(tl, mid5, 240f, -43f, 4f, 66f);
+            var track = Img(g, "AimTrack", "UI_Bar_Fill", UIColors.A(Ink, 0.6f), true); track.rectTransform.At(tl, mid5, cx, cy, 176f, 7f);
+            var midN = Img(g, "AimCenter", "UI_Decor_InkLineVertical", UIColors.A(Ink, 0.95f)); midN.rectTransform.At(tl, mid5, cx, cy, 12f, 28f);
+            for (int i = -2; i <= 2; i++) { if (i == 0) continue; var tk = Img(g, "AimTick" + i, "UI_Decor_InkLineVertical", UIColors.A(Ink, 0.7f)); tk.rectTransform.At(tl, mid5, cx + i * 40f, cy, 9f, 16f); }
+            var mark = Img(g, "AimMarker", "UI_Decor_InkLineVertical", UIColors.A(Red, 1f)); mark.rectTransform.At(tl, mid5, cx, cy - 1f, 16f, 38f).Rot(4f);
+            var v = Img(g, "Split", "UI_Decor_InkLineVertical", UIColors.A(Ink, 0.3f)); v.rectTransform.At(tl, mid5, 240f, -43f, 4f, 66f);
             var pt = Txt(g, "Tension", "", FontRole.Typewriter, 19, Ink, TextAnchor.MiddleLeft, FontStyle.Bold); pt.rectTransform.TL(258f, -8f, 196f, 28f);
             hud.catapultGauge.pips = new Image[5];
             for (int i = 0; i < 5; i++)
             {
-                var pip = Img(g, "Pip" + i, "G_InkRing", UIColors.A(Ink, 0.7f)); pip.rectTransform.At(tl, mid5, 274f + i * 34f, cy, 24f, 24f).Rot(i * 37f);
+                var pip = Img(g, "Pip" + i, "UI_Decor_InkRing", UIColors.A(Ink, 0.7f)); pip.rectTransform.At(tl, mid5, 274f + i * 34f, cy, 24f, 24f).Rot(i * 37f);
                 hud.catapultGauge.pips[i] = pip;
             }
             hud.catapultGauge.root = g; hud.catapultGauge.group = grp; hud.catapultGauge.aimText = at; hud.catapultGauge.powerText = pt;
             hud.catapultGauge.aimMarker = mark.rectTransform; hud.catapultGauge.aimHalfWidth = 84f;
-            hud.catapultGauge.pipFull = S("G_Disc"); hud.catapultGauge.pipEmpty = S("G_InkRing");
+            hud.catapultGauge.pipFull = S("UI_Shape_Disc"); hud.catapultGauge.pipEmpty = S("UI_Decor_InkRing");
             g.gameObject.SetActive(false);
         }
 
@@ -988,19 +988,19 @@ namespace Fener.EditorTools.UIBuild
         {
             // [A-LİSTESİ] okunurluk: ölçek 0.82→0.9, satırlar 19→23 punto kalın, tam koyu mürekkep; yeni hedefe fosforlu kalem vurgusu
             var o = R(main, "Objectives"); o.TL(12f, -10f, 520f, 200f).Rot(0.8f); o.localScale = Vector3.one * 0.9f;
-            var paper = Img(o, "Paper", "G_PaperTorn", Color.white, true);
+            var paper = Img(o, "Paper", "UI_Panel_PaperTorn", Color.white, true);
             paper.rectTransform.At(new Vector2(0, 1), new Vector2(0, 1), 0, 0, 520f, 200f);
             paper.Shadowed(new Color(0.05f, 0.06f, 0.1f, 0.4f), 5f, -7f);
             Tape(o, 262f, 2f, -3f, 150f);
             var title = Txt(o, "Title", UIStrings.ObjTitle, FontRole.Hand, 22, Red, TextAnchor.MiddleLeft);
             title.rectTransform.TL(40f, -12f, 300f, 40f);
-            var ul = Img(o, "TitleLine", "G_Underline", UIColors.A(Red, 0.55f)); ul.rectTransform.TL(34f, -48f, 180f, 12f);
+            var ul = Img(o, "TitleLine", "UI_Decor_Underline", UIColors.A(Red, 0.55f)); ul.rectTransform.TL(34f, -48f, 180f, 12f);
             hud.objectives.titleLine = ul; hud.objectives.compactMaxChars = 40;
             hud.objectives.lines = new Text[3]; hud.objectives.bullets = new Image[3]; hud.objectives.highlights = new Image[3];
             for (int i = 0; i < 3; i++)
             {
                 // Fosforlu kalem darbesi (yazının ARKASINDA kalsın diye önce oluşturulur)
-                var hl = Img(o, "Highlight" + i, "G_Underline", UIColors.A(UIColors.Warm, 0f));
+                var hl = Img(o, "Highlight" + i, "UI_Decor_Underline", UIColors.A(UIColors.Warm, 0f));
                 hl.type = Image.Type.Filled; hl.fillMethod = Image.FillMethod.Horizontal; hl.fillOrigin = 0; hl.fillAmount = 1f;
                 hl.raycastTarget = false;
                 hl.rectTransform.At(new Vector2(0, 1), new Vector2(0f, 0.5f), 58f, -80f - i * 48f, 430f, 40f);
@@ -1012,12 +1012,12 @@ namespace Fener.EditorTools.UIBuild
                 var l = Txt(o, "Line" + i, "", FontRole.Hand, 23, Ink, TextAnchor.UpperLeft, FontStyle.Bold, true, 0.92f);
                 l.rectTransform.TL(70f, -62f - i * 48f, 420f, 44f);
                 hud.objectives.lines[i] = l;
-                var b = Img(o, "Bullet" + i, "G_InkBox", UIColors.A(Ink, 0.75f));
+                var b = Img(o, "Bullet" + i, "UI_Frame_InkCheckbox", UIColors.A(Ink, 0.75f));
                 b.rectTransform.At(new Vector2(0, 1), new Vector2(0.5f, 0.5f), 48f, -78f - i * 48f, 24f, 24f);
                 hud.objectives.bullets[i] = b;
             }
             hud.objectives.root = o; hud.objectives.paper = paper.rectTransform; hud.objectives.title = title;
-            hud.objectives.bulletInfo = S("G_InkBox"); hud.objectives.bulletDanger = S("G_InkBox"); hud.objectives.bulletDone = S("G_InkTick");
+            hud.objectives.bulletInfo = S("UI_Frame_InkCheckbox"); hud.objectives.bulletDanger = S("UI_Frame_InkCheckbox"); hud.objectives.bulletDone = S("UI_Icon_InkTick");
         }
 
         // [POLISH] İlk gece rehberi: yapılacaklar notunun altında daktilo başlıklı talimat fişi.
@@ -1025,14 +1025,14 @@ namespace Fener.EditorTools.UIBuild
         {
             var t = R(main, "Tutorial"); t.TL(16f, -196f, 500f, 150f).Rot(-0.9f); t.localScale = Vector3.one * 0.82f;
             var grp = t.gameObject.AddComponent<CanvasGroup>(); grp.interactable = false; grp.blocksRaycasts = false;
-            var paper = Img(t, "Paper", "G_PaperTorn", new Color(1f, 0.97f, 0.9f, 1f), true); paper.rectTransform.Stretch();
+            var paper = Img(t, "Paper", "UI_Panel_PaperTorn", new Color(1f, 0.97f, 0.9f, 1f), true); paper.rectTransform.Stretch();
             paper.Shadowed(new Color(0.05f, 0.06f, 0.1f, 0.4f), 5f, -7f);
-            var clip = Img(t, "Clip", "G_Clip"); clip.rectTransform.TLc(36f, 8f, 30f, 82f).Rot(10f);
+            var clip = Img(t, "Clip", "UI_Decor_PaperClip"); clip.rectTransform.TLc(36f, 8f, 30f, 82f).Rot(10f);
             var title = Txt(t, "Title", UIStrings.TutTitle, FontRole.Typewriter, 15, Red, TextAnchor.MiddleLeft, FontStyle.Bold);
             title.rectTransform.TL(60f, -12f, 300f, 24f); title.Spaced(1f);
             var step = Txt(t, "Step", "1 / 4", FontRole.Typewriter, 14, InkSoft, TextAnchor.MiddleRight, FontStyle.Bold);
             step.rectTransform.TR(-26f, -12f, 130f, 24f);
-            var ul = Img(t, "Line", "G_Underline", UIColors.A(Red, 0.5f)); ul.rectTransform.TL(56f, -36f, 230f, 10f);
+            var ul = Img(t, "Line", "UI_Decor_Underline", UIColors.A(Red, 0.5f)); ul.rectTransform.TL(56f, -36f, 230f, 10f);
             var body = Txt(t, "Body", "", FontRole.Hand, 21, Ink, TextAnchor.UpperLeft, FontStyle.Normal, true, 0.95f);
             body.rectTransform.TL(34f, -48f, 440f, 70f);
             var skip = Txt(t, "Skip", UIStrings.TutSkip, FontRole.Typewriter, 12, Faded, TextAnchor.MiddleRight, FontStyle.Bold);
@@ -1047,15 +1047,15 @@ namespace Fener.EditorTools.UIBuild
         static void BuildHub(RectTransform main, HudController hud)
         {
             var h = R(main, "Hub"); h.TC(0f, -10f, 660f, 152f).Rot(-0.4f); h.localScale = Vector3.one * 0.8f;
-            var p = Img(h, "Paper", "G_Paper", Color.white, true); p.rectTransform.Stretch();
+            var p = Img(h, "Paper", "UI_Panel_PaperSheet", Color.white, true); p.rectTransform.Stretch();
             p.Shadowed(new Color(0.05f, 0.06f, 0.1f, 0.4f), 5f, -7f);
             var t = Txt(h, "Title", "KULÜBE", FontRole.Typewriter, 21, Ink, TextAnchor.MiddleCenter, FontStyle.Bold);
             t.rectTransform.TC(0f, -14f, 620f, 30f); t.Spaced(2.5f);
             hud.hub.readyPeople = new Image[4]; hud.hub.readyTicks = new Image[4];
             for (int i = 0; i < 4; i++)
             {
-                var pp = Img(h, "Person" + i, "G_Person", Ink); pp.rectTransform.TL(44f + i * 38f, -54f, 28f, 28f);
-                var tk = Img(h, "Tick" + i, "G_InkTick", Red); tk.rectTransform.TL(50f + i * 38f, -48f, 30f, 30f);
+                var pp = Img(h, "Person" + i, "UI_Icon_Person", Ink); pp.rectTransform.TL(44f + i * 38f, -54f, 28f, 28f);
+                var tk = Img(h, "Tick" + i, "UI_Icon_InkTick", Red); tk.rectTransform.TL(50f + i * 38f, -48f, 30f, 30f);
                 hud.hub.readyPeople[i] = pp; hud.hub.readyTicks[i] = tk;
             }
             var r = Txt(h, "Ready", "", FontRole.Body, 21, Ink, TextAnchor.MiddleLeft); r.rectTransform.TL(210f, -50f, 420f, 34f);
@@ -1064,8 +1064,8 @@ namespace Fener.EditorTools.UIBuild
             hud.hub.root = h; hud.hub.title = t; hud.hub.ready = r; hud.hub.hint = hint; hud.hub.leading = lead;
 
             var cs = R(main, "CodeSlip"); cs.TC(400f, -14f, 236f, 120f).Rot(3f); cs.localScale = Vector3.one * 0.8f;
-            var csh = Img(cs, "Shadow", "G_Shadow", new Color(1, 1, 1, 0.7f), true); csh.rectTransform.Stretch(-22, -32, -32, -18);
-            var cp = Img(cs, "Paper", "G_PaperTorn", Color.white, true); cp.rectTransform.Stretch();
+            var csh = Img(cs, "Shadow", "UI_Effect_Shadow", new Color(1, 1, 1, 0.7f), true); csh.rectTransform.Stretch(-22, -32, -32, -18);
+            var cp = Img(cs, "Paper", "UI_Panel_PaperTorn", Color.white, true); cp.rectTransform.Stretch();
             Pin(cs, 118f, 10f, 30f);
             var cl = Txt(cs, "Label", UIStrings.JoinCodeSlip, FontRole.Typewriter, 14, InkSoft, TextAnchor.MiddleCenter, FontStyle.Bold);
             cl.rectTransform.TC(0f, -22f, 220f, 20f);
@@ -1082,17 +1082,17 @@ namespace Fener.EditorTools.UIBuild
         {
             var row = R(parent, name); row.C(0f, y, 1000f, 80f); row.localScale = Vector3.one * scale;
             // [POLISH] ipucu kutusu daha sıkı: yükseklik 86 → 62, ince gölge, yan boşluk az (yazı boyutu aynı)
-            var bg = Img(row, "Paper", "G_Paper", Color.white, true); bg.rectTransform.C(0, -2f, 320f, 62f);
+            var bg = Img(row, "Paper", "UI_Panel_PaperSheet", Color.white, true); bg.rectTransform.C(0, -2f, 320f, 62f);
             bg.Shadowed(new Color(0.05f, 0.06f, 0.1f, 0.35f), 2f, -3f);
             var pr = new PromptRow { root = row, background = bg, segments = new PromptSegment[3], padX = 12f };
             for (int i = 0; i < 3; i++)
             {
                 var seg = R(row, "Seg" + i); seg.At(new Vector2(0.5f, 0.5f), new Vector2(0f, 0.5f), 0f, 0f, 200f, 48f);
-                var ring = Img(seg, "HoldRing", "G_Ring", Red); ring.rectTransform.At(new Vector2(0, 0.5f), new Vector2(0.5f, 0.5f), 22f, 0f, 62f, 62f);
+                var ring = Img(seg, "HoldRing", "UI_Shape_Ring", Red); ring.rectTransform.At(new Vector2(0, 0.5f), new Vector2(0.5f, 0.5f), 22f, 0f, 62f, 62f);
                 Filled(ring, Image.FillMethod.Radial360, (int)Image.Origin360.Top, 0f);
-                var kc = Img(seg, "Keycap", "UI_Keycap", Color.white, true); kc.rectTransform.At(new Vector2(0, 0.5f), new Vector2(0.5f, 0.5f), 22f, 0f, 44f, 44f);
+                var kc = Img(seg, "Keycap", "UI_Frame_Keycap", Color.white, true); kc.rectTransform.At(new Vector2(0, 0.5f), new Vector2(0.5f, 0.5f), 22f, 0f, 44f, 44f);
                 var kt = Txt(kc.transform, "Key", "E", FontRole.Numbers, 22, Ink, TextAnchor.MiddleCenter, FontStyle.Bold); kt.rectTransform.Stretch(0, 3, 0, 0);
-                var mouse = Img(seg, "Mouse", "G_MouseL"); mouse.rectTransform.At(new Vector2(0, 0.5f), new Vector2(0.5f, 0.5f), 18f, 0f, 30f, 38f);
+                var mouse = Img(seg, "Mouse", "UI_Icon_MouseLeft"); mouse.rectTransform.At(new Vector2(0, 0.5f), new Vector2(0.5f, 0.5f), 18f, 0f, 30f, 38f);
                 var tag = Txt(seg, "HoldTag", UIStrings.HoldTag, FontRole.Typewriter, 12, InkSoft, TextAnchor.MiddleCenter, FontStyle.Bold);
                 tag.rectTransform.At(new Vector2(0, 0.5f), new Vector2(0.5f, 0.5f), 22f, -30f, 100f, 16f);
                 var lbl = Txt(seg, "Label", "", FontRole.Body, 24, Ink, TextAnchor.MiddleLeft);
@@ -1116,20 +1116,20 @@ namespace Fener.EditorTools.UIBuild
         static void BuildCrosshair(RectTransform main, HudController hud)
         {
             var c = R(main, "Crosshair"); c.C(0f, 0f, 120f, 120f);
-            var back = Img(c, "ChargeBack", "G_Arc", UIColors.A(UIColors.Paper, 0.22f)); back.rectTransform.C(0, 0, 96f, 96f);
+            var back = Img(c, "ChargeBack", "UI_Shape_Arc", UIColors.A(UIColors.Paper, 0.22f)); back.rectTransform.C(0, 0, 96f, 96f);
             Filled(back, Image.FillMethod.Radial360, (int)Image.Origin360.Bottom, 0.5f);
-            var arc = Img(c, "Charge", "G_Arc", UIColors.BrassLight); arc.rectTransform.C(0, 0, 96f, 96f);
+            var arc = Img(c, "Charge", "UI_Shape_Arc", UIColors.BrassLight); arc.rectTransform.C(0, 0, 96f, 96f);
             Filled(arc, Image.FillMethod.Radial360, (int)Image.Origin360.Bottom, 0f);
             back.gameObject.SetActive(false); arc.gameObject.SetActive(false);
-            var dot = Img(c, "Dot", "G_Dot"); dot.rectTransform.C(0, 0, 12f, 12f);
+            var dot = Img(c, "Dot", "UI_Shape_Dot"); dot.rectTransform.C(0, 0, 12f, 12f);
             hud.crosshair.dot = dot.rectTransform; hud.crosshair.chargeArc = arc; hud.crosshair.chargeBack = back;
         }
 
         static void BuildStamina(RectTransform main, HudController hud)
         {
             var s = R(main, "Stamina"); s.BC(0f, 138f, 320f, 8f); s.localScale = Vector3.one * 0.8f;
-            var back = Img(s, "Back", "G_Bar", UIColors.A(UIColors.Night, 0.5f), true); back.rectTransform.Stretch(-3, -3, -3, -3);
-            var fill = Img(s, "Fill", "G_Bar", UIColors.PaperWarm, true); fill.rectTransform.C(0, 0, 320f, 8f);
+            var back = Img(s, "Back", "UI_Bar_Fill", UIColors.A(UIColors.Night, 0.5f), true); back.rectTransform.Stretch(-3, -3, -3, -3);
+            var fill = Img(s, "Fill", "UI_Bar_Fill", UIColors.PaperWarm, true); fill.rectTransform.C(0, 0, 320f, 8f);
             hud.stamina.bar = s; hud.stamina.fill = fill; hud.stamina.back = back; hud.stamina.width = 320f;
             s.gameObject.SetActive(false);
         }
@@ -1140,19 +1140,19 @@ namespace Fener.EditorTools.UIBuild
             const int n = Fener.Player.PlayerInventory.SlotCount;
             var ts = R(main, "ToolSlots"); ts.BC(0f, 12f, 112f * n + 4f, 120f); ts.localScale = Vector3.one * 0.8f;
             hud.tools.slots = new SlotView[n];
-            hud.tools.frameNormal = S("G_Slot"); hud.tools.frameSelected = S("G_SlotSel");
+            hud.tools.frameNormal = S("UI_Frame_Slot"); hud.tools.frameSelected = S("UI_Frame_SlotSelected");
             for (int i = 0; i < n; i++)
             {
                 var s = R(ts, "Slot" + i); s.At(new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), (i - (n - 1) * 0.5f) * 112f, 0f, 98f, 98f);
-                var fr = Img(s, "Frame", "G_Slot", Color.white, true); fr.rectTransform.Stretch();
+                var fr = Img(s, "Frame", "UI_Frame_Slot", Color.white, true); fr.rectTransform.Stretch();
                 var ic = Img(s, "Icon", null, Color.white); ic.rectTransform.C(0, 0, 80f, 80f); ic.preserveAspect = true; ic.enabled = false;
-                var nk = Img(s, "NumberCap", "UI_Keycap", Color.white, true); nk.rectTransform.At(new Vector2(0, 1), new Vector2(0.5f, 0.5f), 8f, -8f, 30f, 30f);
+                var nk = Img(s, "NumberCap", "UI_Frame_Keycap", Color.white, true); nk.rectTransform.At(new Vector2(0, 1), new Vector2(0.5f, 0.5f), 8f, -8f, 30f, 30f);
                 var nt = Txt(nk.transform, "Number", (i + 1).ToString(), FontRole.Numbers, 16, Ink, TextAnchor.MiddleCenter, FontStyle.Bold); nt.rectTransform.Stretch(0, 2, 0, 0);
                 var bat = R(s, "Battery"); bat.At(new Vector2(1, 0), new Vector2(0.5f, 0.5f), -15f, 22f, 12f, 26f);
-                var bo = Img(bat, "Outline", "G_Battery", UIColors.A(UIColors.Paper, 0.9f)); bo.rectTransform.Stretch();
-                var bf = Img(bat, "Fill", "G_White", UIColors.Warm); bf.rectTransform.Stretch(3, 3, 3, 6);
+                var bo = Img(bat, "Outline", "UI_Icon_Battery", UIColors.A(UIColors.Paper, 0.9f)); bo.rectTransform.Stretch();
+                var bf = Img(bat, "Fill", "UI_Shape_White", UIColors.Warm); bf.rectTransform.Stretch(3, 3, 3, 6);
                 Filled(bf, Image.FillMethod.Vertical, 0, 0.7f);
-                var lamp = Img(s, "LampOn", "G_Glow", UIColors.A(UIColors.Warm, 0.85f)); lamp.rectTransform.At(new Vector2(1, 1), new Vector2(0.5f, 0.5f), -12f, -12f, 38f, 38f);
+                var lamp = Img(s, "LampOn", "UI_Effect_Glow", UIColors.A(UIColors.Warm, 0.85f)); lamp.rectTransform.At(new Vector2(1, 1), new Vector2(0.5f, 0.5f), -12f, -12f, 38f, 38f);
                 var cnt = Txt(s, "Count", "", FontRole.Numbers, 22, UIColors.Paper, TextAnchor.LowerRight, FontStyle.Bold);
                 cnt.rectTransform.At(new Vector2(1, 0), new Vector2(1, 0), -8f, 4f, 70f, 30f);
                 cnt.Shadowed(new Color(0, 0, 0, 0.8f), 1.5f, -2f);
@@ -1173,14 +1173,14 @@ namespace Fener.EditorTools.UIBuild
             for (int i = 0; i < 3; i++)
             {
                 var s = R(gh, "Power" + i); s.At(new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), (i - 1) * 118f, 28f, 98f, 98f);
-                var fr = Img(s, "Frame", "G_Slot", new Color(0.72f, 1f, 1f, 1f), true); fr.rectTransform.Stretch();
+                var fr = Img(s, "Frame", "UI_Frame_Slot", new Color(0.72f, 1f, 1f, 1f), true); fr.rectTransform.Stretch();
                 if (i == 1)
                 {
-                    var kc = Img(s, "Keycap", "UI_Keycap", Color.white, true); kc.rectTransform.C(0, 0, 54f, 54f);
+                    var kc = Img(s, "Keycap", "UI_Frame_Keycap", Color.white, true); kc.rectTransform.C(0, 0, 54f, 54f);
                     var kt = Txt(kc.transform, "Key", "Q", FontRole.Numbers, 28, Ink, TextAnchor.MiddleCenter, FontStyle.Bold); kt.rectTransform.Stretch(0, 4, 0, 0);
                 }
-                else { var m = Img(s, "Mouse", i == 0 ? "G_MouseL" : "G_MouseR"); m.rectTransform.C(0, 0, 46f, 58f); }
-                var cd = Img(s, "Cooldown", "G_Disc", UIColors.A(UIColors.Night, 0.86f)); cd.rectTransform.C(0, 0, 84f, 84f);
+                else { var m = Img(s, "Mouse", i == 0 ? "UI_Icon_MouseLeft" : "UI_Icon_MouseRight"); m.rectTransform.C(0, 0, 46f, 58f); }
+                var cd = Img(s, "Cooldown", "UI_Shape_Disc", UIColors.A(UIColors.Night, 0.86f)); cd.rectTransform.C(0, 0, 84f, 84f);
                 Filled(cd, Image.FillMethod.Radial360, (int)Image.Origin360.Top, 0f);
                 var sec = Txt(s, "Seconds", "", FontRole.Numbers, 30, UIColors.Paper, TextAnchor.MiddleCenter, FontStyle.Bold); sec.rectTransform.C(0, 0, 80f, 40f);
                 sec.Outlined(new Color(0, 0, 0, 0.7f), 1.4f);
@@ -1192,7 +1192,7 @@ namespace Fener.EditorTools.UIBuild
             gh.gameObject.SetActive(false);
 
             var banner = R(main, "GhostBanner"); banner.TC(0f, -12f, 840f, 78f).Rot(-0.8f); banner.localScale = Vector3.one * 0.72f;
-            var bg = Img(banner, "Strip", "G_Telegram", Color.white, true); bg.rectTransform.Stretch();
+            var bg = Img(banner, "Strip", "UI_Panel_Telegram", Color.white, true); bg.rectTransform.Stretch();
             bg.Shadowed(new Color(0, 0, 0, 0.35f), 4f, -5f);
             var st = Stamp(banner, "Stamp", UIStrings.GhostHeader, 206f, 54f, 23, UIColors.A(Red, 0.92f), -5f, out _, out _);
             st.anchorMin = st.anchorMax = new Vector2(0, 0.5f); st.anchoredPosition = new Vector2(132f, 0f);
@@ -1206,7 +1206,7 @@ namespace Fener.EditorTools.UIBuild
         {
             var w = R(main, "Warning"); w.TC(0f, -110f, 640f, 60f);
             w.gameObject.AddComponent<CanvasGroup>();
-            var bg = Img(w, "Strip", "G_Telegram", new Color(1f, 0.94f, 0.88f, 1f), true); bg.rectTransform.Stretch();
+            var bg = Img(w, "Strip", "UI_Panel_Telegram", new Color(1f, 0.94f, 0.88f, 1f), true); bg.rectTransform.Stretch();
             bg.Shadowed(new Color(0, 0, 0, 0.4f), 4f, -5f);
             var t = Txt(w, "Text", "", FontRole.Stamp, 22, Red, TextAnchor.MiddleCenter, FontStyle.Bold);
             t.rectTransform.Stretch(40, 0, 40, 0); t.Spaced(1.5f).Jitter(1.2f, 0.8f, 0.2f);
@@ -1223,9 +1223,9 @@ namespace Fener.EditorTools.UIBuild
             {
                 var it = R(t, "Toast" + i); it.At(new Vector2(1, 1), new Vector2(1, 1), 0f, 0f, 440f, 36f);
                 var grp = it.gameObject.AddComponent<CanvasGroup>(); grp.interactable = false; grp.blocksRaycasts = false;
-                var bg = Img(it, "Strip", "G_Telegram", Color.white, true); bg.rectTransform.Stretch();
+                var bg = Img(it, "Strip", "UI_Panel_Telegram", Color.white, true); bg.rectTransform.Stretch();
                 bg.Shadowed(new Color(0, 0, 0, 0.35f), 2f, -3f);
-                var box = Img(it, "TagBox", "G_StampBox", Red, true); box.rectTransform.At(new Vector2(0, 0.5f), new Vector2(0.5f, 0.5f), 60f, 0f, 112f, 32f).Rot(-2f); // [v0.8] yazı kutu kenarına değmesin
+                var box = Img(it, "TagBox", "UI_Stamp_Box", Red, true); box.rectTransform.At(new Vector2(0, 0.5f), new Vector2(0.5f, 0.5f), 60f, 0f, 112f, 32f).Rot(-2f); // [v0.8] yazı kutu kenarına değmesin
                 var tag = Txt(it, "Tag", UIStrings.ToastInfo, FontRole.Stamp, 13, Red, TextAnchor.MiddleCenter, FontStyle.Bold);
                 tag.rectTransform.At(new Vector2(0, 0.5f), new Vector2(0.5f, 0.5f), 60f, 0f, 84f, 24f).Rot(-2f); tag.Spaced(0.4f).Jitter(1f, 0.4f, 0.25f);
                 var tx = Txt(it, "Text", "", FontRole.Typewriter, 14, Ink, TextAnchor.MiddleLeft, FontStyle.Bold);
@@ -1254,15 +1254,15 @@ namespace Fener.EditorTools.UIBuild
             for (int i = 0; i < 7; i++)
             {
                 var r = R(world, "Ping" + i); r.At(new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0f), 0f, 0f, 64f, 88f);
-                var pulse = Img(r, "Pulse", "G_InkRing", UIColors.Warm); pulse.rectTransform.At(new Vector2(0.5f, 0f), new Vector2(0.5f, 0.5f), 0f, 0f, 96f, 36f);
-                var fill = Img(r, "Fill", "G_PingFill", UIColors.Warm); fill.rectTransform.At(new Vector2(0.5f, 0f), new Vector2(0.5f, 6f / 88f), 0f, 0f, 48f, 66f);
+                var pulse = Img(r, "Pulse", "UI_Decor_InkRing", UIColors.Warm); pulse.rectTransform.At(new Vector2(0.5f, 0f), new Vector2(0.5f, 0.5f), 0f, 0f, 96f, 36f);
+                var fill = Img(r, "Fill", "UI_Icon_PingFill", UIColors.Warm); fill.rectTransform.At(new Vector2(0.5f, 0f), new Vector2(0.5f, 6f / 88f), 0f, 0f, 48f, 66f);
                 fill.Shadowed(new Color(0, 0, 0, 0.45f), 2f, -3f);
-                var line = Img(r, "Line", "G_PingLine", Ink); line.rectTransform.At(new Vector2(0.5f, 0f), new Vector2(0.5f, 6f / 88f), 0f, 0f, 48f, 66f);
+                var line = Img(r, "Line", "UI_Icon_PingOutline", Ink); line.rectTransform.At(new Vector2(0.5f, 0f), new Vector2(0.5f, 6f / 88f), 0f, 0f, 48f, 66f);
                 var d = Txt(r, "Distance", "34 m", FontRole.Numbers, 18, UIColors.Paper, TextAnchor.MiddleCenter, FontStyle.Bold);
                 d.rectTransform.At(new Vector2(0.5f, 0f), new Vector2(0.5f, 1f), 0f, -6f, 120f, 24f);
                 d.Outlined(new Color(0, 0, 0, 0.75f), 1.4f);
                 var ap = R(r, "ArrowPivot"); ap.At(new Vector2(0.5f, 0f), new Vector2(0.5f, 0.5f), 0f, 34f, 0f, 0f);
-                var ar = Img(ap, "Arrow", "G_ArrowR", UIColors.Paper); ar.rectTransform.C(54f, 0f, 40f, 40f);
+                var ar = Img(ap, "Arrow", "UI_Icon_ArrowRight", UIColors.Paper); ar.rectTransform.C(54f, 0f, 40f, 40f);
                 ar.Shadowed(new Color(0, 0, 0, 0.6f), 1.5f, -2f);
                 ap.gameObject.SetActive(false);
                 r.gameObject.SetActive(false);
@@ -1293,9 +1293,9 @@ namespace Fener.EditorTools.UIBuild
         {
             // [v0.10.1] kâğıt etiket: mürekkep gemi silueti + "Posta gemisi 04:25" (koyu gökte kâğıt zemin = okunur), dışında gemiye dönen ok
             var r = R(world, "ShipBearing"); r.At(new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), 0f, 0f, 280f, 50f);
-            var tag = Img(r, "Tag", "G_Paper", Color.white, true); tag.rectTransform.C(0f, 0f, 270f, 46f).Rot(-1.2f);
+            var tag = Img(r, "Tag", "UI_Panel_PaperSheet", Color.white, true); tag.rectTransform.C(0f, 0f, 270f, 46f).Rot(-1.2f);
             tag.Shadowed(new Color(0.02f, 0.03f, 0.06f, 0.55f), 3f, -4f);
-            var icon = Img(r, "Ship", "G_Ship", UIColors.A(Ink, 0.92f)); icon.rectTransform.C(-104f, 1f, 46f, 38f).Rot(-1.2f);
+            var icon = Img(r, "Ship", "UI_Icon_Ship", UIColors.A(Ink, 0.92f)); icon.rectTransform.C(-104f, 1f, 46f, 38f).Rot(-1.2f);
             var t = Txt(r, "Eta", "", FontRole.Numbers, 20, Ink, TextAnchor.MiddleLeft, FontStyle.Bold);
             t.rectTransform.At(new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), 30f, 0f, 194f, 30f).Rot(-1.2f);
             t.gameObject.GetComponent<UIFont>().noTranslate = true;
@@ -1313,12 +1313,12 @@ namespace Fener.EditorTools.UIBuild
             for (int i = 0; i < 8; i++)
             {
                 var r = R(world, "Plate" + i); r.C(0f, 0f, 10f, 10f);
-                var bg = Img(r, "Paper", "G_Paper", Color.white, true); bg.rectTransform.C(0, 0, 160f, 42f);
+                var bg = Img(r, "Paper", "UI_Panel_PaperSheet", Color.white, true); bg.rectTransform.C(0, 0, 160f, 42f);
                 bg.Shadowed(new Color(0, 0, 0, 0.4f), 3f, -4f);
                 var n = Txt(r, "Name", "Bekçi", FontRole.Numbers, 20, Ink, TextAnchor.MiddleCenter, FontStyle.Bold); n.rectTransform.C(10f, 0f, 300f, 30f);
-                var dot = Img(r, "Dot", "G_Swatch", Color.white); dot.rectTransform.C(-60f, 0f, 22f, 22f);
-                var gi = Img(r, "Ghost", "G_Ghost", UIColors.InkBlue); gi.rectTransform.C(-60f, 0f, 26f, 26f);
-                var sp = Img(r, "Speaker", "G_Speaker", UIColors.Warm); sp.rectTransform.C(90f, 0f, 28f, 28f);
+                var dot = Img(r, "Dot", "UI_Shape_Swatch", Color.white); dot.rectTransform.C(-60f, 0f, 22f, 22f);
+                var gi = Img(r, "Ghost", "UI_Icon_Ghost", UIColors.InkBlue); gi.rectTransform.C(-60f, 0f, 26f, 26f);
+                var sp = Img(r, "Speaker", "UI_Icon_Speaker", UIColors.Warm); sp.rectTransform.C(90f, 0f, 28f, 28f);
                 sp.Shadowed(new Color(0, 0, 0, 0.6f), 1.5f, -2f);
                 r.gameObject.SetActive(false);
                 hud.plates.items[i] = new PlateItem { root = r, background = bg, name = n, dot = dot, speaker = sp, ghost = gi };
@@ -1330,7 +1330,7 @@ namespace Fener.EditorTools.UIBuild
         {
             var scr = ScreenRoot(screens, "Confirm", 0.5f, out var back);
             var cd = scr.gameObject.AddComponent<ConfirmDialog>(); cd.backdrop = back;
-            var sheet = Sheet(scr, "Sheet", "G_PaperTorn"); sheet.C(0f, 0f, 660f, 320f).Rot(-1.2f);
+            var sheet = Sheet(scr, "Sheet", "UI_Panel_PaperTorn"); sheet.C(0f, 0f, 660f, 320f).Rot(-1.2f);
             cd.panel = Panel(sheet, new Vector2(0f, -900f), -8f);
             Pin(sheet, 330f, 16f);
             var q = Txt(sheet, "Question", "", FontRole.Body, 27, Ink, TextAnchor.MiddleCenter, FontStyle.Normal, true, 1.1f);
@@ -1354,7 +1354,7 @@ namespace Fener.EditorTools.UIBuild
             {
                 var t = R(sheet, "Tab_" + i); t.TL(64f + i * 238f, 48f, 228f, 60f);
                 t.SetSiblingIndex(1);
-                var img = Img(t, "Tab", "G_Tab", Color.white, true, true); img.rectTransform.At(new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), 0, 0, 228f, 60f);
+                var img = Img(t, "Tab", "UI_Button_Tab", Color.white, true, true); img.rectTransform.At(new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), 0, 0, 228f, 60f);
                 var b = t.gameObject.AddComponent<Button>(); b.transition = Selectable.Transition.None; b.targetGraphic = img;
                 var nav = b.navigation; nav.mode = Navigation.Mode.None; b.navigation = nav;
                 string ln = i == 0 ? Loc.T("st.shop.tabUpgrades") : (i == 1 ? Loc.T("st.shop.tabInstalls") : Loc.F("st.shop.tabInstallsN", 2));
@@ -1367,7 +1367,7 @@ namespace Fener.EditorTools.UIBuild
             title.rectTransform.TL(60f, -34f, 760f, 60f); title.Spaced(5f).Jitter(0.5f, 0.4f, 0.08f);
             var sub = Txt(sheet, "Subtitle", UIStrings.ShopSubtitle, FontRole.Typewriter, 16, Faded, TextAnchor.MiddleLeft);
             sub.rectTransform.TL(62f, -98f, 700f, 24f);
-            var coin = Img(sheet, "Coin", "G_Coin"); coin.rectTransform.TR(-284f, -40f, 46f, 46f);
+            var coin = Img(sheet, "Coin", "UI_Icon_Coin"); coin.rectTransform.TR(-284f, -40f, 46f, 46f);
             var ml = Txt(sheet, "MoneyLabel", UIStrings.ShopMoney, FontRole.Typewriter, 14, Faded, TextAnchor.MiddleLeft);
             ml.rectTransform.TR(-60f, -36f, 220f, 20f);
             var money = Txt(sheet, "Money", "0 akçe", FontRole.Numbers, 30, Ink, TextAnchor.MiddleLeft, FontStyle.Bold);
@@ -1394,7 +1394,7 @@ namespace Fener.EditorTools.UIBuild
                 var stamp = Stamp(c, "Owned", UIStrings.ShopOwned, 236f, 84f, 34, UIColors.A(Red, 0.88f), -13f, out _, out _);
                 stamp.anchorMin = stamp.anchorMax = new Vector2(0, 1); stamp.anchoredPosition = new Vector2(270f, -200f);
                 stamp.gameObject.SetActive(false);
-                if (col < 2) { var v = Img(upg, "VLine" + i, "G_InkLineV", UIColors.A(Ink, 0.25f)); v.rectTransform.TL(448f + col * 408f, -158f - row * 300f, 5f, 262f); }
+                if (col < 2) { var v = Img(upg, "VLine" + i, "UI_Decor_InkLineVertical", UIColors.A(Ink, 0.25f)); v.rectTransform.TL(448f + col * 408f, -158f - row * 300f, 5f, 262f); }
                 sh.cards[i] = new ShopCard { root = c, icon = icon, title = t, description = d, price = price, buyButton = buy, ownedStamp = stamp, reason = reason };
             }
             Divider(upg, 40f, -444f, 1240f, 0.3f);
@@ -1423,7 +1423,7 @@ namespace Fener.EditorTools.UIBuild
             {
                 float y = y0 - rr * rowH;
                 if (rr > 0) Divider(page, 40f, y + 8f, 1240f, 0.22f);
-                var v = Img(page, "KitVLine" + rr, "G_InkLineV", UIColors.A(Ink, 0.22f)); v.rectTransform.TL(658f, y - 2f, 5f, 150f);
+                var v = Img(page, "KitVLine" + rr, "UI_Decor_InkLineVertical", UIColors.A(Ink, 0.22f)); v.rectTransform.TL(658f, y - 2f, 5f, 150f);
                 for (int col = 0; col < 2; col++)
                 {
                     int i = rr * 2 + col;
@@ -1450,7 +1450,7 @@ namespace Fener.EditorTools.UIBuild
                         var buy = Brass(pr, "Buy", Fener.Core.Loc.T("st.shop.order"), 140f, 28f, 15); ((RectTransform)buy.transform).TL(348f, -1f, 140f, 28f);
                         var reason = Txt(pr, "Reason", "", FontRole.Typewriter, 13, Red, TextAnchor.MiddleCenter, FontStyle.Bold, true);
                         reason.rectTransform.TL(348f, 0f, 140f, 30f);
-                        if (j > 0) { var hl = Img(pr, "Rule", "G_Underline", UIColors.A(Ink, 0.12f)); hl.rectTransform.TL(0f, 2f, 486f, 4f); }
+                        if (j > 0) { var hl = Img(pr, "Rule", "UI_Decor_Underline", UIColors.A(Ink, 0.12f)); hl.rectTransform.TL(0f, 2f, 486f, 4f); }
                         rows[j] = new PartRow { part = Fener.Gameplay.StationPart.None, root = pr, name = n, count = cnt, price = price, buyButton = buy, reason = reason };
                     }
                     var stamp = Stamp(r, "Built", Fener.Core.Loc.T("st.shop.builtStamp"), 210f, 74f, 30, UIColors.A(Red, 0.88f), -9f, out _, out _);
@@ -1472,7 +1472,7 @@ namespace Fener.EditorTools.UIBuild
             var sheet = Sheet(scr, "Report"); sheet.C(-450f, 0f, 820f, 870f).Rot(-1f);
             rs.panel = Panel(sheet, new Vector2(-300f, -1300f), -9f);
             rs.sheet = sheet;
-            var em = Img(sheet, "Emblem", "UI_Emblem_Navy", new Color(1, 1, 1, 0.9f)); em.rectTransform.TLc(100f, 92f, 110f, 110f).Rot(-6f);
+            var em = Img(sheet, "Emblem", "UI_Icon_EmblemNavy", new Color(1, 1, 1, 0.9f)); em.rectTransform.TLc(100f, 92f, 110f, 110f).Rot(-6f);
             var off = Txt(sheet, "Office", UIStrings.FiredLetterHead, FontRole.Typewriter, 15, InkSoft, TextAnchor.MiddleLeft, FontStyle.Bold);
             off.rectTransform.TL(176f, -58f, 560f, 22f); off.Spaced(1.5f);
             rs.office = off;
@@ -1491,7 +1491,7 @@ namespace Fener.EditorTools.UIBuild
             var aw = Txt(sheet, "Awards", "", FontRole.Typewriter, 18, Ink, TextAnchor.UpperLeft, FontStyle.Bold, true, 1.2f);
             aw.rectTransform.TL(60f, -580f, 700f, 110f); aw.Jitter(0.9f, 0.6f, 0.22f, 13);
             rs.awards = aw;
-            var splat = Img(sheet, "InkSplat", "G_Swatch", UIColors.A(Red, 0f)); splat.rectTransform.TLc(440f, 738f, 420f, 190f).Rot(-8f);
+            var splat = Img(sheet, "InkSplat", "UI_Shape_Swatch", UIColors.A(Red, 0f)); splat.rectTransform.TLc(440f, 738f, 420f, 190f).Rot(-8f);
             rs.stampInkSplat = splat;
             var st = Stamp(sheet, "Stamp", "BAŞARILI", 380f, 136f, 62, UIColors.A(Red, 0.9f), -11f, out var sb, out var stt);
             st.anchorMin = st.anchorMax = new Vector2(0, 1); st.anchoredPosition = new Vector2(440f, -738f);
@@ -1513,11 +1513,11 @@ namespace Fener.EditorTools.UIBuild
         static VoteBoard BuildVoteBoard(RectTransform scr)
         {
             var board = R(scr, "VoteBoard"); board.C(470f, 20f, 880f, 600f).Rot(1.2f);
-            var sh = Img(board, "Shadow", "G_Shadow", new Color(1, 1, 1, 0.85f), true); sh.rectTransform.Stretch(-26, -40, -42, -22);
-            var cork = Img(board, "Cork", "G_Cork", Color.white, true, true); cork.rectTransform.Stretch();
+            var sh = Img(board, "Shadow", "UI_Effect_Shadow", new Color(1, 1, 1, 0.85f), true); sh.rectTransform.Stretch(-26, -40, -42, -22);
+            var cork = Img(board, "Cork", "UI_Background_Cork", Color.white, true, true); cork.rectTransform.Stretch();
             var vb = board.gameObject.AddComponent<VoteBoard>();
             vb.panel = Panel(board, new Vector2(1400f, 60f), 14f);
-            var titleSlip = Sheet(board, "TitleSlip", "G_PaperTorn", null, true, 0.6f);
+            var titleSlip = Sheet(board, "TitleSlip", "UI_Panel_PaperTorn", null, true, 0.6f);
             titleSlip.TC(0f, 26f, 520f, 92f).Rot(-1.5f);
             var tt = Txt(titleSlip, "Title", UIStrings.VoteTitle, FontRole.Typewriter, 23, Ink, TextAnchor.MiddleCenter, FontStyle.Bold);
             tt.rectTransform.TC(0f, -14f, 500f, 34f); tt.Spaced(2f);
@@ -1529,7 +1529,7 @@ namespace Fener.EditorTools.UIBuild
             vb.notices = new VoteNotice[3];
             for (int i = 0; i < 3; i++)
             {
-                var n = Sheet(rowC, "Notice" + i, "G_PaperTorn", null, true, 0.6f);
+                var n = Sheet(rowC, "Notice" + i, "UI_Panel_PaperTorn", null, true, 0.6f);
                 n.C((i - 1) * 274f, 0f, 252f, 400f);
                 var hit = n.Find("Paper").GetComponent<Image>();
                 var btn = n.gameObject.AddComponent<Button>(); btn.targetGraphic = hit;
@@ -1539,12 +1539,12 @@ namespace Fener.EditorTools.UIBuild
                 tag.rectTransform.TC(0f, -40f, 200f, 22f); tag.Spaced(4f);
                 var title = Txt(n, "Title", "", FontRole.Heading, 27, Ink, TextAnchor.MiddleCenter, FontStyle.Bold, true, 0.95f);
                 title.rectTransform.TC(0f, -66f, 220f, 74f);
-                var dv = Img(n, "Div", "G_Divider", UIColors.A(Ink, 0.4f), true); dv.rectTransform.TC(0f, -142f, 190f, 12f);
+                var dv = Img(n, "Div", "UI_Decor_Divider", UIColors.A(Ink, 0.4f), true); dv.rectTransform.TC(0f, -142f, 190f, 12f);
                 var d = Txt(n, "Desc", "", FontRole.Body, 17, InkSoft, TextAnchor.UpperCenter, FontStyle.Italic, true, 1.04f);
                 d.rectTransform.TC(0f, -158f, 214f, 120f);
                 var votes = Txt(n, "Votes", "0 oy", FontRole.Numbers, 24, Ink, TextAnchor.MiddleCenter, FontStyle.Bold);
                 votes.rectTransform.TC(0f, -294f, 220f, 34f);
-                var mine = Img(n, "Mine", "G_InkCircle", UIColors.A(Red, 0.85f)); mine.rectTransform.TC(0f, -280f, 200f, 64f);
+                var mine = Img(n, "Mine", "UI_Decor_InkCircle", UIColors.A(Red, 0.85f)); mine.rectTransform.TC(0f, -280f, 200f, 64f);
                 var mt = Txt(n, "MineText", UIStrings.VoteYours, FontRole.Hand, 15, Red, TextAnchor.MiddleCenter); mt.rectTransform.TC(0f, -334f, 200f, 24f);
                 var hb = TextLink(n, "HostPick", UIStrings.VoteHostPick, 15, InkSoft, out var ht, FontRole.Typewriter, 180f, 30f);
                 ((RectTransform)hb.transform).BC(0f, 12f, 180f, 30f);
@@ -1563,8 +1563,8 @@ namespace Fener.EditorTools.UIBuild
             var ls = scr.gameObject.AddComponent<LetterScreen>(); ls.backdrop = back;
             var sheet = Sheet(scr, "Letter"); sheet.C(0f, 0f, 760f, 940f).Rot(0.7f); // [DEMO CİLA] 880 → 940: altta demo düğme sırası
             ls.panel = Panel(sheet, new Vector2(0f, -1300f), 9f);
-            var crease = Img(sheet, "Crease", "G_Crease", Color.white); crease.rectTransform.Stretch(8, 8, 8, 8);
-            var em = Img(sheet, "Emblem", "UI_Emblem_Navy", Color.white); em.rectTransform.TC(0f, -34f, 124f, 124f);
+            var crease = Img(sheet, "Crease", "UI_Overlay_Crease", Color.white); crease.rectTransform.Stretch(8, 8, 8, 8);
+            var em = Img(sheet, "Emblem", "UI_Icon_EmblemNavy", Color.white); em.rectTransform.TC(0f, -34f, 124f, 124f);
             var lh = Txt(sheet, "LetterHead", UIStrings.FiredLetterHead, FontRole.Typewriter, 17, Ink, TextAnchor.MiddleCenter, FontStyle.Bold);
             lh.rectTransform.TC(0f, -168f, 680f, 26f); lh.Spaced(3f);
             ls.letterHead = lh;
@@ -1589,7 +1589,7 @@ namespace Fener.EditorTools.UIBuild
             stamp.anchorMin = stamp.anchorMax = new Vector2(0, 1); stamp.anchoredPosition = new Vector2(236f, -748f); // [v0.8] gövdenin son satırına (İSTEK LİSTESİ) binmesin
             ls.stamp = stamp; ls.stampBox = sb; ls.stampText = st;
             stamp.gameObject.SetActive(false);
-            var seal = Img(sheet, "WaxSeal", "G_WaxSeal", Color.white); seal.rectTransform.TLc(446f, 806f, 100f, 100f).Rot(-12f); // [v0.8] butonun soluna (eskiden "Ana menüye dön" üstüne biniyordu)
+            var seal = Img(sheet, "WaxSeal", "UI_Stamp_WaxSeal", Color.white); seal.rectTransform.TLc(446f, 806f, 100f, 100f).Rot(-12f); // [v0.8] butonun soluna (eskiden "Ana menüye dön" üstüne biniyordu)
             ls.waxSeal = seal; seal.gameObject.SetActive(false);
             var foot = Txt(sheet, "Footer", "", FontRole.Typewriter, 14, Faded, TextAnchor.MiddleLeft);
             foot.rectTransform.BL(64f, 100f, 380f, 24f);
@@ -1609,14 +1609,14 @@ namespace Fener.EditorTools.UIBuild
         {
             var scr = ScreenRoot(screens, "Pause", 0.5f, out var back);
             var ps = scr.gameObject.AddComponent<PauseScreen>(); ps.backdrop = back;
-            var folder = Sheet(scr, "Folder", "G_Kraft"); folder.C(-10f, 0f, 620f, 740f).Rot(-2f);
+            var folder = Sheet(scr, "Folder", "UI_Panel_Kraft"); folder.C(-10f, 0f, 620f, 740f).Rot(-2f);
             ps.panel = Panel(folder, new Vector2(-1200f, -200f), -14f);
             var ft = Txt(folder, "FolderLabel", UIStrings.PauseFolder, FontRole.Typewriter, 15, UIColors.A(UIColors.Ink, 0.7f), TextAnchor.MiddleLeft, FontStyle.Bold);
             ft.rectTransform.TL(34f, -14f, 400f, 24f); ft.Spaced(2f);
-            var paper = Sheet(folder, "Sheet", "G_Paper", null, true, 0.5f); paper.TL(30f, -44f, 560f, 670f).Rot(2.6f);
+            var paper = Sheet(folder, "Sheet", "UI_Panel_PaperSheet", null, true, 0.5f); paper.TL(30f, -44f, 560f, 670f).Rot(2.6f);
             var title = Txt(paper, "Title", UIStrings.PauseTitle, FontRole.Typewriter, 38, Ink, TextAnchor.MiddleCenter, FontStyle.Bold);
             title.rectTransform.TC(0f, -40f, 500f, 50f); title.Spaced(10f).Jitter(1f, 0.8f, 0.2f);
-            var ul = Img(paper, "TitleLine", "G_Underline", UIColors.A(Red, 0.7f)); ul.rectTransform.TC(0f, -92f, 220f, 16f);
+            var ul = Img(paper, "TitleLine", "UI_Decor_Underline", UIColors.A(Red, 0.7f)); ul.rectTransform.TC(0f, -92f, 220f, 16f);
             var note = Txt(paper, "Note", UIStrings.PauseNote, FontRole.Typewriter, 15, Faded, TextAnchor.MiddleCenter);
             note.rectTransform.TC(0f, -118f, 500f, 24f);
             string[] labels = { UIStrings.PauseResume, UIStrings.PauseSettings, UIStrings.PausePlayers, UIStrings.PauseLeave };
@@ -1661,12 +1661,12 @@ namespace Fener.EditorTools.UIBuild
             for (int i = 0; i < 8; i++)
             {
                 var r = R(sheet, "Row" + i); r.TL(40f, -128f - i * 56f, 820f, 54f);
-                if (i > 0) { var d = Img(r, "Line", "G_Ruled", Color.white); d.rectTransform.At(new Vector2(0, 1), new Vector2(0, 1), 0f, 6f, 820f, 8f); d.type = Image.Type.Tiled; }
-                var sw = Img(r, "Swatch", "G_Swatch", Color.white); sw.rectTransform.At(new Vector2(0, 0.5f), new Vector2(0.5f, 0.5f), 32f, 0f, 32f, 32f).Rot(i * 41f);
-                var gi = Img(r, "Ghost", "G_Ghost", UIColors.InkBlue); gi.rectTransform.At(new Vector2(0, 0.5f), new Vector2(0.5f, 0.5f), 32f, 0f, 32f, 32f);
+                if (i > 0) { var d = Img(r, "Line", "UI_Background_Ruled", Color.white); d.rectTransform.At(new Vector2(0, 1), new Vector2(0, 1), 0f, 6f, 820f, 8f); d.type = Image.Type.Tiled; }
+                var sw = Img(r, "Swatch", "UI_Shape_Swatch", Color.white); sw.rectTransform.At(new Vector2(0, 0.5f), new Vector2(0.5f, 0.5f), 32f, 0f, 32f, 32f).Rot(i * 41f);
+                var gi = Img(r, "Ghost", "UI_Icon_Ghost", UIColors.InkBlue); gi.rectTransform.At(new Vector2(0, 0.5f), new Vector2(0.5f, 0.5f), 32f, 0f, 32f, 32f);
                 var nm = Txt(r, "Name", "", FontRole.Body, 26, Ink, TextAnchor.MiddleLeft); nm.rectTransform.At(new Vector2(0, 0.5f), new Vector2(0, 0.5f), 64f, 0f, 290f, 40f);
                 var tg = Txt(r, "Tags", "", FontRole.Typewriter, 13, Red, TextAnchor.MiddleLeft, FontStyle.Bold); tg.rectTransform.At(new Vector2(0, 0.5f), new Vector2(0, 0.5f), 356f, 0f, 160f, 30f); tg.Spaced(1f);
-                var spk = Img(r, "Speaker", "G_Speaker", UIColors.A(Ink, 0.85f)); spk.rectTransform.At(new Vector2(0, 0.5f), new Vector2(0.5f, 0.5f), 528f, 0f, 26f, 26f);
+                var spk = Img(r, "Speaker", "UI_Icon_Speaker", UIColors.A(Ink, 0.85f)); spk.rectTransform.At(new Vector2(0, 0.5f), new Vector2(0.5f, 0.5f), 528f, 0f, 26f, 26f);
                 var ping = Txt(r, "Ping", "", FontRole.Numbers, 19, InkSoft, TextAnchor.MiddleRight); ping.rectTransform.At(new Vector2(0, 0.5f), new Vector2(0, 0.5f), 550f, 0f, 90f, 30f);
                 var mb = TextLink(r, "Mute", UIStrings.PlayersMute, 18, InkSoft, out var mt, FontRole.Body, 100f, 36f);
                 ((RectTransform)mb.transform).At(new Vector2(0, 0.5f), new Vector2(0, 0.5f), 664f, 0f, 100f, 36f);

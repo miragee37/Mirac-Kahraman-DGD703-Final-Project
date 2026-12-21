@@ -201,7 +201,7 @@ namespace Fener.UI
             const float k = 0.075f;
             Edge(new Vector2(0f, 0f), new Vector2(1f, k)); Edge(new Vector2(0f, 1f - k), new Vector2(1f, 1f));
             Edge(new Vector2(0f, 0f), new Vector2(k * 0.36f, 1f)); Edge(new Vector2(1f - k * 0.36f, 0f), new Vector2(1f, 1f));
-            var tgo = new GameObject("Label", typeof(RectTransform), typeof(Text));
+            var tgo = new GameObject("DemoStampLabel", typeof(RectTransform), typeof(Text));
             var trt = (RectTransform)tgo.transform; trt.SetParent(rt, false);
             trt.anchorMin = Vector2.zero; trt.anchorMax = Vector2.one; trt.offsetMin = trt.offsetMax = Vector2.zero;
             var txt = tgo.GetComponent<Text>();

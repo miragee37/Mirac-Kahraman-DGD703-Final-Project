@@ -73,7 +73,7 @@ namespace Fener.EditorTools.UIBuild
             KLine(ink, 43, 86, 52, 93, 2f, 634); KLine(ink, 52, 93, 55, 91, 2.4f, 635);
             ink.InkTexture(640, 0.3f);
             c.Composite(ink, KInk);
-            Emit(c.ToTex(), "G_Icon_KitCrane", Vector4.zero);
+            Emit(c.ToTex(), "UI_Icon_KitCrane", Vector4.zero);
         }
 
         // ---------------------------------------------------------------- zipline + insan sapanı: kule, kablo, asılı bekçi, Y sapan
@@ -117,7 +117,7 @@ namespace Fener.EditorTools.UIBuild
             Stroke(ink, KP(32, 38, 38, 28, 44, 27, 50, 38), 1.4f * KF, 1.2f * KF, 676, 0.3f, 0.1f, 0.02f); // lastik
             ink.InkTexture(680, 0.3f);
             c.Composite(ink, KInk);
-            Emit(c.ToTex(), "G_Icon_KitZipline", Vector4.zero);
+            Emit(c.ToTex(), "UI_Icon_KitZipline", Vector4.zero);
         }
 
         // ---------------------------------------------------------------- yağlayıcı: pompalı yağdanlık + damla + dişli dişi
@@ -162,7 +162,7 @@ namespace Fener.EditorTools.UIBuild
             Stroke(ink, KEll(104, 24, 5f, 5f, 12), 1.8f * KF, 1.6f * KF, 714, 0.2f, 0.1f, 0.02f);
             ink.InkTexture(720, 0.3f);
             c.Composite(ink, KInk);
-            Emit(c.ToTex(), "G_Icon_KitOiler", Vector4.zero);
+            Emit(c.ToTex(), "UI_Icon_KitOiler", Vector4.zero);
         }
 
         // ---------------------------------------------------------------- otomatik düdük: saat kadranı + körük + boru ağzı + ses çizgileri
@@ -201,7 +201,7 @@ namespace Fener.EditorTools.UIBuild
             foreach (var r in new[] { 8f, 14f }) Stroke(ink, KEll(118, 77, r, r * 1.6f, 6, -32f, 32f), 1.6f * KF, 1.2f * KF, 764 + (int)r, 0.3f, 0.1f, 0.3f);
             ink.InkTexture(770, 0.3f);
             c.Composite(ink, KInk);
-            Emit(c.ToTex(), "G_Icon_KitAutoHorn", Vector4.zero);
+            Emit(c.ToTex(), "UI_Icon_KitAutoHorn", Vector4.zero);
         }
 
         // ---------------------------------------------------------------- martı düdüğü: martı puarı gagalıyor, pirinç korna
@@ -240,7 +240,7 @@ namespace Fener.EditorTools.UIBuild
             foreach (var ang in new[] { 20f, 70f, 120f }) { var o = new Vector2(Mathf.Cos(ang * Mathf.Deg2Rad), Mathf.Sin(ang * Mathf.Deg2Rad)); KLine(ink, 60 + o.x * 16, 74 + o.y * 16, 60 + o.x * 22, 74 + o.y * 22, 1.6f, 798 + (int)ang, 0.1f); }
             ink.InkTexture(810, 0.3f);
             c.Composite(ink, KInk);
-            Emit(c.ToTex(), "G_Icon_KitGullHorn", Vector4.zero);
+            Emit(c.ToTex(), "UI_Icon_KitGullHorn", Vector4.zero);
         }
     }
 }

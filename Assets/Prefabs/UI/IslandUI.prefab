@@ -452,7 +452,7 @@ GameObject:
   - component: {fileID: 4541091906844935210}
   - component: {fileID: 9062832084521173753}
   m_Layer: 5
-  m_Name: Text
+  m_Name: WarningText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -576,7 +576,7 @@ GameObject:
   - component: {fileID: 1993135555373834451}
   - component: {fileID: 5270022975369694060}
   m_Layer: 5
-  m_Name: Label
+  m_Name: KickLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1172,7 +1172,7 @@ GameObject:
   - component: {fileID: 8548045515056283015}
   - component: {fileID: 1731473242032421214}
   m_Layer: 5
-  m_Name: Text
+  m_Name: BuiltText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1812,7 +1812,7 @@ GameObject:
   - component: {fileID: 7246116586942751813}
   - component: {fileID: 6224262906497951294}
   m_Layer: 5
-  m_Name: Label
+  m_Name: CopyLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2218,7 +2218,7 @@ GameObject:
   - component: {fileID: 869111905288891197}
   - component: {fileID: 7910915246504117394}
   m_Layer: 5
-  m_Name: Label
+  m_Name: BuyLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2436,7 +2436,7 @@ GameObject:
   - component: {fileID: 4796327894839797966}
   - component: {fileID: 9140472073860891833}
   m_Layer: 5
-  m_Name: "Label_Kamera sars\u0131nt\u0131s\u0131"
+  m_Name: Label_KameraSarsintisi
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2743,7 +2743,7 @@ GameObject:
   - component: {fileID: 121890751099285926}
   - component: {fileID: 4725730710669364995}
   m_Layer: 5
-  m_Name: Button
+  m_Name: LetterButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3075,7 +3075,7 @@ GameObject:
   - component: {fileID: 2669749298940684752}
   - component: {fileID: 1353336894078997136}
   m_Layer: 5
-  m_Name: Label
+  m_Name: BuyLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3742,7 +3742,7 @@ GameObject:
   - component: {fileID: 8298078139216822896}
   - component: {fileID: 1314171110523373669}
   m_Layer: 5
-  m_Name: Label
+  m_Name: LetterButtonLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5475,7 +5475,7 @@ GameObject:
   - component: {fileID: 1329684979462614142}
   - component: {fileID: 2367403239848569382}
   m_Layer: 5
-  m_Name: Label
+  m_Name: BuyLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6230,7 +6230,7 @@ GameObject:
   - component: {fileID: 3883761819942855256}
   - component: {fileID: 6466568629355031015}
   m_Layer: 5
-  m_Name: Label
+  m_Name: CodeRowLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6491,7 +6491,7 @@ GameObject:
   - component: {fileID: 2819160041127521503}
   - component: {fileID: 6110209763992197434}
   m_Layer: 5
-  m_Name: Icon
+  m_Name: Card0Icon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6887,7 +6887,7 @@ GameObject:
   - component: {fileID: 7014573394434568497}
   - component: {fileID: 464791839171824026}
   m_Layer: 5
-  m_Name: Label
+  m_Name: MuteLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6982,7 +6982,7 @@ GameObject:
   - component: {fileID: 2292380449653080135}
   - component: {fileID: 3247167127412532922}
   m_Layer: 5
-  m_Name: "Label_\xC7\xF6z\xFCn\xFCrl\xFCk"
+  m_Name: Label_Cozunurluk
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -7170,7 +7170,7 @@ GameObject:
   - component: {fileID: 4348240905181267430}
   - component: {fileID: 4629963584468994030}
   m_Layer: 5
-  m_Name: Text
+  m_Name: FullOnlyText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -8575,7 +8575,7 @@ GameObject:
   - component: {fileID: 1535930773308523592}
   - component: {fileID: 4735302737892821502}
   m_Layer: 5
-  m_Name: Text
+  m_Name: FullOnlyText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -9896,7 +9896,7 @@ GameObject:
   - component: {fileID: 8608480867010674676}
   - component: {fileID: 6299717548895712313}
   m_Layer: 5
-  m_Name: Text
+  m_Name: FullOnlyText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -10734,7 +10734,7 @@ GameObject:
   - component: {fileID: 2530447869784195655}
   - component: {fileID: 4128854562682622050}
   m_Layer: 5
-  m_Name: Icon
+  m_Name: Kit_6Icon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -10921,7 +10921,7 @@ GameObject:
   - component: {fileID: 99187331513792305}
   - component: {fileID: 2802125438147346296}
   m_Layer: 5
-  m_Name: "Label_Kafa sallanmas\u0131"
+  m_Name: Label_KafaSallanmasi
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -12525,7 +12525,7 @@ GameObject:
   - component: {fileID: 3022367826169104958}
   - component: {fileID: 453456729494188203}
   m_Layer: 5
-  m_Name: Label
+  m_Name: TabLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -12708,7 +12708,7 @@ GameObject:
   - component: {fileID: 4917652756834783775}
   - component: {fileID: 359670853113142502}
   m_Layer: 5
-  m_Name: Label
+  m_Name: HostPickLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -12805,7 +12805,7 @@ GameObject:
   - component: {fileID: 2415087860749318912}
   - component: {fileID: 5111537493415615494}
   m_Layer: 5
-  m_Name: Text
+  m_Name: StampText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -12930,7 +12930,7 @@ GameObject:
   - component: {fileID: 1712198194930939075}
   - component: {fileID: 8944395739090632065}
   m_Layer: 5
-  m_Name: Label
+  m_Name: TabLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -13250,7 +13250,7 @@ GameObject:
   - component: {fileID: 975273202634613854}
   - component: {fileID: 2490008493734084848}
   m_Layer: 5
-  m_Name: Text
+  m_Name: BuiltText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -14779,7 +14779,7 @@ GameObject:
   - component: {fileID: 8833614429967081309}
   - component: {fileID: 4125192755593515322}
   m_Layer: 5
-  m_Name: Label
+  m_Name: BuyLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -15014,7 +15014,7 @@ GameObject:
   - component: {fileID: 3295922990050545196}
   - component: {fileID: 5921209835251726184}
   m_Layer: 5
-  m_Name: Text
+  m_Name: Toast3Text
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -15923,7 +15923,7 @@ GameObject:
   - component: {fileID: 3223136395839086029}
   - component: {fileID: 7739415284701031885}
   m_Layer: 5
-  m_Name: Text
+  m_Name: BuiltText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -16741,7 +16741,7 @@ GameObject:
   - component: {fileID: 7859450382572337553}
   - component: {fileID: 4939950651433042734}
   m_Layer: 5
-  m_Name: Text
+  m_Name: DoneStampText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -16940,7 +16940,7 @@ GameObject:
   - component: {fileID: 501552188917382589}
   - component: {fileID: 269711895025635072}
   m_Layer: 5
-  m_Name: Label
+  m_Name: CodeSlipLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -17223,7 +17223,7 @@ GameObject:
   - component: {fileID: 7448560317569084571}
   - component: {fileID: 4564593261861924673}
   m_Layer: 5
-  m_Name: Label
+  m_Name: BuyLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -17666,7 +17666,7 @@ GameObject:
   - component: {fileID: 2962641435650906793}
   - component: {fileID: 8200502736643780105}
   m_Layer: 5
-  m_Name: Label
+  m_Name: MuteLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -18443,7 +18443,7 @@ GameObject:
   - component: {fileID: 769557442607355769}
   - component: {fileID: 1029090424010163236}
   m_Layer: 5
-  m_Name: Label
+  m_Name: BuyLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -18566,7 +18566,7 @@ GameObject:
   - component: {fileID: 3380371301926780699}
   - component: {fileID: 104755381767098569}
   m_Layer: 5
-  m_Name: Label
+  m_Name: KickLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -19208,7 +19208,7 @@ GameObject:
   - component: {fileID: 5513164119733187872}
   - component: {fileID: 7556794263760772711}
   m_Layer: 5
-  m_Name: Label
+  m_Name: BuyLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -19481,7 +19481,7 @@ GameObject:
   - component: {fileID: 8754839189816180668}
   - component: {fileID: 948811153932545211}
   m_Layer: 5
-  m_Name: Label
+  m_Name: WishlistLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -19603,7 +19603,7 @@ GameObject:
   - component: {fileID: 6019366529661226970}
   - component: {fileID: 4785359926749391774}
   m_Layer: 5
-  m_Name: Icon
+  m_Name: Slot2Icon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -19851,7 +19851,7 @@ GameObject:
   - component: {fileID: 674566106764986974}
   - component: {fileID: 4988668536770525212}
   m_Layer: 5
-  m_Name: Text
+  m_Name: StampText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -21847,7 +21847,7 @@ GameObject:
   - component: {fileID: 3815165283081148014}
   - component: {fileID: 4249233891018431870}
   m_Layer: 5
-  m_Name: Icon
+  m_Name: Slot3Icon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -22036,7 +22036,7 @@ GameObject:
   - component: {fileID: 6657946258679794016}
   - component: {fileID: 2846053081434047264}
   m_Layer: 5
-  m_Name: Label
+  m_Name: Slice5Label
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -23255,7 +23255,7 @@ GameObject:
   - component: {fileID: 7017337147481154751}
   - component: {fileID: 2049401498545748583}
   m_Layer: 5
-  m_Name: Label
+  m_Name: BuyLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -23380,7 +23380,7 @@ GameObject:
   - component: {fileID: 7696798295158988649}
   - component: {fileID: 8241291173838284702}
   m_Layer: 5
-  m_Name: Text
+  m_Name: OwnedText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -23890,7 +23890,7 @@ GameObject:
   - component: {fileID: 4495085603628583460}
   - component: {fileID: 527107474085724646}
   m_Layer: 5
-  m_Name: Text
+  m_Name: StripText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -25364,7 +25364,7 @@ GameObject:
   - component: {fileID: 7059056580192389228}
   - component: {fileID: 7463316419123825607}
   m_Layer: 5
-  m_Name: Text
+  m_Name: HintSlipText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -25888,7 +25888,7 @@ GameObject:
   - component: {fileID: 6835110155388467521}
   - component: {fileID: 224176986361429031}
   m_Layer: 5
-  m_Name: "Label_\u0130pu\xE7lar\u0131 (ilk gece rehberi)"
+  m_Name: Label_IpuclariIlkGeceRehberi
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -26056,7 +26056,7 @@ GameObject:
   - component: {fileID: 6854188541817670161}
   - component: {fileID: 6384453631847291059}
   m_Layer: 5
-  m_Name: Icon
+  m_Name: Kit_2Icon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -26888,7 +26888,7 @@ GameObject:
   - component: {fileID: 9095919548736827045}
   - component: {fileID: 1236289706909848573}
   m_Layer: 5
-  m_Name: Label
+  m_Name: CloseLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -29125,7 +29125,7 @@ GameObject:
   - component: {fileID: 8357715760716724079}
   - component: {fileID: 7017986708506546963}
   m_Layer: 5
-  m_Name: Label
+  m_Name: BuyLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -30051,7 +30051,7 @@ GameObject:
   - component: {fileID: 8421271644460404537}
   - component: {fileID: 4692319572795897039}
   m_Layer: 5
-  m_Name: Text
+  m_Name: StampText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -30289,7 +30289,7 @@ GameObject:
   - component: {fileID: 3929308200935114547}
   - component: {fileID: 7684952874324178442}
   m_Layer: 5
-  m_Name: Label
+  m_Name: BuyLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -31057,7 +31057,7 @@ GameObject:
   - component: {fileID: 5277189222594444387}
   - component: {fileID: 7855660313293426507}
   m_Layer: 5
-  m_Name: Text
+  m_Name: BuiltText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -31181,7 +31181,7 @@ GameObject:
   - component: {fileID: 5387195996808913345}
   - component: {fileID: 4184004914567677342}
   m_Layer: 5
-  m_Name: Label
+  m_Name: Seg0Label
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -33840,7 +33840,7 @@ GameObject:
   - component: {fileID: 7250782097725534061}
   - component: {fileID: 5731791519232460083}
   m_Layer: 5
-  m_Name: Label
+  m_Name: BuyLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -35930,7 +35930,7 @@ GameObject:
   - component: {fileID: 2600227081691836231}
   - component: {fileID: 5158700812432711063}
   m_Layer: 5
-  m_Name: Icon
+  m_Name: Slot4Icon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -37373,7 +37373,7 @@ GameObject:
   - component: {fileID: 7231829207906502380}
   - component: {fileID: 4800639855512965730}
   m_Layer: 5
-  m_Name: Label
+  m_Name: MainMenuButtonLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -39400,7 +39400,7 @@ GameObject:
   - component: {fileID: 1218296296953117548}
   - component: {fileID: 7186766290624672396}
   m_Layer: 5
-  m_Name: Text
+  m_Name: HostStampText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -39524,7 +39524,7 @@ GameObject:
   - component: {fileID: 347785297391454876}
   - component: {fileID: 3057272732661307708}
   m_Layer: 5
-  m_Name: Label
+  m_Name: HostPickLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -39857,7 +39857,7 @@ GameObject:
   - component: {fileID: 4598736829066795773}
   - component: {fileID: 6756595799501038005}
   m_Layer: 5
-  m_Name: "Label_M\xFCzik"
+  m_Name: Label_Muzik
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -40342,7 +40342,7 @@ GameObject:
   - component: {fileID: 7348419481193038870}
   - component: {fileID: 4987627013287676129}
   m_Layer: 5
-  m_Name: Label
+  m_Name: Slice2Label
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -42772,7 +42772,7 @@ GameObject:
   - component: {fileID: 2799490109259956636}
   - component: {fileID: 2261067508292160600}
   m_Layer: 5
-  m_Name: Label
+  m_Name: MuteLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -43091,7 +43091,7 @@ GameObject:
   - component: {fileID: 3554116403488739428}
   - component: {fileID: 5765736502814339511}
   m_Layer: 5
-  m_Name: Label
+  m_Name: Seg1Label
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -43882,7 +43882,7 @@ GameObject:
   - component: {fileID: 1162326750275554322}
   - component: {fileID: 5314395856095688799}
   m_Layer: 5
-  m_Name: Label
+  m_Name: Seg1Label
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -44198,7 +44198,7 @@ GameObject:
   - component: {fileID: 4564291595859708764}
   - component: {fileID: 4844025452850568173}
   m_Layer: 5
-  m_Name: Text
+  m_Name: BuiltText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -44322,7 +44322,7 @@ GameObject:
   - component: {fileID: 1996361839320758324}
   - component: {fileID: 197292601743973393}
   m_Layer: 5
-  m_Name: "Label_Konu\u015Fma bi\xE7imi"
+  m_Name: Label_KonusmaBicimi
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -44492,7 +44492,7 @@ GameObject:
   - component: {fileID: 8171052139626094116}
   - component: {fileID: 2956328564762657556}
   m_Layer: 5
-  m_Name: Label
+  m_Name: MuteLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -45450,7 +45450,7 @@ GameObject:
   - component: {fileID: 8788862775896878865}
   - component: {fileID: 7236304024753013234}
   m_Layer: 5
-  m_Name: Label
+  m_Name: MenuLinkLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -46875,7 +46875,7 @@ GameObject:
   - component: {fileID: 1347864969160132114}
   - component: {fileID: 4796655662147144633}
   m_Layer: 5
-  m_Name: Label
+  m_Name: TutorialReplayLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -49873,7 +49873,7 @@ GameObject:
   - component: {fileID: 3228993247970450503}
   - component: {fileID: 2578331404525830577}
   m_Layer: 5
-  m_Name: Label
+  m_Name: BuyLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -50073,7 +50073,7 @@ GameObject:
   - component: {fileID: 8144401739461448852}
   - component: {fileID: 5479662227959772904}
   m_Layer: 5
-  m_Name: Text
+  m_Name: OwnedText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -50274,7 +50274,7 @@ GameObject:
   - component: {fileID: 6760424671685765932}
   - component: {fileID: 5711932507985562031}
   m_Layer: 5
-  m_Name: Text
+  m_Name: FullOnlyText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -51051,7 +51051,7 @@ GameObject:
   - component: {fileID: 6459324265136761836}
   - component: {fileID: 4016729438005613274}
   m_Layer: 5
-  m_Name: Text
+  m_Name: StampText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -51255,7 +51255,7 @@ GameObject:
   - component: {fileID: 9108510278053874806}
   - component: {fileID: 546339529812475091}
   m_Layer: 5
-  m_Name: Label
+  m_Name: TabLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -51513,7 +51513,7 @@ GameObject:
   - component: {fileID: 7726252730558459760}
   - component: {fileID: 8052558389679196206}
   m_Layer: 5
-  m_Name: "Label_A\xE7\u0131k mikrofon e\u015Fi\u011Fi"
+  m_Name: Label_AcikMikrofonEsigi
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -52041,7 +52041,7 @@ GameObject:
   - component: {fileID: 1897721593955000444}
   - component: {fileID: 6250861413353033264}
   m_Layer: 5
-  m_Name: Text
+  m_Name: FullOnlyText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -52798,7 +52798,7 @@ GameObject:
   - component: {fileID: 3041880105320588133}
   - component: {fileID: 4463492302902134703}
   m_Layer: 5
-  m_Name: Text
+  m_Name: Toast0Text
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -53004,7 +53004,7 @@ GameObject:
   - component: {fileID: 5037560934910375436}
   - component: {fileID: 8903223977972975729}
   m_Layer: 5
-  m_Name: Label
+  m_Name: MenuLinkLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -53729,7 +53729,7 @@ GameObject:
   - component: {fileID: 3940136825069162013}
   - component: {fileID: 5486167139186206659}
   m_Layer: 5
-  m_Name: "Label_Hedef i\u015Faretleri"
+  m_Name: Label_HedefIsaretleri
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -55054,7 +55054,7 @@ GameObject:
   - component: {fileID: 915119620556972755}
   - component: {fileID: 6669190432198572629}
   m_Layer: 5
-  m_Name: Label
+  m_Name: BuyLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -55408,7 +55408,7 @@ GameObject:
   - component: {fileID: 2970758605591299466}
   - component: {fileID: 1130134319215116591}
   m_Layer: 5
-  m_Name: Label
+  m_Name: Item_0Label
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -55655,7 +55655,7 @@ GameObject:
   - component: {fileID: 6984955066208986340}
   - component: {fileID: 3826039280368715252}
   m_Layer: 5
-  m_Name: Label
+  m_Name: BuyLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -56513,7 +56513,7 @@ GameObject:
   - component: {fileID: 4644867934805406307}
   - component: {fileID: 8040885428619441634}
   m_Layer: 5
-  m_Name: Label
+  m_Name: KickLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -56993,7 +56993,7 @@ GameObject:
   - component: {fileID: 1047074817138624630}
   - component: {fileID: 2831611240415070317}
   m_Layer: 5
-  m_Name: Icon
+  m_Name: Slot1Icon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -57713,7 +57713,7 @@ GameObject:
   - component: {fileID: 6115403213546023848}
   - component: {fileID: 1156842019240488178}
   m_Layer: 5
-  m_Name: Label
+  m_Name: BuyLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -59263,7 +59263,7 @@ GameObject:
   - component: {fileID: 4748956119749408697}
   - component: {fileID: 8593517425312165029}
   m_Layer: 5
-  m_Name: "Label_Aray\xFCz boyutu"
+  m_Name: Label_ArayuzBoyutu
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -59833,7 +59833,7 @@ GameObject:
   - component: {fileID: 1347091081494378957}
   - component: {fileID: 180836134990804484}
   m_Layer: 5
-  m_Name: Label
+  m_Name: BuyLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -61812,7 +61812,7 @@ GameObject:
   - component: {fileID: 3368359477476893962}
   - component: {fileID: 5220381823158372774}
   m_Layer: 5
-  m_Name: Label
+  m_Name: TabLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -62822,7 +62822,7 @@ GameObject:
   - component: {fileID: 494517342003161472}
   - component: {fileID: 9106388497922078996}
   m_Layer: 5
-  m_Name: Label
+  m_Name: BuyLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -63162,7 +63162,7 @@ GameObject:
   - component: {fileID: 3467951506829544008}
   - component: {fileID: 4219293050758433732}
   m_Layer: 5
-  m_Name: Label
+  m_Name: CloseLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -63403,7 +63403,7 @@ GameObject:
   - component: {fileID: 6256116071959995094}
   - component: {fileID: 4946201893836512225}
   m_Layer: 5
-  m_Name: Label
+  m_Name: BuyLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -63528,7 +63528,7 @@ GameObject:
   - component: {fileID: 950306301440240892}
   - component: {fileID: 8929368110867687422}
   m_Layer: 5
-  m_Name: Label
+  m_Name: ContinueLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -63923,7 +63923,7 @@ GameObject:
   - component: {fileID: 8658462817507352441}
   - component: {fileID: 4976554479126836181}
   m_Layer: 5
-  m_Name: Label
+  m_Name: MuteLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -64277,7 +64277,7 @@ GameObject:
   - component: {fileID: 6302322714999781239}
   - component: {fileID: 8835569752734177616}
   m_Layer: 5
-  m_Name: Label
+  m_Name: Power2Label
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -65882,7 +65882,7 @@ GameObject:
   - component: {fileID: 3453218158000107009}
   - component: {fileID: 7565786049866173619}
   m_Layer: 5
-  m_Name: Label
+  m_Name: Item_1Label
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -66522,7 +66522,7 @@ GameObject:
   - component: {fileID: 5768340851763358095}
   - component: {fileID: 1687416818260357387}
   m_Layer: 5
-  m_Name: Label
+  m_Name: Power1Label
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -67588,7 +67588,7 @@ GameObject:
   - component: {fileID: 6609108486142843318}
   - component: {fileID: 7125073484745218268}
   m_Layer: 5
-  m_Name: Text
+  m_Name: Toast2Text
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -68071,7 +68071,7 @@ GameObject:
   - component: {fileID: 3953840884534906763}
   - component: {fileID: 4922530400342593603}
   m_Layer: 5
-  m_Name: Label
+  m_Name: KickLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -69122,7 +69122,7 @@ GameObject:
   - component: {fileID: 6224331998899055568}
   - component: {fileID: 3243547140591670948}
   m_Layer: 5
-  m_Name: Label
+  m_Name: Slice0Label
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -69353,7 +69353,7 @@ GameObject:
   - component: {fileID: 1974150805144370574}
   - component: {fileID: 1653142155417360300}
   m_Layer: 5
-  m_Name: Label
+  m_Name: Seg2Label
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -69808,7 +69808,7 @@ GameObject:
   - component: {fileID: 964627602332844420}
   - component: {fileID: 367199370738841636}
   m_Layer: 5
-  m_Name: Label
+  m_Name: KickLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -70537,7 +70537,7 @@ GameObject:
   - component: {fileID: 4306928964708332881}
   - component: {fileID: 5037524283169456556}
   m_Layer: 5
-  m_Name: Label
+  m_Name: BuyLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -72826,7 +72826,7 @@ GameObject:
   - component: {fileID: 6544422018239211979}
   - component: {fileID: 4464265209454946371}
   m_Layer: 5
-  m_Name: Label
+  m_Name: TabLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -73065,7 +73065,7 @@ GameObject:
   - component: {fileID: 2535077281016036683}
   - component: {fileID: 5311109257049349637}
   m_Layer: 5
-  m_Name: Icon
+  m_Name: Kit_7Icon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -74536,7 +74536,7 @@ GameObject:
   - component: {fileID: 8151740640389674011}
   - component: {fileID: 6261600194562245783}
   m_Layer: 5
-  m_Name: Text
+  m_Name: BuiltText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -74979,7 +74979,7 @@ GameObject:
   - component: {fileID: 4074765339535727126}
   - component: {fileID: 1086897477123187493}
   m_Layer: 5
-  m_Name: Icon
+  m_Name: Kit_1Icon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -76260,7 +76260,7 @@ GameObject:
   - component: {fileID: 6079806574784723763}
   - component: {fileID: 3996952505234347620}
   m_Layer: 5
-  m_Name: Text
+  m_Name: OwnedText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -77235,7 +77235,7 @@ GameObject:
   - component: {fileID: 6581049033068717552}
   - component: {fileID: 8887480643562889910}
   m_Layer: 5
-  m_Name: Text
+  m_Name: DoneStampText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -77358,7 +77358,7 @@ GameObject:
   - component: {fileID: 5247165585844428346}
   - component: {fileID: 9119889414493449693}
   m_Layer: 5
-  m_Name: Icon
+  m_Name: Card5Icon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -78222,7 +78222,7 @@ GameObject:
   - component: {fileID: 6405395738814817821}
   - component: {fileID: 1441828678003991956}
   m_Layer: 5
-  m_Name: Label
+  m_Name: TabLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -78519,7 +78519,7 @@ GameObject:
   - component: {fileID: 8060652608322371047}
   - component: {fileID: 154132978903561893}
   m_Layer: 5
-  m_Name: Label
+  m_Name: NoLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -79045,7 +79045,7 @@ GameObject:
   - component: {fileID: 7672149615450748028}
   - component: {fileID: 4787212951532476368}
   m_Layer: 5
-  m_Name: Text
+  m_Name: Toast4Text
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -79306,7 +79306,7 @@ GameObject:
   - component: {fileID: 3063744417834247753}
   - component: {fileID: 4255571134125097044}
   m_Layer: 5
-  m_Name: Label
+  m_Name: Item_2Label
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -79935,7 +79935,7 @@ GameObject:
   - component: {fileID: 7294493355770171747}
   - component: {fileID: 5426030511596842040}
   m_Layer: 5
-  m_Name: Label_Tam ekran
+  m_Name: Label_TamEkran
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -81296,7 +81296,7 @@ GameObject:
   - component: {fileID: 3860614038599029429}
   - component: {fileID: 2565200023089349787}
   m_Layer: 5
-  m_Name: Label
+  m_Name: Slice1Label
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -81391,7 +81391,7 @@ GameObject:
   - component: {fileID: 5382124428979017744}
   - component: {fileID: 354343279268505815}
   m_Layer: 5
-  m_Name: Label
+  m_Name: MuteLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -81583,7 +81583,7 @@ GameObject:
   - component: {fileID: 6938055044293731851}
   - component: {fileID: 1571174803914814589}
   m_Layer: 5
-  m_Name: Label
+  m_Name: BuyLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -83532,7 +83532,7 @@ GameObject:
   - component: {fileID: 105182913690453285}
   - component: {fileID: 301478359465033838}
   m_Layer: 5
-  m_Name: Icon
+  m_Name: Kit_0Icon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -84612,7 +84612,7 @@ GameObject:
   - component: {fileID: 6055937424875230175}
   - component: {fileID: 5545490518475580929}
   m_Layer: 5
-  m_Name: Label
+  m_Name: KickLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -84707,7 +84707,7 @@ GameObject:
   - component: {fileID: 7958162071349531520}
   - component: {fileID: 2267954581460840290}
   m_Layer: 5
-  m_Name: Label
+  m_Name: Slice3Label
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -84924,7 +84924,7 @@ GameObject:
   - component: {fileID: 6407021117745478894}
   - component: {fileID: 8382647070033515633}
   m_Layer: 5
-  m_Name: Text
+  m_Name: OwnedText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -85123,7 +85123,7 @@ GameObject:
   - component: {fileID: 7121199721638789551}
   - component: {fileID: 8832123312371904175}
   m_Layer: 5
-  m_Name: Label_Sesli sohbet
+  m_Name: Label_SesliSohbet
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -85293,7 +85293,7 @@ GameObject:
   - component: {fileID: 3298185168923258470}
   - component: {fileID: 6188384554133384787}
   m_Layer: 5
-  m_Name: "Label_Aray\xFCz\xFC gizle (F1)"
+  m_Name: Label_ArayuzuGizleF1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -87320,7 +87320,7 @@ GameObject:
   - component: {fileID: 6538639539385523184}
   - component: {fileID: 5815325401537697089}
   m_Layer: 5
-  m_Name: Label
+  m_Name: BuyLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -87442,7 +87442,7 @@ GameObject:
   - component: {fileID: 4737013704175400585}
   - component: {fileID: 304867038135024207}
   m_Layer: 5
-  m_Name: Icon
+  m_Name: Card1Icon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -87805,7 +87805,7 @@ GameObject:
   - component: {fileID: 6121283856246216514}
   - component: {fileID: 6859638070040991411}
   m_Layer: 5
-  m_Name: Label
+  m_Name: Power0Label
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -89532,7 +89532,7 @@ GameObject:
   - component: {fileID: 5085691041226890212}
   - component: {fileID: 8188409062378667238}
   m_Layer: 5
-  m_Name: Label
+  m_Name: PlayersBackButtonLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -89977,7 +89977,7 @@ GameObject:
   - component: {fileID: 303980789498082372}
   - component: {fileID: 1484882905991128990}
   m_Layer: 5
-  m_Name: Label
+  m_Name: MainMenuButtonLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -90403,7 +90403,7 @@ GameObject:
   - component: {fileID: 6175436677292203154}
   - component: {fileID: 6806075516503556826}
   m_Layer: 5
-  m_Name: Label
+  m_Name: BuyLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -91525,7 +91525,7 @@ GameObject:
   - component: {fileID: 7769755924769315207}
   - component: {fileID: 3613972703811858574}
   m_Layer: 5
-  m_Name: Icon
+  m_Name: Card4Icon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -91601,7 +91601,7 @@ GameObject:
   - component: {fileID: 4958639202363427575}
   - component: {fileID: 2835180657493057466}
   m_Layer: 5
-  m_Name: Label_Fare hassasiyeti
+  m_Name: Label_FareHassasiyeti
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -92151,7 +92151,7 @@ GameObject:
   - component: {fileID: 3885118830586323073}
   - component: {fileID: 8129590442856097639}
   m_Layer: 5
-  m_Name: Icon
+  m_Name: Kit_4Icon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -92338,7 +92338,7 @@ GameObject:
   - component: {fileID: 4685867987007089348}
   - component: {fileID: 5122940205186078281}
   m_Layer: 5
-  m_Name: Text
+  m_Name: HostStampText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -94734,7 +94734,7 @@ GameObject:
   - component: {fileID: 2374592270255672397}
   - component: {fileID: 6601431062706114979}
   m_Layer: 5
-  m_Name: Label_Ana ses
+  m_Name: Label_AnaSes
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -95260,7 +95260,7 @@ GameObject:
   - component: {fileID: 6046007048568446356}
   - component: {fileID: 2002797743413008073}
   m_Layer: 5
-  m_Name: "Label_G\xF6r\xFC\u015F alan\u0131"
+  m_Name: Label_GorusAlani
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -96062,7 +96062,7 @@ GameObject:
   - component: {fileID: 7339187828444964947}
   - component: {fileID: 579328207195776798}
   m_Layer: 5
-  m_Name: Text
+  m_Name: OwnedText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -96399,7 +96399,7 @@ GameObject:
   - component: {fileID: 4020288687496104631}
   - component: {fileID: 1296245055822747065}
   m_Layer: 5
-  m_Name: Label
+  m_Name: WishlistLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -97838,7 +97838,7 @@ GameObject:
   - component: {fileID: 577806135879821484}
   - component: {fileID: 5842718142918995878}
   m_Layer: 5
-  m_Name: Label
+  m_Name: HostPickLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -98607,7 +98607,7 @@ GameObject:
   - component: {fileID: 5109663048417124784}
   - component: {fileID: 8176160015359897785}
   m_Layer: 5
-  m_Name: "Label_E\u011Fitimi g\xF6ster"
+  m_Name: Label_EgitimiGoster
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -99170,7 +99170,7 @@ GameObject:
   - component: {fileID: 3563220326343777882}
   - component: {fileID: 2254827734561873917}
   m_Layer: 5
-  m_Name: Text
+  m_Name: PlateText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -99668,7 +99668,7 @@ GameObject:
   - component: {fileID: 5391555081024769550}
   - component: {fileID: 4368890613695291843}
   m_Layer: 5
-  m_Name: Icon
+  m_Name: Card2Icon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -101386,7 +101386,7 @@ GameObject:
   - component: {fileID: 605967474912146253}
   - component: {fileID: 7646752186839234452}
   m_Layer: 5
-  m_Name: Label
+  m_Name: BuyLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -101511,7 +101511,7 @@ GameObject:
   - component: {fileID: 3944002433021067950}
   - component: {fileID: 7799095916414608427}
   m_Layer: 5
-  m_Name: Text
+  m_Name: FullOnlyText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -101992,7 +101992,7 @@ GameObject:
   - component: {fileID: 7025877749463149541}
   - component: {fileID: 6658735240358587193}
   m_Layer: 5
-  m_Name: Label
+  m_Name: DefaultsLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -102181,7 +102181,7 @@ GameObject:
   - component: {fileID: 6953284174092283847}
   - component: {fileID: 6743418986959708347}
   m_Layer: 5
-  m_Name: Icon
+  m_Name: Kit_3Icon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -102257,7 +102257,7 @@ GameObject:
   - component: {fileID: 6466371194679860696}
   - component: {fileID: 6429344995895525724}
   m_Layer: 5
-  m_Name: "Label_Aray\xFCz"
+  m_Name: Label_Arayuz
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -102639,7 +102639,7 @@ GameObject:
   - component: {fileID: 6561948406005032325}
   - component: {fileID: 3731355398286425105}
   m_Layer: 5
-  m_Name: Text
+  m_Name: BuiltText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -103635,7 +103635,7 @@ GameObject:
   - component: {fileID: 2553319472389049021}
   - component: {fileID: 5170736358836788505}
   m_Layer: 5
-  m_Name: Label
+  m_Name: MainMenuButtonLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -104196,7 +104196,7 @@ GameObject:
   - component: {fileID: 9210866521366515961}
   - component: {fileID: 4115846168182535191}
   m_Layer: 5
-  m_Name: Text
+  m_Name: HostStampText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -104545,7 +104545,7 @@ GameObject:
   - component: {fileID: 6927197257864281629}
   - component: {fileID: 4010299836550782007}
   m_Layer: 5
-  m_Name: Icon
+  m_Name: Kit_5Icon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -105445,7 +105445,7 @@ GameObject:
   - component: {fileID: 5517442390917917737}
   - component: {fileID: 4608476846276032439}
   m_Layer: 5
-  m_Name: Label
+  m_Name: KickLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -106171,7 +106171,7 @@ GameObject:
   - component: {fileID: 2767051397116066096}
   - component: {fileID: 3676566665057047355}
   m_Layer: 5
-  m_Name: Label
+  m_Name: BuyLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -107041,7 +107041,7 @@ GameObject:
   - component: {fileID: 9129493672281648096}
   - component: {fileID: 6399190787306627952}
   m_Layer: 5
-  m_Name: "Label_Dil \xB7 Language"
+  m_Name: Label_DilLanguage
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -107135,7 +107135,7 @@ GameObject:
   - component: {fileID: 3489394810958464628}
   - component: {fileID: 599284356938176864}
   m_Layer: 5
-  m_Name: Icon
+  m_Name: Card3Icon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -107213,7 +107213,7 @@ GameObject:
   - component: {fileID: 2145605787061800317}
   - component: {fileID: 5319118588738997931}
   m_Layer: 5
-  m_Name: Text
+  m_Name: BuiltText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -107616,7 +107616,7 @@ GameObject:
   - component: {fileID: 1312380980205819167}
   - component: {fileID: 6616838618437423811}
   m_Layer: 5
-  m_Name: Label
+  m_Name: MuteLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -107790,7 +107790,7 @@ GameObject:
   - component: {fileID: 6580051399719718031}
   - component: {fileID: 6831558952220994439}
   m_Layer: 5
-  m_Name: Label
+  m_Name: BuyLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -107915,7 +107915,7 @@ GameObject:
   - component: {fileID: 6450265409675137648}
   - component: {fileID: 6906064424612470256}
   m_Layer: 5
-  m_Name: Label
+  m_Name: LetterButtonLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -108230,7 +108230,7 @@ GameObject:
   - component: {fileID: 1987794447871798744}
   - component: {fileID: 5636353571229463542}
   m_Layer: 5
-  m_Name: Label
+  m_Name: BuyLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -109261,7 +109261,7 @@ GameObject:
   - component: {fileID: 8343419868278896685}
   - component: {fileID: 6085122852571400101}
   m_Layer: 5
-  m_Name: Label
+  m_Name: Seg2Label
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -111360,7 +111360,7 @@ GameObject:
   - component: {fileID: 1272672718457355462}
   - component: {fileID: 501205747446490216}
   m_Layer: 5
-  m_Name: Label
+  m_Name: KickLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -112682,7 +112682,7 @@ GameObject:
   - component: {fileID: 4124246719635017883}
   - component: {fileID: 8103928289355498709}
   m_Layer: 5
-  m_Name: Text
+  m_Name: FullOnlyText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -112902,7 +112902,7 @@ GameObject:
   - component: {fileID: 3748653701402623633}
   - component: {fileID: 6054365953378078506}
   m_Layer: 5
-  m_Name: Label
+  m_Name: TabLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -113285,7 +113285,7 @@ GameObject:
   - component: {fileID: 5469713462428073752}
   - component: {fileID: 6270522445851395960}
   m_Layer: 5
-  m_Name: Label
+  m_Name: BuyLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -113836,7 +113836,7 @@ GameObject:
   - component: {fileID: 7063252810496546715}
   - component: {fileID: 2814362371264443118}
   m_Layer: 5
-  m_Name: Text
+  m_Name: OwnedText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -114125,7 +114125,7 @@ GameObject:
   - component: {fileID: 2656166118967474595}
   - component: {fileID: 2086145901908225200}
   m_Layer: 5
-  m_Name: AimTick-1
+  m_Name: AimTick1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -115250,7 +115250,7 @@ GameObject:
   - component: {fileID: 381193512172940078}
   - component: {fileID: 9316052328910228}
   m_Layer: 5
-  m_Name: Icon
+  m_Name: Slot0Icon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -116509,7 +116509,7 @@ GameObject:
   - component: {fileID: 4419343764769162443}
   - component: {fileID: 2608647632811997254}
   m_Layer: 5
-  m_Name: AimTick-2
+  m_Name: AimTick2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -117328,7 +117328,7 @@ GameObject:
   - component: {fileID: 3314465726645546447}
   - component: {fileID: 3023562289131999094}
   m_Layer: 5
-  m_Name: "Label_Fareyi ters \xE7evir (dikey)"
+  m_Name: Label_FareyiTersCevirDikey
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -117857,7 +117857,7 @@ GameObject:
   - component: {fileID: 1077129936995573004}
   - component: {fileID: 5804512402807992731}
   m_Layer: 5
-  m_Name: Label
+  m_Name: InstallGaugeLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -118629,7 +118629,7 @@ GameObject:
   - component: {fileID: 686125652300870205}
   - component: {fileID: 1918283494754170838}
   m_Layer: 5
-  m_Name: Text
+  m_Name: Toast1Text
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -119033,7 +119033,7 @@ GameObject:
   - component: {fileID: 5069675252299637141}
   - component: {fileID: 4417178947581178591}
   m_Layer: 5
-  m_Name: Label
+  m_Name: BuyLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -121114,7 +121114,7 @@ GameObject:
   - component: {fileID: 6499295066967979179}
   - component: {fileID: 1018699477543013382}
   m_Layer: 5
-  m_Name: Label
+  m_Name: Slice4Label
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -121942,7 +121942,7 @@ GameObject:
   - component: {fileID: 254406961285128257}
   - component: {fileID: 2460073547420042918}
   m_Layer: 5
-  m_Name: Button
+  m_Name: LetterButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -122296,7 +122296,7 @@ GameObject:
   - component: {fileID: 6369128188593092780}
   - component: {fileID: 6959166922608184776}
   m_Layer: 5
-  m_Name: Text
+  m_Name: FullOnlyText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -122812,7 +122812,7 @@ GameObject:
   - component: {fileID: 8454440997066291815}
   - component: {fileID: 4054918478906023705}
   m_Layer: 5
-  m_Name: Label
+  m_Name: Seg0Label
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -123604,7 +123604,7 @@ GameObject:
   - component: {fileID: 933162363532593191}
   - component: {fileID: 136357708557513296}
   m_Layer: 5
-  m_Name: Label
+  m_Name: YesLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -123915,7 +123915,7 @@ GameObject:
   - component: {fileID: 3523739882008698829}
   - component: {fileID: 2288803895932420205}
   m_Layer: 5
-  m_Name: Text
+  m_Name: StampText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -124490,7 +124490,7 @@ GameObject:
   - component: {fileID: 6645799372304272847}
   - component: {fileID: 1789506091871223937}
   m_Layer: 5
-  m_Name: Label
+  m_Name: ColdGaugeLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -125901,7 +125901,7 @@ GameObject:
   - component: {fileID: 8708742852742974314}
   - component: {fileID: 7587802896539090625}
   m_Layer: 5
-  m_Name: Label
+  m_Name: TestLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -126699,7 +126699,7 @@ GameObject:
   - component: {fileID: 6684860601698061291}
   - component: {fileID: 5850566601637168556}
   m_Layer: 5
-  m_Name: Label
+  m_Name: Item_3Label
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -127002,7 +127002,7 @@ GameObject:
   - component: {fileID: 4654425628515805535}
   - component: {fileID: 2833668275756594762}
   m_Layer: 5
-  m_Name: Label
+  m_Name: BuyLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -127127,7 +127127,7 @@ GameObject:
   - component: {fileID: 7548446387909014613}
   - component: {fileID: 3515619147807811818}
   m_Layer: 5
-  m_Name: Label
+  m_Name: BuyLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -127511,7 +127511,7 @@ GameObject:
   - component: {fileID: 3376433899479027532}
   - component: {fileID: 9168260955938573721}
   m_Layer: 5
-  m_Name: Label
+  m_Name: MuteLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

@@ -542,7 +542,7 @@ GameObject:
   - component: {fileID: 5498388068156259233}
   - component: {fileID: 939384755402790191}
   m_Layer: 5
-  m_Name: Text
+  m_Name: StampText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1918,7 +1918,7 @@ GameObject:
   - component: {fileID: 5623163627464431794}
   - component: {fileID: 6105281478802232931}
   m_Layer: 5
-  m_Name: Icon
+  m_Name: Hat4Icon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3220,7 +3220,7 @@ GameObject:
   - component: {fileID: 76779461445679979}
   - component: {fileID: 4807717744007308295}
   m_Layer: 5
-  m_Name: Icon
+  m_Name: Hat2Icon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4265,7 +4265,7 @@ GameObject:
   - component: {fileID: 9147273760144909080}
   - component: {fileID: 3986990450056717218}
   m_Layer: 5
-  m_Name: Icon
+  m_Name: Hat8Icon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4598,7 +4598,7 @@ GameObject:
   - component: {fileID: 3447755538297477248}
   - component: {fileID: 4741638624846070698}
   m_Layer: 5
-  m_Name: Text
+  m_Name: StripText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6119,7 +6119,7 @@ GameObject:
   - component: {fileID: 1814424031245882559}
   - component: {fileID: 1546446022974268039}
   m_Layer: 5
-  m_Name: Label
+  m_Name: NoLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6478,7 +6478,7 @@ GameObject:
   - component: {fileID: 99362769761737365}
   - component: {fileID: 8358385229054568}
   m_Layer: 5
-  m_Name: Icon
+  m_Name: Hat1Icon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -7546,7 +7546,7 @@ GameObject:
   - component: {fileID: 7767286774743008902}
   - component: {fileID: 1048367124923960459}
   m_Layer: 5
-  m_Name: Text
+  m_Name: NicknameText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -7643,7 +7643,7 @@ GameObject:
   - component: {fileID: 4371640434891022421}
   - component: {fileID: 7769574324848267783}
   m_Layer: 5
-  m_Name: Text
+  m_Name: LockText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -8473,6 +8473,10 @@ MonoBehaviour:
   hoverColor: {r: 0.1, g: 0.09, b: 0.08, a: 1}
   activeColor: {r: 0.7, g: 0.21, b: 0.17, a: 1}
   hoverShift: 8
+  highlightColor: {r: 0.722, g: 0.541, b: 0.243, a: 0.9}
+  pressedColor: {r: 0.702, g: 0.212, b: 0.173, a: 1}
+  pressedTextColor: {r: 0.914, g: 0.875, b: 0.78, a: 1}
+  colorDuration: 0.15
 --- !u!114 &4857089910951397786
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8772,7 +8776,7 @@ GameObject:
   - component: {fileID: 6124011856519870440}
   - component: {fileID: 4879332298636095074}
   m_Layer: 5
-  m_Name: Label
+  m_Name: TabLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -9125,7 +9129,7 @@ GameObject:
   - component: {fileID: 5613703234472585186}
   - component: {fileID: 538464921206703247}
   m_Layer: 5
-  m_Name: Label
+  m_Name: NewSeasonLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -9931,7 +9935,7 @@ GameObject:
   - component: {fileID: 4065216122541397253}
   - component: {fileID: 5612822436574361480}
   m_Layer: 5
-  m_Name: Icon
+  m_Name: Hat6Icon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -10742,7 +10746,7 @@ GameObject:
   - component: {fileID: 3037135148132248334}
   - component: {fileID: 1805997521864058404}
   m_Layer: 5
-  m_Name: Label
+  m_Name: Btn_0Label
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -11458,7 +11462,7 @@ GameObject:
   - component: {fileID: 7250759758895326952}
   - component: {fileID: 2005702228189657324}
   m_Layer: 5
-  m_Name: Text
+  m_Name: MenuNoteText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -11644,7 +11648,7 @@ GameObject:
   - component: {fileID: 1092694595938952014}
   - component: {fileID: 52032730471898751}
   m_Layer: 5
-  m_Name: Label
+  m_Name: QuitButtonLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -12244,7 +12248,7 @@ GameObject:
   - component: {fileID: 2731045743324588716}
   - component: {fileID: 5091145246816418648}
   m_Layer: 5
-  m_Name: Text
+  m_Name: InputText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -13454,7 +13458,7 @@ GameObject:
   - component: {fileID: 1836804660084284866}
   - component: {fileID: 5794890880556231009}
   m_Layer: 5
-  m_Name: Label
+  m_Name: DefaultsLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -14537,7 +14541,7 @@ GameObject:
   - component: {fileID: 8229063118516960660}
   - component: {fileID: 5149680784288326990}
   m_Layer: 5
-  m_Name: Label
+  m_Name: WardrobeButtonLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -14962,7 +14966,7 @@ GameObject:
   - component: {fileID: 4338992665978959561}
   - component: {fileID: 8211287796762417986}
   m_Layer: 5
-  m_Name: Label
+  m_Name: TabLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -15537,7 +15541,7 @@ GameObject:
   - component: {fileID: 60786803916470815}
   - component: {fileID: 1090669481124389217}
   m_Layer: 5
-  m_Name: Label
+  m_Name: TabLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -17631,7 +17635,7 @@ GameObject:
   - component: {fileID: 6048452980356647914}
   - component: {fileID: 2444708589949013297}
   m_Layer: 5
-  m_Name: Text
+  m_Name: LockText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -17757,7 +17761,7 @@ GameObject:
   - component: {fileID: 3883211665893420890}
   - component: {fileID: 2248215623344365470}
   m_Layer: 5
-  m_Name: Label
+  m_Name: Btn_1Label
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -18220,7 +18224,7 @@ GameObject:
   - component: {fileID: 9179188257642070456}
   - component: {fileID: 3922911041811345093}
   m_Layer: 5
-  m_Name: Label
+  m_Name: SettingsButtonLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -19722,7 +19726,7 @@ GameObject:
   - component: {fileID: 825241132235775261}
   - component: {fileID: 6967362016483594248}
   m_Layer: 5
-  m_Name: Label
+  m_Name: TutorialReplayLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -20205,6 +20209,7 @@ MonoBehaviour:
   slideDuration: 0.3
   fadeDuration: 0.22
   slideEase: 9
+  closeDuration: 0.14
 --- !u!225 &6744996160957958068
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -20536,7 +20541,7 @@ GameObject:
   - component: {fileID: 3184474640305903535}
   - component: {fileID: 1118241821382161145}
   m_Layer: 5
-  m_Name: Label
+  m_Name: JoinButtonLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -21987,7 +21992,7 @@ GameObject:
   - component: {fileID: 8425358151300501901}
   - component: {fileID: 3105480113224364978}
   m_Layer: 5
-  m_Name: Label
+  m_Name: CloseLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -22187,7 +22192,7 @@ GameObject:
   - component: {fileID: 768102836194536929}
   - component: {fileID: 45767495844307766}
   m_Layer: 5
-  m_Name: Text
+  m_Name: LockText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -22544,6 +22549,10 @@ MonoBehaviour:
   hoverColor: {r: 0.1, g: 0.09, b: 0.08, a: 1}
   activeColor: {r: 0.7, g: 0.21, b: 0.17, a: 1}
   hoverShift: 8
+  highlightColor: {r: 0.722, g: 0.541, b: 0.243, a: 0.9}
+  pressedColor: {r: 0.702, g: 0.212, b: 0.173, a: 1}
+  pressedTextColor: {r: 0.914, g: 0.875, b: 0.78, a: 1}
+  colorDuration: 0.15
 --- !u!114 &5287092054765420062
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -24642,7 +24651,7 @@ GameObject:
   - component: {fileID: 5643246388934109913}
   - component: {fileID: 469249973607361197}
   m_Layer: 5
-  m_Name: Label
+  m_Name: TestLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -25084,7 +25093,7 @@ GameObject:
   - component: {fileID: 6983823417365115455}
   - component: {fileID: 3882947279457365014}
   m_Layer: 5
-  m_Name: Icon
+  m_Name: Hat7Icon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -26635,7 +26644,7 @@ GameObject:
   - component: {fileID: 1254458990293546502}
   - component: {fileID: 3209375842899141743}
   m_Layer: 5
-  m_Name: Label
+  m_Name: CloseLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -28981,7 +28990,7 @@ GameObject:
   - component: {fileID: 4213197772466191684}
   - component: {fileID: 2406473596777598020}
   m_Layer: 5
-  m_Name: Label
+  m_Name: TabLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -29089,7 +29098,7 @@ GameObject:
   - component: {fileID: 7706887263760712861}
   - component: {fileID: 3301211338004078582}
   m_Layer: 5
-  m_Name: Label
+  m_Name: OkLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -29465,6 +29474,10 @@ MonoBehaviour:
   hoverColor: {r: 0.1, g: 0.09, b: 0.08, a: 1}
   activeColor: {r: 0.7, g: 0.21, b: 0.17, a: 1}
   hoverShift: 8
+  highlightColor: {r: 0.722, g: 0.541, b: 0.243, a: 0.9}
+  pressedColor: {r: 0.702, g: 0.212, b: 0.173, a: 1}
+  pressedTextColor: {r: 0.914, g: 0.875, b: 0.78, a: 1}
+  colorDuration: 0.15
 --- !u!114 &1727864952941874730
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -29595,7 +29608,7 @@ GameObject:
   - component: {fileID: 6501487553504464744}
   - component: {fileID: 8034765841821978368}
   m_Layer: 5
-  m_Name: Text
+  m_Name: LockText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -30218,7 +30231,7 @@ GameObject:
   - component: {fileID: 7859564945114315744}
   - component: {fileID: 4355159853223301735}
   m_Layer: 5
-  m_Name: Label
+  m_Name: JoinCodeLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -30604,7 +30617,7 @@ GameObject:
   - component: {fileID: 7202298559428279767}
   - component: {fileID: 5212123143340831981}
   m_Layer: 5
-  m_Name: Text
+  m_Name: LockText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -31742,7 +31755,7 @@ GameObject:
   - component: {fileID: 7870012029874997804}
   - component: {fileID: 5877032550316893037}
   m_Layer: 5
-  m_Name: Text
+  m_Name: StampText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -32646,7 +32659,7 @@ GameObject:
   - component: {fileID: 9123214078662981215}
   - component: {fileID: 4035581728985826290}
   m_Layer: 5
-  m_Name: Text
+  m_Name: LockText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -32977,6 +32990,10 @@ MonoBehaviour:
   hoverColor: {r: 0.1, g: 0.09, b: 0.08, a: 1}
   activeColor: {r: 0.7, g: 0.21, b: 0.17, a: 1}
   hoverShift: 8
+  highlightColor: {r: 0.722, g: 0.541, b: 0.243, a: 0.9}
+  pressedColor: {r: 0.702, g: 0.212, b: 0.173, a: 1}
+  pressedTextColor: {r: 0.914, g: 0.875, b: 0.78, a: 1}
+  colorDuration: 0.15
 --- !u!114 &233605709496431284
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -35893,7 +35910,7 @@ GameObject:
   - component: {fileID: 8186761081799936289}
   - component: {fileID: 8373246732317720714}
   m_Layer: 5
-  m_Name: Text
+  m_Name: LockText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -36243,6 +36260,10 @@ MonoBehaviour:
   hoverColor: {r: 0.1, g: 0.09, b: 0.08, a: 1}
   activeColor: {r: 0.7, g: 0.21, b: 0.17, a: 1}
   hoverShift: 8
+  highlightColor: {r: 0.722, g: 0.541, b: 0.243, a: 0.9}
+  pressedColor: {r: 0.702, g: 0.212, b: 0.173, a: 1}
+  pressedTextColor: {r: 0.914, g: 0.875, b: 0.78, a: 1}
+  colorDuration: 0.15
 --- !u!114 &8593684994466228340
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -36463,7 +36484,7 @@ GameObject:
   - component: {fileID: 4285613505274407520}
   - component: {fileID: 7151671178487683742}
   m_Layer: 5
-  m_Name: Label
+  m_Name: PlayButtonLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -36820,7 +36841,7 @@ GameObject:
   - component: {fileID: 3486500142548838823}
   - component: {fileID: 8697506377626064977}
   m_Layer: 5
-  m_Name: Label
+  m_Name: YesLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -38761,7 +38782,7 @@ GameObject:
   - component: {fileID: 676241122139643262}
   - component: {fileID: 2699058351038359779}
   m_Layer: 5
-  m_Name: Icon
+  m_Name: Hat3Icon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -38838,7 +38859,7 @@ GameObject:
   - component: {fileID: 5075449295741937254}
   - component: {fileID: 7321438068507211475}
   m_Layer: 5
-  m_Name: Text
+  m_Name: BandText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -39088,7 +39109,7 @@ GameObject:
   - component: {fileID: 3226010541805603501}
   - component: {fileID: 790191729550579260}
   m_Layer: 5
-  m_Name: Icon
+  m_Name: Hat5Icon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -39166,7 +39187,7 @@ GameObject:
   - component: {fileID: 3720584797777507851}
   - component: {fileID: 4826736072887514672}
   m_Layer: 5
-  m_Name: Text
+  m_Name: LockText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -39292,7 +39313,7 @@ GameObject:
   - component: {fileID: 4544710032812111577}
   - component: {fileID: 6549853867633292593}
   m_Layer: 5
-  m_Name: Text
+  m_Name: LockText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

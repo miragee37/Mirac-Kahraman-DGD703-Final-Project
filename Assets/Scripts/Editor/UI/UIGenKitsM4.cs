@@ -78,7 +78,7 @@ namespace Fener.EditorTools.UIBuild
             foreach (var ang in new[] { 30f, 90f, 150f, 200f, 340f }) { var o = new Vector2(Mathf.Cos(ang * Mathf.Deg2Rad), Mathf.Sin(ang * Mathf.Deg2Rad)); KLine(ink, 106 + o.x * 10, 104 + o.y * 10, 106 + o.x * 16, 104 + o.y * 16, 1.4f, 852 + (int)ang, 0.1f); }
             ink.InkTexture(870, 0.3f);
             c.Composite(ink, KInk);
-            Emit(c.ToTex(), "G_Icon_KitGenerator", Vector4.zero);
+            Emit(c.ToTex(), "UI_Icon_KitGenerator", Vector4.zero);
         }
 
         // ---------------------------------------------------------------- fişek rampası: eğik ahşap raf, 3 tüp, yükselen fişek izi, patlama yıldızı, sandık
@@ -123,7 +123,7 @@ namespace Fener.EditorTools.UIBuild
             KLine(ink, 76, 18, 104, 18, 1.2f, 908, 0.4f);
             ink.InkTexture(910, 0.3f);
             c.Composite(ink, KInk);
-            Emit(c.ToTex(), "G_Icon_KitFlareRamp", Vector4.zero);
+            Emit(c.ToTex(), "UI_Icon_KitFlareRamp", Vector4.zero);
         }
 
         // ---------------------------------------------------------------- araba rayı: yokuş yukarı ray + traversler, yüklü araba, kırmızı uç tamponu
@@ -172,7 +172,7 @@ namespace Fener.EditorTools.UIBuild
             for (int i = 0; i < 3; i++) KLine(ink, 12 - i * 2, RailY(12) + 14 + i * 6, 22 - i * 2, RailY(22) + 14 + i * 6, 1.2f, 950 + i, 0.2f);
             ink.InkTexture(960, 0.3f);
             c.Composite(ink, KInk);
-            Emit(c.ToTex(), "G_Icon_KitRail", Vector4.zero);
+            Emit(c.ToTex(), "UI_Icon_KitRail", Vector4.zero);
         }
 
         // ---------------------------------------------------------------- yokuş kızağı: yamaçtan inen ayaklı kızak, kırmızı atkılı bekçi, sonda saman balyası
@@ -216,7 +216,7 @@ namespace Fener.EditorTools.UIBuild
             KLine(ink, 98, 18, 126, 19, 1.6f, 1011, 0.3f); // bağ ipi
             ink.InkTexture(1020, 0.3f);
             c.Composite(ink, KInk);
-            Emit(c.ToTex(), "G_Icon_KitSled", Vector4.zero);
+            Emit(c.ToTex(), "UI_Icon_KitSled", Vector4.zero);
         }
     }
 }

@@ -14,15 +14,36 @@ namespace Fener.EditorTools.UIBuild
         public static Sprite S(string name)
         {
             if (string.IsNullOrEmpty(name)) return null;
-            string p = name.StartsWith("UI_") ? UIGen.ArtFolder + "/" + name + ".png" : UIGen.Folder + "/" + name + ".png";
+            // All UI sprites follow UI_<Type>_<Purpose>: generated ones live in Art/UI/Gen, hand-made/baked ones in Art/UI.
+            string p = UIGen.Folder + "/" + name + ".png";
             var s = AssetDatabase.LoadAssetAtPath<Sprite>(p);
-            if (s == null) Debug.LogWarning("[FENER] UI sprite eksik: " + p);
+            if (s == null) { p = UIGen.ArtFolder + "/" + name + ".png"; s = AssetDatabase.LoadAssetAtPath<Sprite>(p); }
+            if (s == null) Debug.LogWarning("[FENER] UI sprite eksik: " + name);
             return s;
+        }
+
+        static readonly System.Collections.Generic.HashSet<string> GenericNames = new System.Collections.Generic.HashSet<string>
+            { "Text", "Label", "Icon", "Button", "Image", "RawImage", "Panel", "GameObject", "New Game Object" };
+
+        /// <summary>Hierarchy-friendly name: ASCII PascalCase (no spaces / Turkish letters), and generic names
+        /// ("Text", "Label", "Icon", "Button" …) get their owner's name in front, e.g. "HostItem" + "Label" → "HostItemLabel".</summary>
+        public static string ObjectName(Transform parent, string name)
+        {
+            string raw = string.IsNullOrEmpty(name) ? "GameObject" : name.Trim();
+            string baseName = System.Text.RegularExpressions.Regex.Replace(raw, @"\s*\(\d+\)$", "");
+            string clean = CourseSceneBuilder.CleanName(raw);
+            if (parent == null || !GenericNames.Contains(baseName)) return clean;
+            var ctx = parent;
+            while (ctx != null && ctx.name == "Content" && ctx.parent != null) ctx = ctx.parent;
+            string owner = CourseSceneBuilder.CleanName(ctx.name);
+            string kind = baseName == "GameObject" || baseName == "New Game Object" ? "Object" : baseName;
+            string suffix = clean.Substring(CourseSceneBuilder.CleanName(baseName).Length); // keeps "(3)" → "3"
+            return (owner.EndsWith(kind) ? owner : owner + kind) + suffix;
         }
 
         public static RectTransform R(Transform parent, string name)
         {
-            var go = new GameObject(name, typeof(RectTransform));
+            var go = new GameObject(ObjectName(parent, name), typeof(RectTransform));
             go.layer = UILayer;
             var r = (RectTransform)go.transform;
             if (parent != null) r.SetParent(parent, false);
@@ -104,12 +125,12 @@ namespace Fener.EditorTools.UIBuild
 
         // ------------------------------------------------------------------ kompozitler
         /// <summary>Gölgeli kâğıt sayfası. Döndürülen kök içerik içindir; "Shadow" ve "Paper" çocukları arkadadır.</summary>
-        public static RectTransform Sheet(Transform parent, string name, string sprite = "G_Paper", Color? tint = null, bool shadow = true, float shadowStrength = 0.8f)
+        public static RectTransform Sheet(Transform parent, string name, string sprite = "UI_Panel_PaperSheet", Color? tint = null, bool shadow = true, float shadowStrength = 0.8f)
         {
             var root = R(parent, name);
             if (shadow)
             {
-                var sh = Img(root, "Shadow", "G_Shadow", new Color(1, 1, 1, shadowStrength), true);
+                var sh = Img(root, "Shadow", "UI_Effect_Shadow", new Color(1, 1, 1, shadowStrength), true);
                 sh.rectTransform.Stretch(-26, -40, -42, -22);
             }
             var p = Img(root, "Paper", sprite, tint ?? Color.white, true, true);
@@ -119,14 +140,14 @@ namespace Fener.EditorTools.UIBuild
 
         public static Image Tape(Transform parent, float x, float y, float rot, float w = 150f)
         {
-            var t = Img(parent, "Tape", "G_Tape");
+            var t = Img(parent, "Tape", "UI_Decor_Tape");
             t.rectTransform.TLc(x, y, w, w * 0.31f).Rot(rot);
             return t;
         }
 
         public static Image Pin(Transform parent, float x, float y, float size = 38f)
         {
-            var p = Img(parent, "Pin", "G_Pin");
+            var p = Img(parent, "Pin", "UI_Decor_Pin");
             p.rectTransform.TLc(x, y, size, size);
             return p;
         }
@@ -136,7 +157,7 @@ namespace Fener.EditorTools.UIBuild
             var r = R(parent, name);
             r.sizeDelta = new Vector2(w, h);
             var plate = r.gameObject.AddComponent<Image>();
-            plate.sprite = S("UI_BrassButton_Normal"); plate.type = Image.Type.Sliced; plate.raycastTarget = true;
+            plate.sprite = S("UI_Button_BrassNormal"); plate.type = Image.Type.Sliced; plate.raycastTarget = true;
             var btn = r.gameObject.AddComponent<Button>();
             btn.transition = Selectable.Transition.None; btn.targetGraphic = plate;
             var nav = btn.navigation; nav.mode = Navigation.Mode.None; btn.navigation = nav;
@@ -146,7 +167,7 @@ namespace Fener.EditorTools.UIBuild
             lbl.Spaced(1.5f).Shadowed(new Color(1f, 0.93f, 0.72f, 0.45f), 0f, -1.4f);
             var bb = r.gameObject.AddComponent<BrassButton>();
             bb.plate = plate; bb.content = content; bb.label = lbl;
-            bb.normalSprite = S("UI_BrassButton_Normal"); bb.hoverSprite = S("UI_BrassButton_Hover"); bb.pressedSprite = S("UI_BrassButton_Pressed");
+            bb.normalSprite = S("UI_Button_BrassNormal"); bb.hoverSprite = S("UI_Button_BrassHover"); bb.pressedSprite = S("UI_Button_BrassPressed");
             return bb;
         }
 
@@ -154,10 +175,10 @@ namespace Fener.EditorTools.UIBuild
         {
             var r = R(parent, name);
             r.sizeDelta = new Vector2(w, h);
-            var hit = r.gameObject.AddComponent<Image>(); hit.sprite = S("G_White"); hit.color = new Color(1, 1, 1, 0f); hit.raycastTarget = true;
+            var hit = r.gameObject.AddComponent<Image>(); hit.sprite = S("UI_Shape_White"); hit.color = new Color(1, 1, 1, 0f); hit.raycastTarget = true;
             var btn = r.gameObject.AddComponent<Button>(); btn.transition = Selectable.Transition.None; btn.targetGraphic = hit;
             var nav = btn.navigation; nav.mode = Navigation.Mode.None; btn.navigation = nav;
-            var ul = Img(r, "Underline", "G_Underline", UIColors.A(UIColors.Ink, 0.85f));
+            var ul = Img(r, "Underline", "UI_Decor_Underline", UIColors.A(UIColors.Ink, 0.85f));
             ul.rectTransform.At(new Vector2(0, 0), new Vector2(0, 0.5f), -10f, 2f, 300f, 22f);
             Filled(ul, Image.FillMethod.Horizontal, 0, 0f);
             var lbl = Txt(r, "Label", label, FontRole.Body, fontSize, UIColors.Ink, TextAnchor.LowerLeft);
@@ -177,7 +198,7 @@ namespace Fener.EditorTools.UIBuild
         {
             var r = R(parent, name);
             r.sizeDelta = new Vector2(w, h);
-            var hit = r.gameObject.AddComponent<Image>(); hit.sprite = S("G_White"); hit.color = new Color(1, 1, 1, 0f); hit.raycastTarget = true;
+            var hit = r.gameObject.AddComponent<Image>(); hit.sprite = S("UI_Shape_White"); hit.color = new Color(1, 1, 1, 0f); hit.raycastTarget = true;
             var btn = r.gameObject.AddComponent<Button>();
             btn.transition = Selectable.Transition.ColorTint;
             var cb = btn.colors; cb.normalColor = new Color(1, 1, 1, 0f); cb.highlightedColor = new Color(0.16f, 0.15f, 0.12f, 0.08f); cb.pressedColor = new Color(0.16f, 0.15f, 0.12f, 0.16f); cb.selectedColor = cb.normalColor; cb.disabledColor = new Color(1, 1, 1, 0); cb.fadeDuration = 0.06f; btn.colors = cb;
@@ -185,7 +206,7 @@ namespace Fener.EditorTools.UIBuild
             var nav = btn.navigation; nav.mode = Navigation.Mode.None; btn.navigation = nav;
             text = Txt(r, "Label", label, role, size, color, TextAnchor.MiddleCenter, FontStyle.Italic);
             text.rectTransform.Stretch();
-            var ul = Img(r, "Underline", "G_Underline", UIColors.A(color, 0.55f));
+            var ul = Img(r, "Underline", "UI_Decor_Underline", UIColors.A(color, 0.55f));
             ul.rectTransform.At(new Vector2(0.5f, 0), new Vector2(0.5f, 0.5f), 0f, 4f, w * 0.8f, 10f);
             return btn;
         }
@@ -201,20 +222,20 @@ namespace Fener.EditorTools.UIBuild
         {
             var r = R(parent, name); r.TL(x, y + 10f, 448f, 64f);
             var slider = r.gameObject.AddComponent<UnityEngine.UI.Slider>();
-            var track = Img(r, "Track", "G_RulerTrack", Color.white, true);
+            var track = Img(r, "Track", "UI_Slider_RulerTrack", Color.white, true);
             track.rectTransform.At(new Vector2(0, 0.5f), new Vector2(0, 0.5f), 0, 0, 448f, 40f);
             var fillArea = R(r, "FillArea"); fillArea.At(new Vector2(0, 0.5f), new Vector2(0, 0.5f), 16f, 0f, 416f, 8f);
-            var fill = Img(fillArea, "Fill", "G_Groove", UIColors.A(UIColors.Warm, 0.9f), true);
+            var fill = Img(fillArea, "Fill", "UI_Bar_Groove", UIColors.A(UIColors.Warm, 0.9f), true);
             fill.rectTransform.Stretch();
             var handleArea = R(r, "HandleArea"); handleArea.At(new Vector2(0, 0.5f), new Vector2(0, 0.5f), 16f, 0f, 416f, 60f);
-            var handle = Img(handleArea, "Lever", "G_Lever", Color.white, false, true);
+            var handle = Img(handleArea, "Lever", "UI_Slider_LeverHandle", Color.white, false, true);
             handle.rectTransform.At(new Vector2(0, 0.5f), new Vector2(0.5f, 0.5f), 0, 0, 34f, 56f);
             slider.fillRect = fill.rectTransform; slider.handleRect = handle.rectTransform; slider.targetGraphic = handle;
             slider.direction = UnityEngine.UI.Slider.Direction.LeftToRight;
             slider.minValue = min; slider.maxValue = max; slider.wholeNumbers = whole; slider.value = max;
             slider.transition = Selectable.Transition.None;
             var nav = slider.navigation; nav.mode = Navigation.Mode.None; slider.navigation = nav;
-            var hit = r.gameObject.AddComponent<Image>(); hit.sprite = S("G_White"); hit.color = new Color(1, 1, 1, 0f); hit.raycastTarget = true;
+            var hit = r.gameObject.AddComponent<Image>(); hit.sprite = S("UI_Shape_White"); hit.color = new Color(1, 1, 1, 0f); hit.raycastTarget = true;
             var val = Txt(r, "Value", "%100", FontRole.Numbers, 22, UIColors.Ink, TextAnchor.MiddleLeft, FontStyle.Bold);
             val.rectTransform.At(new Vector2(1, 0.5f), new Vector2(0, 0.5f), 22f, 0f, 110f, 40f);
             var bs = r.gameObject.AddComponent<BrassSlider>();
@@ -225,12 +246,12 @@ namespace Fener.EditorTools.UIBuild
         public static InkToggle Toggle(Transform parent, string name, float x, float y)
         {
             var r = R(parent, name); r.TL(x, y + 2f, 220f, 52f);
-            var hit = r.gameObject.AddComponent<Image>(); hit.sprite = S("G_White"); hit.color = new Color(1, 1, 1, 0f); hit.raycastTarget = true;
+            var hit = r.gameObject.AddComponent<Image>(); hit.sprite = S("UI_Shape_White"); hit.color = new Color(1, 1, 1, 0f); hit.raycastTarget = true;
             var btn = r.gameObject.AddComponent<Button>(); btn.transition = Selectable.Transition.None; btn.targetGraphic = hit;
             var nav = btn.navigation; nav.mode = Navigation.Mode.None; btn.navigation = nav;
-            var box = Img(r, "Box", "G_InkBox", UIColors.A(UIColors.Ink, 0.8f));
+            var box = Img(r, "Box", "UI_Frame_InkCheckbox", UIColors.A(UIColors.Ink, 0.8f));
             box.rectTransform.At(new Vector2(0, 0.5f), new Vector2(0, 0.5f), 0, 0, 44f, 44f);
-            var tick = Img(r, "Tick", "G_InkTick", UIColors.StampRed);
+            var tick = Img(r, "Tick", "UI_Icon_InkTick", UIColors.StampRed);
             tick.rectTransform.At(new Vector2(0, 0.5f), new Vector2(0, 0.5f), 2f, 6f, 54f, 54f);
             Filled(tick, Image.FillMethod.Horizontal, 0, 1f);
             var state = Txt(r, "State", UIStrings.On, FontRole.Body, 22, UIColors.InkSoft, TextAnchor.MiddleLeft, FontStyle.Italic);
@@ -252,11 +273,11 @@ namespace Fener.EditorTools.UIBuild
                 var nav = b.navigation; nav.mode = Navigation.Mode.None; b.navigation = nav;
                 return b;
             }
-            sel.left = Arrow("Left", "G_ArrowL", 23f);
-            sel.right = Arrow("Right", "G_ArrowR", valueWidth + 87f);
+            sel.left = Arrow("Left", "UI_Icon_ArrowLeft", 23f);
+            sel.right = Arrow("Right", "UI_Icon_ArrowRight", valueWidth + 87f);
             var v = Txt(r, "Value", "—", FontRole.Numbers, 24, UIColors.Ink, TextAnchor.MiddleCenter);
             v.rectTransform.At(new Vector2(0, 0.5f), new Vector2(0, 0.5f), 55f, 0f, valueWidth, 44f);
-            var under = Img(r, "Under", "G_Divider", UIColors.A(UIColors.Ink, 0.35f), true);
+            var under = Img(r, "Under", "UI_Decor_Divider", UIColors.A(UIColors.Ink, 0.35f), true);
             under.rectTransform.At(new Vector2(0, 0.5f), new Vector2(0, 0.5f), 60f, -22f, valueWidth - 10f, 12f);
             sel.value = v;
             return sel;
@@ -266,7 +287,7 @@ namespace Fener.EditorTools.UIBuild
         public static RectTransform Stamp(Transform parent, string name, string text, float w, float h, int size, Color color, float rot, out Image box, out Text label)
         {
             var r = R(parent, name); r.sizeDelta = new Vector2(w, h); r.Rot(rot);
-            box = Img(r, "Box", "G_StampBox", color, true);
+            box = Img(r, "Box", "UI_Stamp_Box", color, true);
             box.rectTransform.Stretch();
             label = Txt(r, "Text", text, FontRole.Stamp, size, color, TextAnchor.MiddleCenter, FontStyle.Bold);
             label.rectTransform.Stretch(8, 2, 8, 0);
@@ -277,8 +298,8 @@ namespace Fener.EditorTools.UIBuild
         public static InputField Input(Transform parent, string name, float x, float y, float w, float h, int size, FontRole role, string placeholder)
         {
             var r = R(parent, name); r.TL(x, y, w, h);
-            var bg = r.gameObject.AddComponent<Image>(); bg.sprite = S("G_White"); bg.color = new Color(1, 1, 1, 0f); bg.raycastTarget = true;
-            var line = Img(r, "Underline", "G_Divider", UIColors.A(UIColors.Ink, 0.6f), true);
+            var bg = r.gameObject.AddComponent<Image>(); bg.sprite = S("UI_Shape_White"); bg.color = new Color(1, 1, 1, 0f); bg.raycastTarget = true;
+            var line = Img(r, "Underline", "UI_Decor_Divider", UIColors.A(UIColors.Ink, 0.6f), true);
             line.rectTransform.At(new Vector2(0, 0), new Vector2(0, 0.5f), 0, 4f, w, 14f);
             var text = Txt(r, "Text", "", role, size, UIColors.Ink, TextAnchor.LowerLeft);
             text.rectTransform.Stretch(6, 8, 6, 0);
