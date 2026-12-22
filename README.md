@@ -110,11 +110,11 @@ Status: Planned / Wireframed / In Unity / Done
 | 2 | Title breathing | Main Menu title | `DOScale` + `SetLoops(-1, LoopType.Yoyo)` | Always, while the menu is open | Done |
 | 3 | Logo fade / scale in | Splash | `DOFade`, `DOScale` | Splash scene start | Done |
 | 4 | Loading bar fills, then punches | Splash | `DOFillAmount`, `DOPunchScale` | While loading / when the bar is full | Done |
-| 5 | Panel pop-in (scale from 0.85 + fade) | Pause ("BREAK" folder) | `DOScale` (OutBack), `DOFade` on a CanvasGroup | ESC / opening Pause | In Unity |
+| 5 | Panel pop-in (scale from 0.85 + fade) | Pause ("BREAK" folder) | `DOScale` (OutBack), `DOFade` on a CanvasGroup | ESC / opening Pause | Done |
 | 6 | Panel slide-in + fade | Settings (from Main Menu and from Pause) | `DOAnchorPos` (OutCubic), `DOFade` | Opening Settings | Done |
-| 7 | Panel scale in + fade | Game Over / Win (Shift Report, Season Complete, You're Fired letters) | `DOScale`, `DOFade` | End of night / season / run | In Unity |
-| 8 | Quota / money text pop | Game HUD | `DOPunchScale` | Delivered amount or money goes up | In Unity |
-| 9 | Menu line colour states: brass highlight on hover, red flash on press (matches the Figma style guide) | Main Menu + Pause menu lines | `DOColor` | Hover / press | In Unity |
+| 7 | Panel scale in + fade | Game Over / Win (Shift Report, Season Complete, You're Fired letters) | `DOScale`, `DOFade` | End of night / season / run | Done |
+| 8 | Quota / money text pop | Game HUD | `DOPunchScale` | Delivered amount or money goes up | Done |
+| 9 | Menu line colour states: brass highlight on hover, red flash on press (matches the Figma style guide) | Main Menu + Pause menu lines | `DOColor` | Hover / press | Done |
 | 10 | Panel close: quick fade out + slide back (Settings) / shrink + fade out (Pause), faster than opening (0.14 s) | Settings, Pause | `DOFade`, `DOAnchorPos`, `DOScale` (InBack) | Back / Continue / ESC | Done |
 | 11 | Minimap pop-in (scale from 0.8 + fade) | Game Play HUD, bottom-left | `DOScale` (OutBack), `DOFade` on a CanvasGroup | HUD appears | Done |
 | 12 | Lighthouse icon pulse on the minimap | Game Play HUD minimap | `DOScale` + `SetLoops(-1, LoopType.Yoyo)` | Always, while playing | Done |
