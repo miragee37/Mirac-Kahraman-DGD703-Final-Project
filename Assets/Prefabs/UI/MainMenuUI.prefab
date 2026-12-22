@@ -1806,7 +1806,7 @@ RectTransform:
   - {fileID: 491435791784550755}
   - {fileID: 189991740279929302}
   - {fileID: 2893810885913932754}
-  m_Father: {fileID: 6641427954947469923}
+  m_Father: {fileID: 6974284391517044326}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}
@@ -3020,6 +3020,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5583062617166176364}
   - component: {fileID: 7071092785104692012}
+  - component: {fileID: 4103408057628671253}
   m_Layer: 5
   m_Name: Wardrobe
   m_TagString: Untagged
@@ -3046,7 +3047,7 @@ RectTransform:
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_Pivot: {x: 0, y: 0.5}
 --- !u!114 &7071092785104692012
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3133,6 +3134,20 @@ MonoBehaviour:
   hatHint: {fileID: 8673266786279216164}
   closeButton: {fileID: 187268218643367850}
   skin: {fileID: 11400000, guid: 9425d4a3055fb484fa4483c5b592048c, type: 2}
+--- !u!114 &4103408057628671253
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 633769220386303610}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 12d57c97397f3284b9f8aa92dfd3d2fc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Fener.UI.FitToParentWidth
+  designWidth: 1900
+  designHeight: 0
 --- !u!1 &641345652837535345
 GameObject:
   m_ObjectHideFlags: 0
@@ -17085,9 +17100,7 @@ RectTransform:
   m_LocalScale: {x: 0, y: 0, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 4177599758094244144}
-  - {fileID: 2710473826633866797}
-  - {fileID: 5370594227269820403}
+  - {fileID: 6974284391517044326}
   - {fileID: 5583062617166176364}
   - {fileID: 153043677379918537}
   - {fileID: 7466510306613229620}
@@ -20102,6 +20115,7 @@ GameObject:
   - component: {fileID: 3771196920907816089}
   - component: {fileID: 6658153143964939344}
   - component: {fileID: 6744996160957958068}
+  - component: {fileID: 8876559045257442011}
   m_Layer: 5
   m_Name: Settings
   m_TagString: Untagged
@@ -20128,7 +20142,7 @@ RectTransform:
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_Pivot: {x: 0, y: 0.5}
 --- !u!114 &3771196920907816089
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -20222,6 +20236,20 @@ CanvasGroup:
   m_Interactable: 1
   m_BlocksRaycasts: 1
   m_IgnoreParentGroups: 0
+--- !u!114 &8876559045257442011
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4574607949025968620}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 12d57c97397f3284b9f8aa92dfd3d2fc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Fener.UI.FitToParentWidth
+  designWidth: 1900
+  designHeight: 0
 --- !u!1 &4643131667968035074
 GameObject:
   m_ObjectHideFlags: 0
@@ -23180,7 +23208,7 @@ RectTransform:
   - {fileID: 1004830568908599177}
   - {fileID: 6456762346076375768}
   - {fileID: 3614812403181253015}
-  m_Father: {fileID: 6641427954947469923}
+  m_Father: {fileID: 6974284391517044326}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}
@@ -32770,6 +32798,59 @@ MonoBehaviour:
   offset: 1.2
   density: 0.32
   seed: 839
+--- !u!1 &7826974866581319678
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6974284391517044326}
+  - component: {fileID: 8243378384235913178}
+  m_Layer: 5
+  m_Name: MenuPagesFit
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &6974284391517044326
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7826974866581319678}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 4177599758094244144}
+  - {fileID: 2710473826633866797}
+  - {fileID: 5370594227269820403}
+  m_Father: {fileID: 6641427954947469923}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0, y: 0.5}
+--- !u!114 &8243378384235913178
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7826974866581319678}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 12d57c97397f3284b9f8aa92dfd3d2fc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Fener.UI.FitToParentWidth
+  designWidth: 1900
+  designHeight: 0
 --- !u!1 &7837737201594478620
 GameObject:
   m_ObjectHideFlags: 0
@@ -38745,7 +38826,7 @@ RectTransform:
   - {fileID: 4357343783634602189}
   - {fileID: 6333229995469969349}
   - {fileID: 1923106826440256625}
-  m_Father: {fileID: 6641427954947469923}
+  m_Father: {fileID: 6974284391517044326}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}

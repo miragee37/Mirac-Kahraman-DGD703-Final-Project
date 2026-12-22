@@ -205,6 +205,7 @@ namespace Fener.EditorTools.UIBuild
             BuildCurtain(root);
             UIFxSetup.Apply(root.gameObject); // [UI/UX] DOTween: Settings PanelSlideIn
             CourseSceneBuilder.ApplyMenuJuice(root.gameObject); // [UI/UX] DOTween: ButtonPunch + TitleBreathe + net hiyerarşi adları
+            MenuFitSetup.Apply(root.gameObject); // [UI/UX] 4:3 / 16:10: pages shrink to fit
             return root.gameObject;
         }
 
